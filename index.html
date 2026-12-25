@@ -1,106 +1,273 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#123b32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg">
-<title>PawnPro</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawn Shop</title>
 <style>
-:root{--green:#123b32;--green2:#1f6654;--bg:#f3f6f4;--card:#fff;--line:#dce5df;--muted:#64736b;--red:#a43c36}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17231e;font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--green);color:white;padding:16px max(16px,env(safe-area-inset-left));position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px}header h1{margin:0;font-size:22px}header small{opacity:.8}.wrap{max-width:900px;margin:auto;padding:14px 14px 90px}.tabs{display:flex;gap:7px;overflow:auto;padding:10px 0;position:sticky;top:62px;background:var(--bg);z-index:4}.tabs button{white-space:nowrap}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #123b3208}h2{font-size:18px;margin:4px 0 12px}h3{font-size:15px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:13px;color:var(--muted)}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8d0;border-radius:9px;background:white;font:inherit;min-width:0}button{border:0;border-radius:9px;padding:11px 14px;background:var(--green2);color:white;font:600 14px system-ui;cursor:pointer}button.secondary{background:#e7efea;color:var(--green)}button.danger{background:#fff0ef;color:var(--red)}button.active{background:var(--green);color:white}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.muted{color:var(--muted);font-size:13px}.big{font-size:25px;font-weight:750}.amount{font-weight:700;color:var(--green)}.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.ticket{border:1px dashed #91a69a;padding:14px;border-radius:10px}.hidden{display:none!important}.pill{display:inline-block;background:#e6f0eb;color:var(--green);border-radius:20px;padding:4px 9px;font-size:12px}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.empty{padding:22px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}.notice{background:#fff8df;border:1px solid #ead99b;padding:11px;border-radius:10px;font-size:13px}
-@media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}.wrap{padding:0}.card{box-shadow:none;border:0}.ticket{border:1px solid #777}}
-</style></head>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{background:#14532d;color:#fff;padding:16px;font-size:22px;font-weight:bold}
+nav{display:flex;gap:8px;padding:10px;background:#fff;position:sticky;top:0;flex-wrap:wrap}
+button{background:#16a34a;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+button.gray{background:#e5e7eb;color:#222} button.red{background:#dc2626}
+main{padding:14px;max-width:900px;margin:auto}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.badge{padding:3px 8px;border-radius:20px;background:#dcfce7;font-size:12px}
+.overdue{background:#fee2e2;color:#991b1b}
+.calc{background:#fef9c3;padding:12px;border-radius:10px;line-height:1.7}
+img.photo{width:110px;height:110px;object-fit:cover;border-radius:10px;margin-right:8px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
-<header><div><h1>Manju Nagai Adagu Kadai</h1><small id="subhead">Gold & Silver Pawn Management licence No: 02/2026-27</small></div><div style="display:flex;gap:7px"><button class="secondary" id="langBtn" onclick="toggleLang()">தமிழ்</button><button class="secondary" onclick="showStaff()">Staff</button></div></header>
-<div class="wrap">
-<div class="tabs no-print" id="tabs">
-<button class="active" data-page="home" onclick="page('home')">Dashboard</button>
-<button data-page="new" onclick="page('new')">New ticket</button>
-<button data-page="tickets" onclick="page('tickets')">Tickets</button>
-<button data-page="customers" onclick="page('customers')">Customers</button>
-<button data-page="ledger" onclick="page('ledger')">Ledger</button>
-<button data-page="backup" onclick="page('backup')">Backup</button>
-</div>
-<section id="home" class="page">
+<header>Pawn Shop</header>
+<nav>
+<button onclick="show('ledger')">Ledger</button>
+<button onclick="show('new')">New Ticket</button>
+<button onclick="show('tickets')">Tickets</button>
+</nav>
+<main>
+
+<div class="card">
+<h3>Shop Details</h3>
 <div class="grid">
-<div class="card"><div class="muted" data-en="Active tickets" data-ta="நிலுவை அடமானங்கள்">Active tickets</div><div class="big" id="kTickets">0</div></div>
-<div class="card"><div class="muted" data-en="Principal outstanding" data-ta="நிலுவை அசல்">Principal outstanding</div><div class="big" id="kPrincipal">₹0</div></div>
-<div class="card"><div class="muted" data-en="Interest outstanding" data-ta="நிலுவை வட்டி">Interest outstanding</div><div class="big" id="kInterest">₹0</div></div>
+<div><label>Shop Name</label><input id="shopName" placeholder="Enter shop name"></div>
+<div><label>Licence Number</label><input id="licenceNo" placeholder="Enter licence number"></div>
 </div>
-<div class="card"><h2 data-en="Quick actions" data-ta="விரைவு செயல்கள்">Quick actions</h2><div class="actions"><button onclick="page('new')" data-en="Create pawn ticket" data-ta="அடமான சீட்டு உருவாக்கு">Create pawn ticket</button><button class="secondary" onclick="page('tickets')" data-en="View all tickets" data-ta="அனைத்து சீட்டுகள்">View all tickets</button></div></div>
-<div class="notice" data-en="Your records stay in this browser on this device. Export backups regularly. Clearing browser data can erase your records." data-ta="உங்கள் பதிவுகள் இந்த சாதனத்தின் உலாவியில் சேமிக்கப்படும். அடிக்கடி காப்புப் பிரதி எடுக்கவும். உலாவி தரவை அழித்தால் பதிவுகள் நீங்கலாம்.">Your records stay in this browser on this device. Export backups regularly. Clearing browser data can erase your records.</div>
-<div class="card"><h2 data-en="Recent tickets" data-ta="சமீபத்திய சீட்டுகள்">Recent tickets</h2><div id="recent"></div></div>
-</section>
-<section id="new" class="page hidden">
-<div class="card"><h2 data-en="Create pawn ticket" data-ta="அடமான சீட்டு உருவாக்கு">Create pawn ticket</h2>
-<form id="ticketForm">
+<button onclick="saveShop()">Save Shop Details</button>
+</div>
+
+<section id="ledger"></section>
+
+<section id="new" style="display:none">
+<div class="card">
+<h3>Customer Details</h3>
 <div class="grid">
-<div class="field"><label data-en="Customer name *" data-ta="வாடிக்கையாளர் பெயர் *">Customer name *</label><input id="customer" required></div>
-<div class="field"><label data-en="Phone" data-ta="தொலைபேசி">Phone</label><input id="phone" inputmode="tel"></div>
-<div class="field"><label data-en="Pawn date" data-ta="அடமான தேதி">Pawn date</label><input id="pawnDate" type="date" required></div>
-<div class="field"><label data-en="Metal" data-ta="உலோகம்">Metal</label><select id="metal"><option>Gold</option><option>Silver</option></select></div>
-<div class="field"><label data-en="Item description" data-ta="பொருள் விவரம்">Item description</label><input id="item" placeholder="Gold chain"></div>
-<div class="field"><label data-en="Purity" data-ta="தூய்மை">Purity</label><select id="purity"><option>22K</option><option>24K</option><option>20K</option><option>18K</option><option>925 Silver</option><option>Other</option></select></div>
-<div class="field"><label data-en="Gross weight (g)" data-ta="மொத்த எடை (கி)">Gross weight (g)</label><input id="gross" type="number" min="0" step=".001" value="0"></div>
-<div class="field"><label data-en="Deduction (g)" data-ta="கழிவு (கி)">Deduction (g)</label><input id="deduct" type="number" min="0" step=".001" value="0"></div>
-<div class="field"><label data-en="Net weight (g)" data-ta="நிகர எடை (கி)">Net weight (g)</label><input id="net" readonly value="0"></div>
-<div class="field"><label data-en="Principal (₹) *" data-ta="அசல் தொகை (₹) *">Principal (₹) *</label><input id="principal" type="number" min="1" step=".01" required></div>
-<div class="field"><label data-en="Interest method" data-ta="வட்டி முறை">Interest method</label><select id="method"><option value="monthly">Monthly</option><option value="daily">Daily</option></select></div>
-<div class="field"><label data-en="Monthly rate (%)" data-ta="மாத வட்டி (%)">Monthly rate (%)</label><input id="monthlyRate" type="number" min="0" step=".01" value="2"></div>
-<div class="field"><label data-en="Daily rate (%)" data-ta="தினசரி வட்டி (%)">Daily rate (%)</label><input id="dailyRate" type="number" min="0" step=".001" value=".10"></div>
-<div class="field"><label data-en="Duration (days)" data-ta="காலம் (நாட்கள்)">Duration (days)</label><input id="days" type="number" min="1" step="1" value="30"></div>
+<div><label>Customer Name</label><input id="name"></div>
+<div><label>Father / Husband Name</label><input id="fatherHusband"></div>
+<div><label>Phone</label><input id="phone"></div>
+<div><label>Address</label><textarea id="address"></textarea></div>
+<div><label>ID Type</label><select id="idType"><option>Aadhaar</option><option>Voter ID</option><option>Driving Licence</option><option>Other</option></select></div>
+<div><label>ID Number</label><input id="idNumber"></div>
+<div><label>Customer Photo</label><input id="photo" type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)"></div>
+<div><img id="photoPreview" class="photo" style="display:none"></div>
+<div><label>Jewel Photo</label><input id="jewelPhoto" type="file" accept="image/*" capture="environment" onchange="previewJewelPhoto(event)"></div>
+<div><img id="jewelPhotoPreview" class="photo" style="display:none"></div>
 </div>
-<div class="row"><span data-en="Estimated interest" data-ta="மதிப்பிடப்பட்ட வட்டி">Estimated interest</span><strong id="interestPreview">₹0.00</strong></div>
-<div class="row"><span data-en="Estimated total due" data-ta="மொத்த நிலுவை">Estimated total due</span><strong id="totalPreview">₹0.00</strong></div>
-<div class="field"><label data-en="Staff handling ticket" data-ta="சீட்டை கையாளும் பணியாளர்">Staff handling ticket</label><select id="staffSelect"></select></div>
-<div class="actions"><button type="submit" data-en="Save ticket" data-ta="சீட்டை சேமி">Save ticket</button><button type="button" class="secondary" onclick="page('home')" data-en="Cancel" data-ta="ரத்து">Cancel</button></div>
-</form></div></section>
-<section id="tickets" class="page hidden"><div class="card"><h2 data-en="Pawn tickets" data-ta="அடமான சீட்டுகள்">Pawn tickets</h2><input id="ticketSearch" placeholder="Search ticket / customer" oninput="renderTickets()"><div id="ticketList"></div></div></section>
-<section id="customers" class="page hidden"><div class="card"><h2 data-en="Customers" data-ta="வாடிக்கையாளர்கள்">Customers</h2><div id="customerList"></div></div></section>
-<section id="ledger" class="page hidden"><div class="card"><h2 data-en="Accounting ledger" data-ta="கணக்குப் பேரேடு">Accounting ledger</h2><div id="ledgerList"></div></div></section>
-<section id="backup" class="page hidden">
-<div class="card"><h2 data-en="Backup & restore" data-ta="காப்புப் பிரதி மற்றும் மீட்டமை">Backup & restore</h2><p class="muted" data-en="Download a JSON backup regularly. Keep it somewhere safe. Restore replaces the records currently on this device." data-ta="JSON காப்புப் பிரதியை அடிக்கடி பதிவிறக்கவும். பாதுகாப்பாக வைத்திருக்கவும். மீட்டமைத்தல் இந்த சாதனத்தின் தற்போதைய பதிவுகளை மாற்றும்.">Download a JSON backup regularly. Keep it somewhere safe. Restore replaces the records currently on this device.</p><div class="actions"><button onclick="exportBackup()" data-en="Download backup" data-ta="காப்புப் பிரதி பதிவிறக்கு">Download backup</button><button class="secondary" onclick="exportCSV()" data-en="Export tickets CSV" data-ta="சீட்டுகள் CSV ஏற்றுமதி">Export tickets CSV</button><label class="secondary" style="padding:11px 14px;border-radius:9px;cursor:pointer"><span data-en="Restore backup" data-ta="காப்புப் பிரதியை மீட்டமை">Restore backup</span><input type="file" accept="application/json" style="display:none" onchange="restoreBackup(event)"></label></div></div>
-<div class="card"><h2 data-en="Staff profiles" data-ta="பணியாளர் விவரங்கள்">Staff profiles</h2><div id="staffList"></div><div class="grid"><div class="field"><label data-en="New staff name" data-ta="புதிய பணியாளர் பெயர்">New staff name</label><input id="newStaffName"></div><div class="field"><label data-en="Role" data-ta="பங்கு">Role</label><select id="newStaffRole"><option>Staff</option><option>Owner</option></select></div></div><button onclick="addStaff()" data-en="Add staff" data-ta="பணியாளரை சேர்">Add staff</button></div>
-<div class="card"><h2 data-en="Device data" data-ta="சாதனத் தரவு">Device data</h2><button class="danger" onclick="clearAll()" data-en="Delete all local records" data-ta="அனைத்து உள்ளூர் பதிவுகளையும் நீக்கு">Delete all local records</button></div>
+
+<h3>Item & LTV Calculation</h3>
+<div class="grid">
+<div><label>Metal</label><select id="metal" onchange="updatePurity()"><option>Gold</option><option>Silver</option></select></div>
+<div><label>Item</label><input id="item" placeholder="Chain, Ring, Anklet"></div>
+<div><label>Today Rate per gram (₹) - Manual Entry</label><input id="metalRate" type="number" value="12600"></div>
+<div><label>Purity</label><select id="purity"></select></div>
+<div><label>Gross Weight (g)</label><input id="gross" type="number" step="0.001" value="2"></div>
+<div><label>Deduction (g)</label><input id="deduction" type="number" step="0.001" value="0.200"></div>
+<div><label>LTV</label><select id="ltv"><option>70</option><option>75</option><option selected>80</option><option>85</option></select></div>
+<div><label>Loan Amount (₹) - Manual Entry</label><input id="principal" type="number" placeholder="Enter loan amount"></div>
+</div>
+<div class="calc" id="ltvCalc"></div>
+
+<h3>Loan Details</h3>
+<div class="grid">
+<div><label>Interest Rate (%)</label><input id="rate" type="number" step="0.1" value="3"></div>
+<div><label>Interest Type</label><select id="rateType"><option value="monthly">Monthly</option><option value="daily">Daily</option></select></div>
+<div><label>Pawn Date</label><input id="pawnDate" type="date"></div>
+<div><label>Duration (days)</label><input id="duration" type="number" value="30"></div>
+<div><label>Payment Option (Loan Given By)</label>
+<select id="disburseMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option></select></div>
+</div>
+<p><b>Maturity Date:</b> <span id="maturityPreview">-</span></p>
+<p><b>Interest:</b> ₹<span id="interestPreview">0</span> &nbsp; <b>Total:</b> ₹<span id="totalPreview">0</span></p>
+<button onclick="saveTicket()">Save Ticket</button>
+</div>
 </section>
-<div id="detail" class="page hidden"></div>
-<footer>PawnPro • Free offline-first starter app • Keep regular backups</footer>
-</div>
+
+<section id="tickets" style="display:none"></section>
+<section id="detail"></section>
+</main>
+
 <script>
-const KEY='pawnpro_v1';let lang='en',db={tickets:[],staff:[{id:'owner',name:'Owner',role:'Owner'}],payments:[]},activeStaff='owner';
-const $=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x)db={...db,...x}}catch(e){}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
-function tr(en,ta){return lang==='ta'?ta:en}
-function toggleLang(){lang=lang==='en'?'ta':'en';$('langBtn').textContent=lang==='en'?'தமிழ்':'English';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=tr(el.dataset.en,el.dataset.ta));renderAll()}
-function page(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(p).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='tickets')renderTickets();if(p==='customers')renderCustomers();if(p==='ledger')renderLedger();if(p==='backup')renderStaff()}
-function showStaff(){page('backup');$('staffList').scrollIntoView({behavior:'smooth'})}
-function staffOptions(){ $('staffSelect').innerHTML=db.staff.map(s=>`<option value="${s.id}" ${s.id===activeStaff?'selected':''}>${esc(s.name)} (${esc(s.role)})</option>`).join('')}
-function addStaff(){let n=$('newStaffName').value.trim();if(!n)return alert('Enter staff name');db.staff.push({id:'s'+Date.now(),name:n,role:$('newStaffRole').value});$('newStaffName').value='';save()}
-function renderStaff(){$('staffList').innerHTML=db.staff.map(s=>`<div class="row"><span>${esc(s.name)} <span class="pill">${esc(s.role)}</span></span><span>${s.id==='owner'?'Owner':`<button class="danger" onclick="removeStaff('${s.id}')">Remove</button>`}</span></div>`).join('');staffOptions()}
-function removeStaff(id){if(db.tickets.some(t=>t.staffId===id))return alert('This staff member is linked to a ticket. Keep the profile for records.');db.staff=db.staff.filter(s=>s.id!==id);save()}
-function calc(p,method,mr,dr,days){return method==='monthly'?p*(mr/100)*Math.ceil(days/30):p*(dr/100)*days}
-function updateCalc(){let p=+($('principal').value||0),d=+($('days').value||0),i=calc(p,$('method').value,+$('monthlyRate').value,+$('dailyRate').value,d);$('interestPreview').textContent=money(i);$('totalPreview').textContent=money(p+i)}
-['gross','deduct'].forEach(id=>$(id).addEventListener('input',()=>{$('net').value=Math.max(0,(+$('gross').value||0)-(+ $('deduct').value||0)).toFixed(3)}));
-['principal','days','method','monthlyRate','dailyRate'].forEach(id=>$(id).addEventListener('input',updateCalc));
-$('pawnDate').value=new Date().toISOString().slice(0,10);
-  $('pawnDate').addEventListener('change',()=>{let d=new Date($('pawnDate').value),n=new Date();$('days').value=Math.max(1,Math.ceil((n-d)/864e5));updateCalc()});
-$('ticketForm').addEventListener('submit',e=>{e.preventDefault();let p=+$('principal').value,d=+$('days').value,g=+$('gross').value,dd=+$('deduct').value;if(dd>g)return alert('Deduction cannot exceed gross weight');let t={id:'PP-'+($('metal').value==='Gold'?'G':'S')+'-'+String(db.tickets.length+1).padStart(6,'0'),customer:$('customer').value.trim(),phone:$('phone').value.trim(),date:$('pawnDate').value,metal:$('metal').value,item:$('item').value,purity:$('purity').value,gross:g,deduction:dd,net:g-dd,principal:p,method:$('method').value,monthlyRate:+$('monthlyRate').value,dailyRate:+$('dailyRate').value,days:d,interest:calc(p,$('method').value,+$('monthlyRate').value,+$('dailyRate').value,d),staffId:$('staffSelect').value,status:'Active',payments:[],created:new Date().toISOString()};t.due=t.principal+t.interest;db.tickets.unshift(t);save();e.target.reset();$('pawnDate').value=new Date().toISOString().slice(0,10);$('gross').value=0;$('deduct').value=0;$('net').value='0';$('days').value=30;$('monthlyRate').value=2;$('dailyRate').value='.10';updateCalc();page('detail');showDetail(t.id)});
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function paidPrincipal(t){return t.payments.filter(x=>x.type==='Principal').reduce((a,x)=>a+x.amount,0)}
-function paidInterest(t){return t.payments.filter(x=>x.type==='Interest').reduce((a,x)=>a+x.amount,0)}
-function outstanding(t){return {p:Math.max(0,t.principal-paidPrincipal(t)),i:Math.max(0,t.interest-paidInterest(t))}}
-function renderAll(){let active=db.tickets.filter(t=>t.status==='Active'),p=0,i=0;active.forEach(t=>{let o=outstanding(t);p+=o.p;i+=o.i});$('kTickets').textContent=active.length;$('kPrincipal').textContent=money(p);$('kInterest').textContent=money(i);$('recent').innerHTML=db.tickets.slice(0,5).map(t=>`<div class="listitem" onclick="showDetail('${t.id}')"><b>${esc(t.id)}</b> · ${esc(t.customer)}<div class="muted">${esc(t.metal)} · ${money(t.principal)} · ${esc(t.date)}</div></div>`).join('')||'<div class="empty">No tickets yet</div>';staffOptions()}
-function renderTickets(){let q=($('ticketSearch').value||'').toLowerCase();$('ticketList').innerHTML=db.tickets.filter(t=>(t.id+t.customer+t.phone).toLowerCase().includes(q)).map(t=>`<div class="listitem"><b>${esc(t.id)}</b> · ${esc(t.customer)}<div class="muted">${esc(t.metal)} / ${esc(t.item)} · ${esc(t.date)} · ${money(t.principal)}</div><div class="actions"><button onclick="showDetail('${t.id}')">Open</button></div></div>`).join('')||'<div class="empty">No matching tickets</div>'}
-function renderCustomers(){let map={};db.tickets.forEach(t=>{let k=t.phone||t.customer;(map[k]??={name:t.customer,phone:t.phone,count:0,principal:0}).count++;map[k].principal+=t.principal});$('customerList').innerHTML=Object.values(map).map(c=>`<div class="row"><span><b>${esc(c.name)}</b><div class="muted">${esc(c.phone||'No phone')} · ${c.count} ticket(s)</div></span><b>${money(c.principal)}</b></div>`).join('')||'<div class="empty">No customers yet</div>'}
-function renderLedger(){let rows=db.tickets.map(t=>{let o=outstanding(t);return `<div class="listitem"><b>${esc(t.id)} · ${esc(t.customer)}</b><div class="row"><span>Principal outstanding</span><b>${money(o.p)}</b></div><div class="row"><span>Interest outstanding</span><b>${money(o.i)}</b></div><div class="row"><span>Total outstanding</span><b>${money(o.p+o.i)}</b></div></div>`}).join('');$('ledgerList').innerHTML=rows||'<div class="empty">No ledger entries yet</div>'}
-function showDetail(id){let t=db.tickets.find(x=>x.id===id);if(!t)return;let o=outstanding(t),staff=db.staff.find(s=>s.id===t.staffId)?.name||'—';$('detail').innerHTML=`<div class="card"><div class="actions no-print"><button class="secondary" onclick="page('tickets')">← Back</button><button onclick="window.print()">Print ticket</button></div><div class="ticket"><h2>PawnPro · Pawn Ticket</h2><div class="muted">${esc(t.id)} · ${esc(t.date)}</div><hr><div class="row"><span>Customer</span><b>${esc(t.customer)}</b></div><div class="row"><span>Phone</span><b>${esc(t.phone||'—')}</b></div><div class="row"><span>Metal / Item</span><b>${esc(t.metal)} / ${esc(t.item)}</b></div><div class="row"><span>Purity</span><b>${esc(t.purity)}</b></div><div class="row"><span>Gross / Deduction / Net</span><b>${t.gross} / ${t.deduction} / ${t.net} g</b></div><div class="row"><span>Principal</span><b>${money(t.principal)}</b></div><div class="row"><span>Interest method</span><b>${esc(t.method)} · ${t.method==='monthly'?t.monthlyRate+'% monthly':t.dailyRate+'% daily'}</b></div><div class="row"><span>Duration / estimated interest</span><b>${t.days} days / ${money(t.interest)}</b></div><div class="row"><span>Original total due</span><b>${money(t.due)}</b></div><hr><h3>Outstanding balance</h3><div class="row"><span>Principal</span><b>${money(o.p)}</b></div><div class="row"><span>Interest</span><b>${money(o.i)}</b></div><div class="row"><b>Total outstanding</b><b>${money(o.p+o.i)}</b></div><p class="muted">Staff: ${esc(staff)}</p><br><div class="grid"><span>Customer signature: __________</span><span>Staff signature: __________</span></div></div></div>
-<div class="card no-print"><h2>Record payment</h2><div class="grid"><div class="field"><label>Payment date</label><input id="payDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Payment type</label><select id="payType"><option>Interest</option><option>Principal</option></select></div><div class="field"><label>Amount (₹)</label><input id="payAmount" type="number" min=".01" step=".01"></div><div class="field"><label>Received by</label><select id="payStaff">${db.staff.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div><button onclick="addPayment('${t.id}')">Save payment</button><h3>Payment history</h3>${t.payments.map(x=>`<div class="row"><span>${esc(x.date)} · ${esc(x.type)} · ${esc(db.staff.find(s=>s.id===x.staffId)?.name||'')}</span><b>${money(x.amount)}</b></div>`).join('')||'<div class="muted">No payments recorded.</div>'}</div>`;$('detail').classList.remove('hidden');document.querySelectorAll('.page:not(#detail)').forEach(x=>x.classList.add('hidden'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'))}
-function addPayment(id){let t=db.tickets.find(x=>x.id===id),type=$('payType').value,amt=+$('payAmount').value,o=outstanding(t),limit=type==='Principal'?o.p:o.i;if(!amt||amt<=0)return alert('Enter a valid amount');if(amt>limit+.001)return alert('Payment exceeds outstanding '+type.toLowerCase()+' balance');t.payments.push({date:$('payDate').value,type,amount:amt,staffId:$('payStaff').value});save();showDetail(id)}
-function exportBackup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});download(blob,'pawnpro-backup-'+new Date().toISOString().slice(0,10)+'.json')}
-function exportCSV(){let rows=[['Ticket','Customer','Phone','Date','Metal','Item','Purity','Net weight','Principal','Method','Interest','Paid principal','Paid interest','Principal due','Interest due']];db.tickets.forEach(t=>{let o=outstanding(t);rows.push([t.id,t.customer,t.phone,t.date,t.metal,t.item,t.purity,t.net,t.principal,t.method,t.interest,paidPrincipal(t),paidInterest(t),o.p,o.i])});let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download(new Blob([csv],{type:'text/csv'}),'pawnpro-tickets.csv')}
-function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
-function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.tickets)||!Array.isArray(x.staff))throw Error();if(confirm('Replace records on this device with this backup?')){db=x;save();alert('Backup restored')}}catch(err){alert('Invalid PawnPro backup file')}};r.readAsText(f)}
-function clearAll(){if(confirm('Delete all PawnPro records from this device? Export a backup first.')){db={tickets:[],staff:[{id:'owner',name:'Owner',role:'Owner'}],payments:[]};save();page('home')}}
-load();renderAll();updateCalc();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-function toggleRates(){let s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>/daily/i.test(o.value+o.textContent)));if(!s)return;let d=/daily/i.test(s.value+s.options[s.selectedIndex].textContent);document.querySelectorAll('label').forEach(l=>{let t=l.textContent;if(t.includes('Daily rate')||t.includes('தினசரி'))l.style.display=d?'':'none';if(t.includes('Monthly rate')||t.includes('மாத வட்டி'))l.style.display=d?'none':''})}document.addEventListener('change',toggleRates);setInterval(toggleRates,500);toggleRates();function setMetalRate(){let s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>/silver|வெள்ளி/i.test(o.value+o.textContent)));if(!s)return;let silver=/silver|வெள்ளி/i.test(s.value+s.options[s.selectedIndex].textContent);document.querySelectorAll('label').forEach(l=>{if(l.textContent.includes('Monthly rate')||l.textContent.includes('மாத வட்டி')){let i=l.querySelector('input')||l.parentElement.querySelector('input');if(i){i.value=silver?3:2;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}}})}document.addEventListener('change',e=>{if(e.target.tagName=='SELECT'&&[...e.target.options].some(o=>/silver|வெள்ளி/i.test(o.value+o.textContent)))setMetalRate()});setMetalRate();function fixRates(){let m=document.getElementById('method');if(!m)return;let d=/daily/i.test(m.value+m.options[m.selectedIndex].textContent);let dr=document.getElementById('dailyRate'),mr=document.getElementById('monthlyRate');if(dr)dr.parentElement.style.display=d?'':'none';if(mr)mr.parentElement.style.display=d?'none':''}setInterval(fixRates,300);fixRates();</script></body></html>
+let tickets = JSON.parse(localStorage.getItem('pawnTickets') || '[]');
+let photoData = '';
+let jewelPhotoData = '';
+const $ = id => document.getElementById(id);
+const money = n => Math.round(Number(n||0)).toLocaleString('en-IN');
+const today = () => new Date().toISOString().slice(0,10);
+const addDays = (date,days)=>{let d=new Date(date);d.setDate(d.getDate()+Number(days||0));return d.toISOString().slice(0,10);};
+
+function saveShop(){
+  localStorage.setItem('shopName', $('shopName').value);
+  localStorage.setItem('licenceNo', $('licenceNo').value);
+  alert('Shop details saved');
+}
+$('shopName').value = localStorage.getItem('shopName') || '';
+$('licenceNo').value = localStorage.getItem('licenceNo') || '';
+
+function previewPhoto(e){
+  let file=e.target.files[0]; if(!file) return;
+  let reader=new FileReader();
+  reader.onload=()=>{photoData=reader.result;$('photoPreview').src=photoData;$('photoPreview').style.display='block';};
+  reader.readAsDataURL(file);
+}
+function previewJewelPhoto(e){
+  let file=e.target.files[0]; if(!file) return;
+  let reader=new FileReader();
+  reader.onload=()=>{jewelPhotoData=reader.result;$('jewelPhotoPreview').src=jewelPhotoData;$('jewelPhotoPreview').style.display='block';};
+  reader.readAsDataURL(file);
+}
+function updatePurity(){
+  if($('metal').value==='Gold'){
+    $('purity').innerHTML='<option value="24">24K</option><option value="22" selected>22K</option><option value="18">18K</option>';
+    if(!$('metalRate').value || $('metalRate').value<1000) $('metalRate').value=12600;
+  }else{
+    $('purity').innerHTML='<option value="999" selected>999</option><option value="925">925</option><option value="800">800</option>';
+    if($('metalRate').value>1000) $('metalRate').value=150;
+  }
+  calculate();
+}
+function calculate(){
+  let gross=Number($('gross').value||0), deduction=Number($('deduction').value||0);
+  let net=Math.max(0,gross-deduction);
+  let purity=Number($('purity').value||0), rate=Number($('metalRate').value||0), ltv=Number($('ltv').value||0);
+  let pure=$('metal').value==='Gold' ? net*purity/24 : net*purity/1000;
+  let value=pure*rate;
+  let eligible=Math.round(value*ltv/100);
+  $('ltvCalc').innerHTML=
+    'Net Weight: <b>'+net.toFixed(3)+' g</b><br>'+
+    'Pure Weight: <b>'+pure.toFixed(3)+' g</b><br>'+
+    'Total Value: <b>₹'+money(value)+'</b><br>'+
+    'Maximum Eligible Loan ('+ltv+'% LTV): <b>₹'+money(eligible)+'</b>';
+  preview();
+  return {net,pure,value,eligible};
+}
+function preview(){
+  let p=Number($('principal').value||0), r=Number($('rate').value||0), d=Number($('duration').value||0);
+  let interest=$('rateType').value==='daily' ? Math.round(p*r/100*d) : Math.round(p*r/100*Math.max(1,Math.ceil(d/30)));
+  $('interestPreview').textContent=money(interest);
+  $('totalPreview').textContent=money(p+interest);
+  $('maturityPreview').textContent=$('pawnDate').value ? addDays($('pawnDate').value,d) : '-';
+}
+['gross','deduction','metalRate','purity','ltv'].forEach(id=>$(id).addEventListener('input',calculate));
+['principal','rate','duration','pawnDate','rateType'].forEach(id=>$(id).addEventListener('input',preview));
+$('pawnDate').value=today();
+updatePurity();
+
+function calcInterest(t){
+  let days=Math.max(0,Math.round((new Date(today())-new Date(t.pawnDate))/86400000));
+  return t.rateType==='daily' ? Math.round(t.principal*t.rate/100*days)
+    : Math.round(t.principal*t.rate/100*Math.max(1,Math.ceil(days/30)));
+}
+function show(id){
+  ['ledger','new','tickets'].forEach(x=>$(x).style.display=x===id?'block':'none');
+  $('detail').innerHTML='';
+  if(id==='ledger') renderLedger();
+  if(id==='tickets') renderTickets();
+}
+function saveData(){localStorage.setItem('pawnTickets',JSON.stringify(tickets));}
+
+function saveTicket(){
+  if(!$('name').value || !$('principal').value){alert('Name and Loan Amount required');return;}
+  let c=calculate();
+  if(Number($('principal').value)>c.eligible){alert('Loan amount LTV limit-a vida adhigam. Maximum: ₹'+money(c.eligible));return;}
+  let t={
+    id:'T'+Date.now(),name:$('name').value,fatherHusband:$('fatherHusband').value,
+    phone:$('phone').value,address:$('address').value,idType:$('idType').value,
+    idNumber:$('idNumber').value,photo:photoData,jewelPhoto:jewelPhotoData,
+    metal:$('metal').value,item:$('item').value,metalRate:Number($('metalRate').value),
+    purity:$('purity').value,gross:Number($('gross').value),deduction:Number($('deduction').value),
+    net:c.net,pure:c.pure,value:c.value,ltv:Number($('ltv').value),
+    principal:Number($('principal').value),rate:Number($('rate').value),
+    rateType:$('rateType').value,pawnDate:$('pawnDate').value,
+    duration:Number($('duration').value),disburseMode:$('disburseMode').value,
+    status:'Open',payments:[],renewals:[]
+  };
+  t.maturityDate=addDays(t.pawnDate,t.duration);
+  tickets.unshift(t);saveData();
+  alert('Ticket saved. Maturity: '+t.maturityDate);
+  show('tickets');
+}
+function renderLedger(){
+  let open=tickets.filter(t=>t.status==='Open');
+  let principal=open.reduce((s,t)=>s+t.principal,0);
+  let interest=open.reduce((s,t)=>s+calcInterest(t),0);
+  $('ledger').innerHTML=`<div class="card"><h3>Ledger</h3>
+  <p>Open Tickets: <b>${open.length}</b></p>
+  <p>Total Principal: <b>₹${money(principal)}</b></p>
+  <p>Total Interest: <b>₹${money(interest)}</b></p>
+  <p>Total Receivable: <b>₹${money(principal+interest)}</b></p></div>`+
+  open.map(t=>`<div class="card"><b>${t.name}</b> (${t.metal} ${t.item})<br>
+  Principal ₹${money(t.principal)} | Interest ₹${money(calcInterest(t))} | Maturity: ${t.maturityDate}</div>`).join('');
+}
+function renderTickets(){
+  $('tickets').innerHTML='<h3>Tickets</h3>'+(tickets.length?tickets.map((t,i)=>{
+    let overdue=t.status==='Open'&&t.maturityDate<today();
+    return `<div class="card">
+    ${t.photo?`<img class="photo" src="${t.photo}">`:''}
+    ${t.jewelPhoto?`<img class="photo" src="${t.jewelPhoto}">`:''}<br>
+    <b>${t.name}</b> <span class="badge ${overdue?'overdue':''}">${overdue?'Overdue':t.status}</span><br>
+    Father / Husband: ${t.fatherHusband||'-'}<br>
+    ${t.metal} ${t.item} | ₹${money(t.principal)} | LTV ${t.ltv}%<br>
+    Pawn: ${t.pawnDate} | Maturity: <b>${t.maturityDate}</b><br><br>
+    <button onclick="openTicket(${i})">Open</button></div>`;
+  }).join(''):'<div class="card">No tickets yet</div>');
+}
+function openTicket(i){
+  let t=tickets[i],interest=calcInterest(t);
+  $('detail').innerHTML=`<div class="card">
+  <h2 style="text-align:center;margin:0">${localStorage.getItem('shopName')||''}</h2>
+  <p style="text-align:center;margin:4px">Licence No: ${localStorage.getItem('licenceNo')||''}</p>
+  <hr>
+  ${t.photo?`<img class="photo" src="${t.photo}">`:''}
+  ${t.jewelPhoto?`<img class="photo" src="${t.jewelPhoto}">`:''}
+  <h3>${t.name}</h3>
+  <p>Father / Husband: ${t.fatherHusband||'-'}<br>Phone: ${t.phone}<br>
+  Address: ${t.address}<br>${t.idType}: ${t.idNumber}</p>
+  <p>${t.metal} ${t.item} | Purity: ${t.purity}${t.metal==='Gold'?'K':''} | Rate: ₹${money(t.metalRate)}/g<br>
+  Gross: ${t.gross}g | Deduction: ${t.deduction}g | Net: ${Number(t.net).toFixed(3)}g | Pure: ${Number(t.pure).toFixed(3)}g<br>
+  Total Value: ₹${money(t.value)} | LTV: ${t.ltv}%</p>
+  <p>Loan Amount: ₹${money(t.principal)} (${t.disburseMode})<br>
+  Interest: ₹${money(interest)}<br>Total: <b>₹${money(t.principal+interest)}</b></p>
+  <p>Pawn Date: ${t.pawnDate}<br>Duration: ${t.duration} days<br>
+  Maturity Date: <b>${t.maturityDate}</b></p>
+  <h4>Record Payment</h4>
+  <div class="grid">
+  <div><label>Type</label><select id="payType"><option>Interest</option><option>Principal</option><option>Full Settlement</option></select></div>
+  <div><label>Amount (₹)</label><input id="payAmount" type="number"></div>
+  <div><label>Payment Option</label><select id="payMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option></select></div>
+  </div>
+  <button onclick="recordPayment(${i})">Save Payment</button>
+  <button class="gray" onclick="renewTicket(${i})">Renew</button>
+  <button class="gray" onclick="window.print()">Print Ticket</button>
+  <button class="red" onclick="closeTicket(${i})">Close Ticket</button>
+  <h4>Payment History</h4>
+  ${t.payments.length?t.payments.map(p=>`<p>${p.date} - ${p.type}: ₹${money(p.amount)} (${p.mode||'Cash'})</p>`).join(''):'<p>No payments</p>'}
+  <h4>Renewal History</h4>
+  ${t.renewals.length?t.renewals.map(r=>`<p>${r.date} - ${r.duration} days, Maturity: ${r.maturityDate}</p>`).join(''):'<p>No renewals</p>'}
+  </div>`;
+  window.scrollTo(0,document.body.scrollHeight);
+}
+function recordPayment(i){
+  let amount=Number($('payAmount').value||0);
+  if(!amount){alert('Enter amount');return;}
+  tickets[i].payments.push({date:today(),type:$('payType').value,amount,mode:$('payMode').value});
+  if($('payType').value==='Principal') tickets[i].principal=Math.max(0,tickets[i].principal-amount);
+  if($('payType').value==='Full Settlement') tickets[i].status='Closed';
+  saveData();openTicket(i);
+}
+function renewTicket(i){
+  let days=prompt('Renewal duration in days?',tickets[i].duration);
+  if(!days) return;
+  tickets[i].pawnDate=today();tickets[i].duration=Number(days);
+  tickets[i].maturityDate=addDays(today(),days);tickets[i].status='Open';
+  tickets[i].renewals.push({date:today(),duration:Number(days),maturityDate:tickets[i].maturityDate});
+  saveData();alert('Renewed. New maturity: '+tickets[i].maturityDate);openTicket(i);
+}
+function closeTicket(i){if(confirm('Close this ticket?')){tickets[i].status='Closed';saveData();show('tickets');}}
+show('ledger');
+</script>
+</body>
+</html>
