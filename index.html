@@ -104,8 +104,8 @@ function saveShop(){
   localStorage.setItem('licenceNo', $('licenceNo').value);
   alert('Shop details saved');
 }
-$('shopName').value = localStorage.getItem('shopName') || '';
-$('licenceNo').value = localStorage.getItem('licenceNo') || '';
+$('shopName').value = localStorage.getItem('shopName') || 'Manju Nagai Adagu Kadai';
+$('licenceNo').value = localStorage.getItem('licenceNo') || '02/2026-27';
 
 function previewPhoto(e){
   let file=e.target.files[0]; if(!file) return;
