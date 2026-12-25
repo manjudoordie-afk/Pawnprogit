@@ -11,7 +11,7 @@
 @media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}.wrap{padding:0}.card{box-shadow:none;border:0}.ticket{border:1px solid #777}}
 </style></head>
 <body>
-<header><div><h1>PawnPro</h1><small id="subhead">Gold & Silver Pawn Management</small></div><div style="display:flex;gap:7px"><button class="secondary" id="langBtn" onclick="toggleLang()">தமிழ்</button><button class="secondary" onclick="showStaff()">Staff</button></div></header>
+<header><div><h1>Manju Nagai Adagu Kadai</h1><small id="subhead">Gold & Silver Pawn Management licence No: 02/2026-27</small></div><div style="display:flex;gap:7px"><button class="secondary" id="langBtn" onclick="toggleLang()">தமிழ்</button><button class="secondary" onclick="showStaff()">Staff</button></div></header>
 <div class="wrap">
 <div class="tabs no-print" id="tabs">
 <button class="active" data-page="home" onclick="page('home')">Dashboard</button>
@@ -84,6 +84,7 @@ function updateCalc(){let p=+($('principal').value||0),d=+($('days').value||0),i
 ['gross','deduct'].forEach(id=>$(id).addEventListener('input',()=>{$('net').value=Math.max(0,(+$('gross').value||0)-(+ $('deduct').value||0)).toFixed(3)}));
 ['principal','days','method','monthlyRate','dailyRate'].forEach(id=>$(id).addEventListener('input',updateCalc));
 $('pawnDate').value=new Date().toISOString().slice(0,10);
+  $('pawnDate').addEventListener('change',()=>{let d=new Date($('pawnDate').value),n=new Date();$('days').value=Math.max(1,Math.ceil((n-d)/864e5));updateCalc()});
 $('ticketForm').addEventListener('submit',e=>{e.preventDefault();let p=+$('principal').value,d=+$('days').value,g=+$('gross').value,dd=+$('deduct').value;if(dd>g)return alert('Deduction cannot exceed gross weight');let t={id:'PP-'+($('metal').value==='Gold'?'G':'S')+'-'+String(db.tickets.length+1).padStart(6,'0'),customer:$('customer').value.trim(),phone:$('phone').value.trim(),date:$('pawnDate').value,metal:$('metal').value,item:$('item').value,purity:$('purity').value,gross:g,deduction:dd,net:g-dd,principal:p,method:$('method').value,monthlyRate:+$('monthlyRate').value,dailyRate:+$('dailyRate').value,days:d,interest:calc(p,$('method').value,+$('monthlyRate').value,+$('dailyRate').value,d),staffId:$('staffSelect').value,status:'Active',payments:[],created:new Date().toISOString()};t.due=t.principal+t.interest;db.tickets.unshift(t);save();e.target.reset();$('pawnDate').value=new Date().toISOString().slice(0,10);$('gross').value=0;$('deduct').value=0;$('net').value='0';$('days').value=30;$('monthlyRate').value=2;$('dailyRate').value='.10';updateCalc();page('detail');showDetail(t.id)});
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function paidPrincipal(t){return t.payments.filter(x=>x.type==='Principal').reduce((a,x)=>a+x.amount,0)}
