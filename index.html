@@ -1,273 +1,282 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pawn Shop</title>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manju Nagai Adagu Kadai</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
-header{background:#14532d;color:#fff;padding:16px;font-size:22px;font-weight:bold}
-nav{display:flex;gap:8px;padding:10px;background:#fff;position:sticky;top:0;flex-wrap:wrap}
-button{background:#16a34a;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
-button.gray{background:#e5e7eb;color:#222} button.red{background:#dc2626}
-main{padding:14px;max-width:900px;margin:auto}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#eef6f0;color:#1f2937}
+header{background:linear-gradient(90deg,#14532d,#16a34a);color:#fff;padding:16px;font-size:22px;font-weight:bold}
+nav{display:flex;gap:8px;padding:10px;background:#fff;position:sticky;top:0;flex-wrap:wrap;z-index:5;box-shadow:0 2px 8px #0002}
+button{background:#16a34a;color:#fff;border:0;padding:11px 16px;border-radius:10px;cursor:pointer;font-weight:bold}
+button.gray{background:#e5e7eb;color:#222}button.red{background:#dc2626}
+main{padding:14px;max-width:950px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #0002}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{font-size:13px;font-weight:bold}
-input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-.badge{padding:3px 8px;border-radius:20px;background:#dcfce7;font-size:12px}
+label{font-size:13px;font-weight:bold;color:#14532d}
+input,select,textarea{width:100%;padding:11px;margin:4px 0 10px;border:1px solid #bbf7d0;border-radius:10px;background:#f0fdf4}
+.badge{padding:4px 10px;border-radius:20px;background:#dcfce7;color:#166534;font-size:12px;font-weight:bold}
 .overdue{background:#fee2e2;color:#991b1b}
-.calc{background:#fef9c3;padding:12px;border-radius:10px;line-height:1.7}
-img.photo{width:110px;height:110px;object-fit:cover;border-radius:10px;margin-right:8px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
-</style>
-</head>
+.calc{background:#fef9c3;border:1px solid #facc15;padding:12px;border-radius:12px;line-height:1.7}
+img.photo{width:115px;height:115px;object-fit:cover;border-radius:14px;border:3px solid #f59e0b}
+
+/* Colourful Receipt */
+.receipt{border:4px solid #d97706;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 6px 20px #0003}
+.receipt-top{background:linear-gradient(135deg,#14532d,#16a34a 55%,#b45309);color:#fff;padding:18px;display:flex;justify-content:space-between;gap:14px}
+.receipt-top h2{margin:0;font-size:28px;letter-spacing:.3px}
+.receipt-top p{margin:5px 0;line-height:1.6}
+.licence{display:inline-block;background:#facc15;color:#713f12;padding:4px 10px;border-radius:20px;font-weight:bold}
+.logo{width:85px;height:85px;object-fit:contain;background:#fff;border-radius:50%;padding:5px;border:3px solid #facc15}
+.logo-text{width:85px;height:85px;border-radius:50%;background:#facc15;color:#14532d;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:bold;border:3px solid #fff}
+.date-box{background:#fff;color:#14532d;padding:6px 10px;border-radius:10px;font-weight:bold;margin-top:8px;text-align:center}
+.receipt-body{display:flex;gap:16px;padding:18px;background:linear-gradient(#fffbeb,#fff)}
+.receipt-main{flex:1}
+.loan-strip{background:#14532d;color:#fff;padding:10px 14px;border-radius:12px;font-size:18px;font-weight:bold;display:flex;justify-content:space-between}
+.section-title{background:linear-gradient(90deg,#fef3c7,#fde68a);color:#92400e;padding:8px 12px;border-radius:10px;margin:16px 0 8px;font-weight:bold}
+table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:10px}
+td{padding:9px 10px;border-bottom:1px solid #fde68a}
+tr:nth-child(even){background:#fffbeb}
+td:last-child{text-align:right;color:#14532d}
+.customer-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;line-height:1.8}
+.photos{text-align:center;min-width:130px}
+.photos small{font-weight:bold;color:#92400e}
+.total-row{background:#dcfce7!important;font-size:18px}
+.receipt-footer{background:#14532d;color:#fff;text-align:center;padding:10px;font-weight:bold}
+.backside{page-break-before:always;margin-top:20px;border:4px solid #d97706;border-radius:20px;overflow:hidden;background:#fff}
+.back-head{background:linear-gradient(135deg,#14532d,#b45309);color:#fff;text-align:center;padding:16px}
+.back-body{padding:20px;line-height:1.9;background:#fffbeb}
+.term{background:#fff;border-left:6px solid #16a34a;border-radius:10px;padding:12px;margin-bottom:12px}
+.sign{display:flex;justify-content:space-between;gap:20px;margin-top:75px;text-align:center}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.receipt-body{flex-direction:column}.receipt-top h2{font-size:22px}}
+@media print{nav,header,#ledger,#new,#tickets,.shopcard,.noprint{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none;padding:0}.receipt,.backside{box-shadow:none}}
+</style></head>
 <body>
-<header>Pawn Shop</header>
-<nav>
-<button onclick="show('ledger')">Ledger</button>
+<header>Manju Nagai Adagu Kadai</header>
+<nav><button onclick="show('ledger')">Ledger Book</button>
 <button onclick="show('new')">New Ticket</button>
-<button onclick="show('tickets')">Tickets</button>
-</nav>
+<button onclick="show('tickets')">Tickets</button></nav>
 <main>
 
-<div class="card">
-<h3>Shop Details</h3>
+<div class="card shopcard"><h3>Shop Details</h3>
 <div class="grid">
-<div><label>Shop Name</label><input id="shopName" placeholder="Enter shop name"></div>
-<div><label>Licence Number</label><input id="licenceNo" placeholder="Enter licence number"></div>
+<div><label>Shop Name</label><input id="shopName"></div>
+<div><label>Licence Number</label><input id="licenceNo"></div>
+<div><label>Address</label><textarea id="shopAddress"></textarea></div>
+<div><label>Cell</label><input id="shopCell"></div>
+<div><label>Shop Logo</label><input type="file" accept="image/*" onchange="previewLogo(event)"></div>
+<div><img id="logoPreview" class="logo" style="display:none"></div>
 </div>
-<button onclick="saveShop()">Save Shop Details</button>
-</div>
+<button onclick="saveShop()">Save Shop Details</button></div>
 
 <section id="ledger"></section>
 
-<section id="new" style="display:none">
-<div class="card">
-<h3>Customer Details</h3>
-<div class="grid">
-<div><label>Customer Name</label><input id="name"></div>
-<div><label>Father / Husband Name</label><input id="fatherHusband"></div>
-<div><label>Phone</label><input id="phone"></div>
+<section id="new" style="display:none"><div class="card">
+<h3>Customer Details</h3><div class="grid">
+<div><label>Pledger Name</label><input id="name"></div>
+<div><label>Phone Number</label><input id="phone"></div>
 <div><label>Address</label><textarea id="address"></textarea></div>
-<div><label>ID Type</label><select id="idType"><option>Aadhaar</option><option>Voter ID</option><option>Driving Licence</option><option>Other</option></select></div>
-<div><label>ID Number</label><input id="idNumber"></div>
-<div><label>Customer Photo</label><input id="photo" type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)"></div>
+<div><label>ID Proof Number</label><input id="idNumber"></div>
+<div><label>Customer Photo</label><input type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)"></div>
 <div><img id="photoPreview" class="photo" style="display:none"></div>
-<div><label>Jewel Photo</label><input id="jewelPhoto" type="file" accept="image/*" capture="environment" onchange="previewJewelPhoto(event)"></div>
-<div><img id="jewelPhotoPreview" class="photo" style="display:none"></div>
 </div>
 
-<h3>Item & LTV Calculation</h3>
-<div class="grid">
-<div><label>Metal</label><select id="metal" onchange="updatePurity()"><option>Gold</option><option>Silver</option></select></div>
-<div><label>Item</label><input id="item" placeholder="Chain, Ring, Anklet"></div>
-<div><label>Today Rate per gram (₹) - Manual Entry</label><input id="metalRate" type="number" value="12600"></div>
+<h3>Jewel Details</h3><div class="grid">
+<div><label>Metal</label><select id="metal" onchange="updateMetal()"><option>Gold</option><option>Silver</option></select></div>
+<div><label>Jewel Name / Item</label><input id="item" placeholder="Chain, Ring, Anklet"></div>
+<div><label>Gross Weight (g)</label><input id="gross" type="number" step="0.001"></div>
+<div><label>Net Weight (g)</label><input id="net" type="number" step="0.001"></div>
 <div><label>Purity</label><select id="purity"></select></div>
-<div><label>Gross Weight (g)</label><input id="gross" type="number" step="0.001" value="2"></div>
-<div><label>Deduction (g)</label><input id="deduction" type="number" step="0.001" value="0.200"></div>
-<div><label>LTV</label><select id="ltv"><option>70</option><option>75</option><option selected>80</option><option>85</option></select></div>
-<div><label>Loan Amount (₹) - Manual Entry</label><input id="principal" type="number" placeholder="Enter loan amount"></div>
+<div><label>Rate Per Gram (₹)</label><input id="metalRate" type="number"></div>
+<div><label>Jewel Photo</label><input type="file" accept="image/*" capture="environment" onchange="previewJewel(event)"></div>
+<div><img id="jewelPreview" class="photo" style="display:none"></div>
 </div>
-<div class="calc" id="ltvCalc"></div>
+<div class="calc" id="calcBox"></div>
 
-<h3>Loan Details</h3>
-<div class="grid">
-<div><label>Interest Rate (%)</label><input id="rate" type="number" step="0.1" value="3"></div>
+<h3>Loan Details</h3><div class="grid">
+<div><label>Loan Number (Manual Entry)</label><input id="loanNo"></div>
+<div><label>Loan Amount (₹)</label><input id="principal" type="number"></div>
+<div><label>Pledge Date</label><input id="pawnDate" type="date"></div>
+<div><label>Duration</label><input id="duration" type="number" value="3"></div>
+<div><label>Duration Type</label><select id="durationType"><option value="months" selected>Months</option><option value="days">Days</option></select></div>
+<div><label>Due Date</label><input id="dueDate" type="date"></div>
+<div><label>LTV (Calculation Only)</label><select id="ltv"></select></div>
 <div><label>Interest Type</label><select id="rateType"><option value="monthly">Monthly</option><option value="daily">Daily</option></select></div>
-<div><label>Pawn Date</label><input id="pawnDate" type="date"></div>
-<div><label>Duration (days)</label><input id="duration" type="number" value="30"></div>
-<div><label>Payment Option (Loan Given By)</label>
-<select id="disburseMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option></select></div>
+<div><label>Interest Rate (% per month)</label><input id="rate" type="number" step="0.1"></div>
+<div><label>Loan Given By</label><select id="disburseMode"><option>Cash</option><option>Card</option></select></div>
 </div>
-<p><b>Maturity Date:</b> <span id="maturityPreview">-</span></p>
-<p><b>Interest:</b> ₹<span id="interestPreview">0</span> &nbsp; <b>Total:</b> ₹<span id="totalPreview">0</span></p>
 <button onclick="saveTicket()">Save Ticket</button>
-</div>
-</section>
+</div></section>
 
 <section id="tickets" style="display:none"></section>
 <section id="detail"></section>
 </main>
 
 <script>
-let tickets = JSON.parse(localStorage.getItem('pawnTickets') || '[]');
-let photoData = '';
-let jewelPhotoData = '';
-const $ = id => document.getElementById(id);
-const money = n => Math.round(Number(n||0)).toLocaleString('en-IN');
-const today = () => new Date().toISOString().slice(0,10);
-const addDays = (date,days)=>{let d=new Date(date);d.setDate(d.getDate()+Number(days||0));return d.toISOString().slice(0,10);};
+let tickets=JSON.parse(localStorage.getItem('pawnTickets')||'[]');
+let photoData='',jewelData='',logoData=localStorage.getItem('shopLogo')||'';
+const $=id=>document.getElementById(id);
+const money=n=>Math.round(Number(n||0)).toLocaleString('en-IN');
+const today=()=>new Date().toISOString().slice(0,10);
+const shop=()=>({name:localStorage.getItem('shopName')||'Manju Nagai Adagu Kadai',licence:localStorage.getItem('licenceNo')||'02/2026-27',address:localStorage.getItem('shopAddress')||'Panamarathupatti (Village), Kallavi (PO), Uthangarai Main Road, Opp. Kutty Hotel',cell:localStorage.getItem('shopCell')||'6383249906'});
 
-function saveShop(){
-  localStorage.setItem('shopName', $('shopName').value);
-  localStorage.setItem('licenceNo', $('licenceNo').value);
-  alert('Shop details saved');
-}
-$('shopName').value = localStorage.getItem('shopName') || 'Manju Nagai Adagu Kadai';
-$('licenceNo').value = localStorage.getItem('licenceNo') || '02/2026-27';
+function loadShop(){let s=shop();$('shopName').value=s.name;$('licenceNo').value=s.licence;$('shopAddress').value=s.address;$('shopCell').value=s.cell;if(logoData){$('logoPreview').src=logoData;$('logoPreview').style.display='block';}}
+function saveShop(){localStorage.setItem('shopName',$('shopName').value);localStorage.setItem('shopAddress',$('shopAddress').value);localStorage.setItem('licenceNo',$('licenceNo').value);localStorage.setItem('shopCell',$('shopCell').value);if(logoData)localStorage.setItem('shopLogo',logoData);alert('Shop details saved');}
+function readFile(e,cb){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f);}
+function previewLogo(e){readFile(e,d=>{logoData=d;$('logoPreview').src=d;$('logoPreview').style.display='block';});}
+function previewPhoto(e){readFile(e,d=>{photoData=d;$('photoPreview').src=d;$('photoPreview').style.display='block';});}
+function previewJewel(e){readFile(e,d=>{jewelData=d;$('jewelPreview').src=d;$('jewelPreview').style.display='block';});}
 
-function previewPhoto(e){
-  let file=e.target.files[0]; if(!file) return;
-  let reader=new FileReader();
-  reader.onload=()=>{photoData=reader.result;$('photoPreview').src=photoData;$('photoPreview').style.display='block';};
-  reader.readAsDataURL(file);
-}
-function previewJewelPhoto(e){
-  let file=e.target.files[0]; if(!file) return;
-  let reader=new FileReader();
-  reader.onload=()=>{jewelPhotoData=reader.result;$('jewelPhotoPreview').src=jewelPhotoData;$('jewelPhotoPreview').style.display='block';};
-  reader.readAsDataURL(file);
-}
-function updatePurity(){
-  if($('metal').value==='Gold'){
-    $('purity').innerHTML='<option value="24">24K</option><option value="22" selected>22K</option><option value="18">18K</option>';
-    if(!$('metalRate').value || $('metalRate').value<1000) $('metalRate').value=12600;
-  }else{
-    $('purity').innerHTML='<option value="999" selected>999</option><option value="925">925</option><option value="800">800</option>';
-    if($('metalRate').value>1000) $('metalRate').value=150;
-  }
-  calculate();
+function updateMetal(){
+ if($('metal').value==='Gold'){
+  $('purity').innerHTML='<option value="24">24K</option><option value="22" selected>22K</option><option value="18">18K</option>';
+  $('ltv').innerHTML='<option>70</option><option>75</option><option selected>80</option><option>85</option>';
+  $('rate').value=2;if(!$('metalRate').value||$('metalRate').value<1000)$('metalRate').value=12600;
+ }else{
+  $('purity').innerHTML='<option value="999" selected>999</option><option value="925">925</option><option value="800">800</option>';
+  $('ltv').innerHTML='<option selected>50</option><option>55</option><option>60</option>';
+  $('rate').value=3;if($('metalRate').value>1000)$('metalRate').value=150;
+ }
+ calculate();
 }
 function calculate(){
-  let gross=Number($('gross').value||0), deduction=Number($('deduction').value||0);
-  let net=Math.max(0,gross-deduction);
-  let purity=Number($('purity').value||0), rate=Number($('metalRate').value||0), ltv=Number($('ltv').value||0);
-  let pure=$('metal').value==='Gold' ? net*purity/24 : net*purity/1000;
-  let value=pure*rate;
-  let eligible=Math.round(value*ltv/100);
-  $('ltvCalc').innerHTML=
-    'Net Weight: <b>'+net.toFixed(3)+' g</b><br>'+
-    'Pure Weight: <b>'+pure.toFixed(3)+' g</b><br>'+
-    'Total Value: <b>₹'+money(value)+'</b><br>'+
-    'Maximum Eligible Loan ('+ltv+'% LTV): <b>₹'+money(eligible)+'</b>';
-  preview();
-  return {net,pure,value,eligible};
+ let net=Number($('net').value||0),purity=Number($('purity').value||0),rate=Number($('metalRate').value||0),ltv=Number($('ltv').value||0);
+ let pure=$('metal').value==='Gold'?net*purity/24:net*purity/1000;
+ let value=pure*rate,eligible=Math.round(value*ltv/100);
+ $('calcBox').innerHTML='Pure Weight: <b>'+pure.toFixed(3)+' g</b><br>Market Value: <b>₹'+money(value)+'</b><br>Maximum Eligible Loan ('+ltv+'% LTV): <b>₹'+money(eligible)+'</b>';
+ updateDue();return{pure,value,eligible};
 }
-function preview(){
-  let p=Number($('principal').value||0), r=Number($('rate').value||0), d=Number($('duration').value||0);
-  let interest=$('rateType').value==='daily' ? Math.round(p*r/100*d) : Math.round(p*r/100*Math.max(1,Math.ceil(d/30)));
-  $('interestPreview').textContent=money(interest);
-  $('totalPreview').textContent=money(p+interest);
-  $('maturityPreview').textContent=$('pawnDate').value ? addDays($('pawnDate').value,d) : '-';
+function updateDue(){
+ if(!$('pawnDate').value)return;
+ let d=new Date($('pawnDate').value);
+ if($('durationType').value==='months')d.setMonth(d.getMonth()+Number($('duration').value||0));
+ else d.setDate(d.getDate()+Number($('duration').value||0));
+ $('dueDate').value=d.toISOString().slice(0,10);
 }
-['gross','deduction','metalRate','purity','ltv'].forEach(id=>$(id).addEventListener('input',calculate));
-['principal','rate','duration','pawnDate','rateType'].forEach(id=>$(id).addEventListener('input',preview));
-$('pawnDate').value=today();
-updatePurity();
+['gross','net','metalRate','purity','ltv'].forEach(id=>$(id).addEventListener('input',calculate));
+['pawnDate','duration','durationType'].forEach(id=>$(id).addEventListener('input',updateDue));
 
+function interestMonths(t){
+ let days=Math.max(0,Math.round((new Date(today())-new Date(t.pawnDate))/86400000));
+ if(days<=30)return 1;
+ let full=Math.floor(days/30),rem=days%30;
+ if(rem===0)return full;
+ return rem<=15?full+0.5:full+1;
+}
 function calcInterest(t){
-  let days=Math.max(0,Math.round((new Date(today())-new Date(t.pawnDate))/86400000));
-  return t.rateType==='daily' ? Math.round(t.principal*t.rate/100*days)
-    : Math.round(t.principal*t.rate/100*Math.max(1,Math.ceil(days/30)));
+ let days=Math.max(0,Math.round((new Date(today())-new Date(t.pawnDate))/86400000));
+ if(t.rateType==='daily')return Math.round(t.originalPrincipal*t.rate/100/30*Math.max(30,days));
+ return Math.round(t.originalPrincipal*t.rate/100*interestMonths(t));
 }
-function show(id){
-  ['ledger','new','tickets'].forEach(x=>$(x).style.display=x===id?'block':'none');
-  $('detail').innerHTML='';
-  if(id==='ledger') renderLedger();
-  if(id==='tickets') renderTickets();
+function paid(t,type){return (t.payments||[]).filter(p=>p.type===type).reduce((s,p)=>s+p.amount,0);}
+function balance(t){
+ let p=t.originalPrincipal-paid(t,'Principal')-paid(t,'Full Settlement');
+ let i=Math.max(0,calcInterest(t)-paid(t,'Interest'));
+ return{principalBalance:Math.max(0,p),interestBalance:i,total:Math.max(0,p)+i};
 }
+function isOverdue(t){let d=new Date(t.pawnDate);d.setMonth(d.getMonth()+12);return t.status==='Open'&&new Date(today())>d;}
+function show(id){['ledger','new','tickets'].forEach(x=>$(x).style.display=x===id?'block':'none');$('detail').innerHTML='';if(id==='ledger')renderLedger();if(id==='tickets')renderTickets();}
 function saveData(){localStorage.setItem('pawnTickets',JSON.stringify(tickets));}
 
 function saveTicket(){
-  if(!$('name').value || !$('principal').value){alert('Name and Loan Amount required');return;}
-  let c=calculate();
-  if(Number($('principal').value)>c.eligible){alert('Loan amount LTV limit-a vida adhigam. Maximum: ₹'+money(c.eligible));return;}
-  let t={
-    id:'T'+Date.now(),name:$('name').value,fatherHusband:$('fatherHusband').value,
-    phone:$('phone').value,address:$('address').value,idType:$('idType').value,
-    idNumber:$('idNumber').value,photo:photoData,jewelPhoto:jewelPhotoData,
-    metal:$('metal').value,item:$('item').value,metalRate:Number($('metalRate').value),
-    purity:$('purity').value,gross:Number($('gross').value),deduction:Number($('deduction').value),
-    net:c.net,pure:c.pure,value:c.value,ltv:Number($('ltv').value),
-    principal:Number($('principal').value),rate:Number($('rate').value),
-    rateType:$('rateType').value,pawnDate:$('pawnDate').value,
-    duration:Number($('duration').value),disburseMode:$('disburseMode').value,
-    status:'Open',payments:[],renewals:[]
-  };
-  t.maturityDate=addDays(t.pawnDate,t.duration);
-  tickets.unshift(t);saveData();
-  alert('Ticket saved. Maturity: '+t.maturityDate);
-  show('tickets');
+ if(!$('name').value||!$('loanNo').value||!$('principal').value){alert('Pledger Name, Loan Number, Loan Amount required');return;}
+ let c=calculate();
+ if(Number($('principal').value)>c.eligible){alert('Loan amount LTV limit-a vida adhigam. Maximum: ₹'+money(c.eligible));return;}
+ let t={id:'T'+Date.now(),loanNo:$('loanNo').value,name:$('name').value,phone:$('phone').value,address:$('address').value,idNumber:$('idNumber').value,photo:photoData,jewelPhoto:jewelData,metal:$('metal').value,item:$('item').value,gross:Number($('gross').value),net:Number($('net').value),purity:$('purity').value,metalRate:Number($('metalRate').value),pure:c.pure,value:c.value,ltv:Number($('ltv').value),originalPrincipal:Number($('principal').value),rate:Number($('rate').value),rateType:$('rateType').value,pawnDate:$('pawnDate').value,dueDate:$('dueDate').value,disburseMode:$('disburseMode').value,status:'Open',payments:[]};
+ tickets.unshift(t);saveData();alert('Ticket saved. Due Date: '+t.dueDate);show('tickets');
 }
 function renderLedger(){
-  let open=tickets.filter(t=>t.status==='Open');
-  let principal=open.reduce((s,t)=>s+t.principal,0);
-  let interest=open.reduce((s,t)=>s+calcInterest(t),0);
-  $('ledger').innerHTML=`<div class="card"><h3>Ledger</h3>
-  <p>Open Tickets: <b>${open.length}</b></p>
-  <p>Total Principal: <b>₹${money(principal)}</b></p>
-  <p>Total Interest: <b>₹${money(interest)}</b></p>
-  <p>Total Receivable: <b>₹${money(principal+interest)}</b></p></div>`+
-  open.map(t=>`<div class="card"><b>${t.name}</b> (${t.metal} ${t.item})<br>
-  Principal ₹${money(t.principal)} | Interest ₹${money(calcInterest(t))} | Maturity: ${t.maturityDate}</div>`).join('');
+ let open=tickets.filter(t=>t.status==='Open');
+ $('ledger').innerHTML=`<div class="card"><h3>Ledger Book</h3><p>Open Tickets: <b>${open.length}</b></p><p>Total Balance: <b>₹${money(open.reduce((s,t)=>s+balance(t).total,0))}</b></p></div>`+
+ tickets.map((t,i)=>{let b=balance(t);return `<div class="card"><b>Loan No: ${t.loanNo||'-'} | ${t.name}</b> <span class="badge ${isOverdue(t)?'overdue':''}">${isOverdue(t)?'Overdue':t.status}</span><br>Phone: ${t.phone||'-'} | Address: ${t.address||'-'}<br>ID Proof: ${t.idNumber||'-'}<br>${t.metal} ${t.item} | Gross ${t.gross}g | Net ${t.net}g | Purity ${t.purity}<br>Market Value ₹${money(t.value)} | Loan ₹${money(t.originalPrincipal)}<br>Pledge: ${t.pawnDate} | Due: ${t.dueDate}<br>Balance Principal ₹${money(b.principalBalance)} | Balance Interest ₹${money(b.interestBalance)} | <b>Total Balance ₹${money(b.total)}</b><br><br><button onclick="openTicket(${i})">Open</button></div>`;}).join('');
 }
 function renderTickets(){
-  $('tickets').innerHTML='<h3>Tickets</h3>'+(tickets.length?tickets.map((t,i)=>{
-    let overdue=t.status==='Open'&&t.maturityDate<today();
-    return `<div class="card">
-    ${t.photo?`<img class="photo" src="${t.photo}">`:''}
-    ${t.jewelPhoto?`<img class="photo" src="${t.jewelPhoto}">`:''}<br>
-    <b>${t.name}</b> <span class="badge ${overdue?'overdue':''}">${overdue?'Overdue':t.status}</span><br>
-    Father / Husband: ${t.fatherHusband||'-'}<br>
-    ${t.metal} ${t.item} | ₹${money(t.principal)} | LTV ${t.ltv}%<br>
-    Pawn: ${t.pawnDate} | Maturity: <b>${t.maturityDate}</b><br><br>
-    <button onclick="openTicket(${i})">Open</button></div>`;
-  }).join(''):'<div class="card">No tickets yet</div>');
+ $('tickets').innerHTML='<h3>Tickets</h3>'+(tickets.length?tickets.map((t,i)=>`<div class="card"><b>Loan No: ${t.loanNo||'-'} | ${t.name}</b> <span class="badge ${isOverdue(t)?'overdue':''}">${isOverdue(t)?'Overdue':t.status}</span><br>${t.metal} ${t.item} | Loan ₹${money(t.originalPrincipal)} | Balance ₹${money(balance(t).total)}<br>Pledge: ${t.pawnDate} | Due: <b>${t.dueDate}</b><br><br><button onclick="openTicket(${i})">Open</button></div>`).join(''):'<div class="card">No tickets yet</div>');
 }
 function openTicket(i){
-  let t=tickets[i],interest=calcInterest(t);
-  $('detail').innerHTML=`<div class="card">
-  <h2 style="text-align:center;margin:0">${localStorage.getItem('shopName')||''}</h2>
-  <p style="text-align:center;margin:4px">Licence No: ${localStorage.getItem('licenceNo')||''}</p>
-  <hr>
-  ${t.photo?`<img class="photo" src="${t.photo}">`:''}
-  ${t.jewelPhoto?`<img class="photo" src="${t.jewelPhoto}">`:''}
-  <h3>${t.name}</h3>
-  <p>Father / Husband: ${t.fatherHusband||'-'}<br>Phone: ${t.phone}<br>
-  Address: ${t.address}<br>${t.idType}: ${t.idNumber}</p>
-  <p>${t.metal} ${t.item} | Purity: ${t.purity}${t.metal==='Gold'?'K':''} | Rate: ₹${money(t.metalRate)}/g<br>
-  Gross: ${t.gross}g | Deduction: ${t.deduction}g | Net: ${Number(t.net).toFixed(3)}g | Pure: ${Number(t.pure).toFixed(3)}g<br>
-  Total Value: ₹${money(t.value)} | LTV: ${t.ltv}%</p>
-  <p>Loan Amount: ₹${money(t.principal)} (${t.disburseMode})<br>
-  Interest: ₹${money(interest)}<br>Total: <b>₹${money(t.principal+interest)}</b></p>
-  <p>Pawn Date: ${t.pawnDate}<br>Duration: ${t.duration} days<br>
-  Maturity Date: <b>${t.maturityDate}</b></p>
-  <h4>Record Payment</h4>
-  <div class="grid">
-  <div><label>Type</label><select id="payType"><option>Interest</option><option>Principal</option><option>Full Settlement</option></select></div>
-  <div><label>Amount (₹)</label><input id="payAmount" type="number"></div>
-  <div><label>Payment Option</label><select id="payMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option></select></div>
+ let t=tickets[i],s=shop(),b=balance(t);
+ $('detail').innerHTML=`<div class="card">
+ <div class="receipt">
+  <div class="receipt-top">
+   <div><h2>${s.name}</h2>
+   <p><span class="licence">Licence No: ${s.licence}</span></p>
+   <p>${s.address}<br>Cell: ${s.cell}</p></div>
+   <div>${logoData?`<img class="logo" src="${logoData}">`:'<div class="logo-text">M</div>'}
+   <div class="date-box">Date: ${today()}</div></div>
   </div>
-  <button onclick="recordPayment(${i})">Save Payment</button>
-  <button class="gray" onclick="renewTicket(${i})">Renew</button>
-  <button class="gray" onclick="window.print()">Print Ticket</button>
-  <button class="red" onclick="closeTicket(${i})">Close Ticket</button>
-  <h4>Payment History</h4>
-  ${t.payments.length?t.payments.map(p=>`<p>${p.date} - ${p.type}: ₹${money(p.amount)} (${p.mode||'Cash'})</p>`).join(''):'<p>No payments</p>'}
-  <h4>Renewal History</h4>
-  ${t.renewals.length?t.renewals.map(r=>`<p>${r.date} - ${r.duration} days, Maturity: ${r.maturityDate}</p>`).join(''):'<p>No renewals</p>'}
-  </div>`;
-  window.scrollTo(0,document.body.scrollHeight);
+
+  <div class="receipt-body">
+   <div class="receipt-main">
+   <div class="loan-strip"><span>Loan No: ${t.loanNo||'-'}</span><span>${t.metal}</span></div>
+
+   <div class="section-title">Customer Details</div>
+   <div class="customer-box">
+   <b>Pledger Name:</b> ${t.name}<br>
+   <b>Address:</b> ${t.address||'-'}<br>
+   <b>Phone:</b> ${t.phone||'-'}<br>
+   <b>ID Proof Number:</b> ${t.idNumber||'-'}
+   </div>
+
+   <div class="section-title">Jewel Details</div>
+   <table>
+   <tr><td>Jewel Name / Item</td><td><b>${t.metal} ${t.item}</b></td></tr>
+   <tr><td>Gross Weight</td><td><b>${t.gross} g</b></td></tr>
+   <tr><td>Net Weight</td><td><b>${t.net} g</b></td></tr>
+   <tr><td>Purity</td><td><b>${t.purity}${t.metal==='Gold'?'K':''}</b></td></tr>
+   <tr><td>Rate Per Gram</td><td><b>₹${money(t.metalRate)}</b></td></tr>
+   <tr><td>Market Value</td><td><b>₹${money(t.value)}</b></td></tr>
+   </table>
+
+   <div class="section-title">Loan Details</div>
+   <table>
+   <tr><td>Loan Amount (${t.disburseMode})</td><td><b>₹${money(t.originalPrincipal)}</b></td></tr>
+   <tr><td>Pledge Date</td><td><b>${t.pawnDate}</b></td></tr>
+   <tr><td>Due Date</td><td><b>${t.dueDate}</b></td></tr>
+   <tr><td>Balance Principal</td><td><b>₹${money(b.principalBalance)}</b></td></tr>
+   <tr><td>Balance Interest</td><td><b>₹${money(b.interestBalance)}</b></td></tr>
+   <tr class="total-row"><td>Total Balance</td><td><b>₹${money(b.total)}</b></td></tr>
+   </table>
+   </div>
+
+   <div class="photos">
+   ${t.photo?`<img class="photo" src="${t.photo}"><br><small>Customer Photo</small><br><br>`:''}
+   ${t.jewelPhoto?`<img class="photo" src="${t.jewelPhoto}"><br><small>Jewel Photo</small>`:''}
+   </div>
+  </div>
+  <div class="receipt-footer">Thank You • ${s.name} • Cell: ${s.cell}</div>
+ </div>
+
+ <div class="noprint"><h4>Repayment / Part Payment</h4>
+ <div class="grid">
+ <div><label>Payment For</label><select id="payType"><option>Interest</option><option>Principal</option><option>Full Settlement</option></select></div>
+ <div><label>Amount (₹)</label><input id="payAmount" type="number"></div>
+ <div><label>Payment Option</label><select id="payMode"><option>Cash</option><option>Card</option></select></div>
+ </div>
+ <button onclick="recordPayment(${i})">Save Payment</button>
+ <button class="gray" onclick="window.print()">Print Receipt</button>
+ <button class="red" onclick="closeTicket(${i})">Close Ticket</button>
+ <h4>Payment History</h4>
+ ${t.payments.length?t.payments.map(p=>`<p>${p.date} - ${p.type}: ₹${money(p.amount)} (${p.mode})</p>`).join(''):'<p>No payments</p>'}
+ </div>
+
+ <div class="backside">
+ <div class="back-head"><h3 style="margin:0">Terms & Conditions / விதிமுறைகள்</h3><p>${s.name} | Licence No: ${s.licence}</p></div>
+ <div class="back-body">
+ <div class="term"><b>1.</b> Interest should be paid once every month.<br>வட்டியை ஒவ்வொரு மாதமும் ஒரு முறை செலுத்த வேண்டும்.</div>
+ <div class="term"><b>2.</b> The pledged item should be redeemed within 3 months by paying the principal amount along with interest.<br>அடகு வைத்த நகையை அசல் மற்றும் வட்டியுடன் செலுத்தி 3 மாதங்களுக்குள் மீட்க வேண்டும்.</div>
+ <div class="term"><b>3.</b> This receipt must be brought at the time of redemption.<br>நகையை மீட்க வரும்போது இந்த ரசீதை கண்டிப்பாக கொண்டு வர வேண்டும்.</div>
+ <div class="sign">
+ <div>___________________<br><b>Pledgee Signature</b><br>அடகு கடை உரிமையாளர் கையொப்பம்</div>
+ <div>___________________<br><b>Pledger Signature</b><br>வாடிக்கையாளர் கையொப்பம்</div>
+ </div></div></div>
+ </div>`;
+ window.scrollTo(0,document.body.scrollHeight);
 }
 function recordPayment(i){
-  let amount=Number($('payAmount').value||0);
-  if(!amount){alert('Enter amount');return;}
-  tickets[i].payments.push({date:today(),type:$('payType').value,amount,mode:$('payMode').value});
-  if($('payType').value==='Principal') tickets[i].principal=Math.max(0,tickets[i].principal-amount);
-  if($('payType').value==='Full Settlement') tickets[i].status='Closed';
-  saveData();openTicket(i);
-}
-function renewTicket(i){
-  let days=prompt('Renewal duration in days?',tickets[i].duration);
-  if(!days) return;
-  tickets[i].pawnDate=today();tickets[i].duration=Number(days);
-  tickets[i].maturityDate=addDays(today(),days);tickets[i].status='Open';
-  tickets[i].renewals.push({date:today(),duration:Number(days),maturityDate:tickets[i].maturityDate});
-  saveData();alert('Renewed. New maturity: '+tickets[i].maturityDate);openTicket(i);
+ let amount=Number($('payAmount').value||0);if(!amount){alert('Enter amount');return;}
+ tickets[i].payments.push({date:today(),type:$('payType').value,amount,mode:$('payMode').value});
+ if($('payType').value==='Full Settlement')tickets[i].status='Closed';
+ saveData();openTicket(i);
 }
 function closeTicket(i){if(confirm('Close this ticket?')){tickets[i].status='Closed';saveData();show('tickets');}}
-show('ledger');
-</script>
-</body>
-</html>
+
+loadShop();$('pawnDate').value=today();updateMetal();show('ledger');
+</script></body></html>
