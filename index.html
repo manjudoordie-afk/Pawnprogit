@@ -179,7 +179,7 @@ function saveData(){localStorage.setItem('pawnTickets',JSON.stringify(tickets));
 function saveTicket(){
  if(!$('name').value||!$('loanNo').value||!$('principal').value){alert('Pledger Name, Loan Number, Loan Amount required');return;}
  let c=calculate();
- if(Number($('principal').value)>c.eligible){alert('Loan amount LTV limit-a vida adhigam. Maximum: ₹'+money(c.eligible));return;}
+ if(Number($('principal').value)>c.value){alert('Loan amount LTV limit-a vida adhigam. Maximum: ₹'+money(c.value));return;}
  let t={id:'T'+Date.now(),loanNo:$('loanNo').value,name:$('name').value,phone:$('phone').value,address:$('address').value,idNumber:$('idNumber').value,photo:photoData,jewelPhoto:jewelData,metal:$('metal').value,item:$('item').value,gross:Number($('gross').value),net:Number($('net').value),purity:$('purity').value,metalRate:Number($('metalRate').value),pure:c.pure,value:c.value,ltv:Number($('ltv').value),originalPrincipal:Number($('principal').value),rate:Number($('rate').value),rateType:$('rateType').value,pawnDate:$('pawnDate').value,dueDate:$('dueDate').value,disburseMode:$('disburseMode').value,status:'Open',payments:[]};
  tickets.unshift(t);saveData();alert('Ticket saved. Due Date: '+t.dueDate);show('tickets');
 }
