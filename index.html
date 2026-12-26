@@ -112,7 +112,7 @@ td:last-child{text-align:right;color:#14532d}
 
 <script>
 let tickets=JSON.parse(localStorage.getItem('pawnTickets')||'[]');
-let photoData='',jewelData='',logoData=localStorage.getItem('shopLogo')||'';
+let photoData='',jewelData='',logoData='IMG_6929.jpeg';
 const $=id=>document.getElementById(id);
 const money=n=>Math.round(Number(n||0)).toLocaleString('en-IN');
 const today=()=>new Date().toISOString().slice(0,10);
