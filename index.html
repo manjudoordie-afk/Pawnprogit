@@ -1,16 +1,12 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manju Nagai Adagu Kadai</title>
 <style>
 body{font-family:Arial;margin:10px;background:#f5f5f5}input,select{width:100%;padding:10px;margin:4px 0 10px;box-sizing:border-box;font-size:16px}button{width:100%;padding:14px;background:green;color:#fff;font-size:18px;border:0;border-radius:8px;margin:5px 0}.form{background:#fff;padding:15px;border-radius:10px;margin-bottom:10px}.dash{background:#fff3cd;padding:15px;border-radius:10px;margin-bottom:10px;font-size:18px;line-height:1.8}.loan{background:#fff;padding:10px;margin:5px 0;border-radius:8px}.close{background:red;padding:8px;font-size:15px}
-#receipt{display:none;background:#fff}.page{padding:15px}.center{text-align:center}h1{margin:2px;font-size:24px}table{width:100%;border-collapse:collapse}td{border:1px solid #999;padding:6px;font-size:14px}.head{background:#eee;font-weight:bold}.photos{display:flex;gap:10px}.photos div{flex:1;text-align:center}.photos img{width:100%;height:220px;object-fit:cover;border:1px solid #999}.sign{display:flex;justify-content:space-between;margin-top:70px}.sign div{border-top:1px solid #000;padding-top:5px;width:40%;text-align:center}
-@media print{body{margin:0;background:#fff}.form,.dash,#loans{display:none}#receipt{display:block}.page{page-break-after:always;height:96vh;box-sizing:border-box}.page:last-child{page-break-after:auto}}
+#receipt{display:none;background:#fff}.page{padding:15px}.center{text-align:center}h1{margin:2px;font-size:24px}table{width:100%;border-collapse:collapse}td{border:1px solid #999;padding:4px 6px;font-size:13px}.head{background:#eee;font-weight:bold}.photos{display:flex;gap:10px;margin-top:8px}.photos div{flex:1;text-align:center}.photos img{width:100%;height:150px;object-fit:cover;border:1px solid #999}.sign{display:flex;justify-content:space-between;margin-top:70px}.sign div{border-top:1px solid #000;padding-top:5px;width:40%;text-align:center}
+@page{size:A4;margin:0}
+@media print{body{margin:0;background:#fff}.form,.dash,#loans{display:none}#receipt{display:block}.page{page-break-after:always;height:100vh;box-sizing:border-box}.page:last-child{page-break-after:auto}}
 </style></head><body>
-
-<div class="dash"><h2 class="center">Dashboard</h2><div id="dash"></div>
-<label>Expense Name</label><input id="expname" placeholder="Tea, Travel...">
-<label>Expense Amount</label><input id="expamt" type="number">
-<button onclick="addExpense()">Add Expense</button></div>
+<div class="dash"><h2 class="center">Dashboard</h2><div id="dash"></div><label>Expense Name</label><input id="expname"><label>Expense Amount</label><input id="expamt" type="number"><button onclick="addExpense()">Add Expense</button></div>
 <div id="loans"></div>
-
 <div class="form"><h2 class="center">Manju Nagai Adagu Kadai</h2>
 <label>Pledger Name</label><input id="name"><label>Address</label><input id="address"><label>Phone</label><input id="phone" type="tel">
 <label>ID Proof</label><select id="idtype"><option>Aadhaar</option><option>Voter ID</option><option>PAN Card</option><option>Driving Licence</option><option>Ration Card</option></select>
@@ -33,47 +29,33 @@ body{font-family:Arial;margin:10px;background:#f5f5f5}input,select{width:100%;pa
 <label>Jewel Photo</label><input id="jphoto" type="file" accept="image/*">
 <button onclick="make()">Save Loan + Print PDF</button></div>
 <div id="receipt"></div>
-
 <script>
-const $=id=>document.getElementById(id);
-const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-let loans=JSON.parse(localStorage.loans||'[]'), expenses=JSON.parse(localStorage.expenses||'[]');
+const $=id=>document.getElementById(id);const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+let loans=JSON.parse(localStorage.loans||'[]'),expenses=JSON.parse(localStorage.expenses||'[]');
 function save(){localStorage.loans=JSON.stringify(loans);localStorage.expenses=JSON.stringify(expenses);dash();}
-function dash(){
- let a=loans.filter(x=>x.status=='Active'),c=loans.filter(x=>x.status=='Closed');
- let aLoan=a.reduce((s,x)=>s+x.loan,0),aInt=a.reduce((s,x)=>s+x.interest,0),cInt=c.reduce((s,x)=>s+x.interest,0),exp=expenses.reduce((s,x)=>s+x.amount,0),net=cInt-exp;
- $('dash').innerHTML=`Total Active Loan = <b>${money(aLoan)}</b> (${a.length})<br>Total Active Loan Int = <b>${money(aInt)}</b><br>Total Closed Loan Int = <b>${money(cInt)}</b> (${c.length})<br>Expenses = <b>${money(exp)}</b><br>Net ${net>=0?'Profit':'Loss'} = <b>${money(net)}</b>`;
- $('loans').innerHTML=loans.map((x,i)=>`<div class="loan"><b>#${x.no} ${x.name}</b> - ${money(x.loan)} - Int ${money(x.interest)} - ${x.status}${x.status=='Active'?`<button class="close" onclick="closeLoan(${i})">Close Loan</button>`:''}</div>`).join('');
-}
+function dash(){let a=loans.filter(x=>x.status=='Active'),c=loans.filter(x=>x.status=='Closed');let aLoan=a.reduce((s,x)=>s+x.loan,0),aInt=a.reduce((s,x)=>s+x.interest,0),cInt=c.reduce((s,x)=>s+x.interest,0),exp=expenses.reduce((s,x)=>s+x.amount,0),net=cInt-exp;$('dash').innerHTML=`Total Active Loan = <b>${money(aLoan)}</b> (${a.length})<br>Total Active Loan Int = <b>${money(aInt)}</b><br>Total Closed Loan Int = <b>${money(cInt)}</b> (${c.length})<br>Expenses = <b>${money(exp)}</b><br>Net ${net>=0?'Profit':'Loss'} = <b>${money(net)}</b>`;$('loans').innerHTML=loans.map((x,i)=>`<div class="loan"><b>#${x.no} ${x.name}</b> - ${money(x.loan)} - Int ${money(x.interest)} - ${x.status}${x.status=='Active'?`<button class="close" onclick="closeLoan(${i})">Close Loan</button>`:''}</div>`).join('');}
 function closeLoan(i){if(confirm('Close this loan?')){loans[i].status='Closed';save();}}
 function addExpense(){let a=+$('expamt').value;if(!a)return alert('Amount podunga');expenses.push({name:$('expname').value,amount:a});$('expname').value='';$('expamt').value='';save();}
-function metalChange(){
- if($('metal').value=='Gold'){$('purity').innerHTML='<option>24</option><option selected>22</option><option>18</option>';$('ltv').innerHTML='<option>70</option><option selected>75</option><option>80</option><option>85</option>';$('irate').value=2;$('ratelabel').textContent='Gold Rate Per Gram (24K)';if($('rate').value<1000)$('rate').value=12500;}
- else{$('purity').innerHTML='<option>999</option><option selected>925</option><option>800</option>';$('ltv').innerHTML='<option>55</option><option selected>60</option><option>65</option><option>70</option>';$('irate').value=3;$('ratelabel').textContent='Silver Rate Per Gram (999)';if($('rate').value>1000)$('rate').value=180;}
- calc();
-}
+function metalChange(){if($('metal').value=='Gold'){$('purity').innerHTML='<option>24</option><option selected>22</option><option>18</option>';$('ltv').innerHTML='<option>70</option><option selected>75</option><option>80</option><option>85</option>';$('irate').value=2;$('ratelabel').textContent='Gold Rate Per Gram (24K)';if($('rate').value<1000)$('rate').value=12500;}else{$('purity').innerHTML='<option>999</option><option selected>925</option><option>800</option>';$('ltv').innerHTML='<option>55</option><option selected>60</option><option>65</option><option>70</option>';$('irate').value=3;$('ratelabel').textContent='Silver Rate Per Gram (999)';if($('rate').value>1000)$('rate').value=180;}calc();}
 function calc(){let net=+$('net').value||0,rate=+$('rate').value||0,p=+$('purity').value;let market=$('metal').value=='Gold'?p/24*net*rate:net*p/1000*rate;let loan=market*(+$('ltv').value)/100;let interest=loan*(+$('irate').value)/100;$('market').value=Math.round(market);$('loan').value=Math.round(loan);$('interest').value=Math.round(interest);$('total').value=Math.round(loan+interest);}
 function calcDate(){let d=new Date($('pledge').value);d.setMonth(d.getMonth()+3);$('due').value=d.toISOString().slice(0,10);}
 function photo(id,cb){let f=$(id).files[0];if(!f)return cb('');let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f);}
 function make(){calc();photo('cphoto',cp=>photo('jphoto',jp=>{
- let purity=$('metal').value=='Gold'?$('purity').value+'K':$('purity').value;
- let loanNo=localStorage.loanNo=(+localStorage.loanNo||912)+1;
- loans.push({no:loanNo,name:$('name').value,loan:+$('loan').value,interest:+$('interest').value,status:'Active'});save();
- $('receipt').innerHTML=`
- <div class="page"><div class="center"><h1>Manju Nagai Adagu Kadai</h1>Licence No: 02/2026-27<br>Panamarathupatti (Village), Kallavi (PO), Uthangarai Main Road, Opp. Kutty Hotel<br>Cell: 6383249906</div>
- <p><b>Date:</b> ${$('pledge').value} &nbsp; <b>Loan No:</b> ${loanNo} &nbsp; <b>${$('metal').value}</b></p>
- <table><tr><td class="head" colspan="2">Customer Details</td></tr>
- <tr><td>Pledger Name</td><td>${$('name').value}</td></tr><tr><td>Address</td><td>${$('address').value}</td></tr><tr><td>Phone</td><td>${$('phone').value}</td></tr><tr><td>${$('idtype').value} Number</td><td>${$('idno').value}</td></tr>
- <tr><td class="head" colspan="2">Jewel Details</td></tr>
- <tr><td>Jewel Name / Item</td><td>${$('item').value}</td></tr><tr><td>Gross Weight</td><td>${$('gross').value} g</td></tr><tr><td>Net Weight</td><td>${$('net').value} g</td></tr><tr><td>Purity</td><td>${purity}</td></tr><tr><td>Market Value</td><td>${money($('market').value)}</td></tr>
- <tr><td class="head" colspan="2">Loan Details</td></tr>
- <tr><td>LTV</td><td>${$('ltv').value}%</td></tr><tr><td>Loan Amount (Cash)</td><td>${money($('loan').value)}</td></tr><tr><td>Interest Rate</td><td>${$('irate').value}% Per Month</td></tr><tr><td>Interest Amount</td><td>${money($('interest').value)}</td></tr><tr><td>Total Payable</td><td>${money($('total').value)}</td></tr><tr><td>Pledge Date</td><td>${$('pledge').value}</td></tr><tr><td>Due Date</td><td>${$('due').value}</td></tr><tr><td>Redemption Date</td><td>${$('due').value}</td></tr></table></div>
- <div class="page"><div class="photos"><div><b>Customer Photo</b>${cp?`<img src="${cp}">`:''}</div><div><b>Jewel Photo</b>${jp?`<img src="${jp}">`:''}</div></div>
- <h3 class="center">நிபந்தனைகள்</h3>
- <p>1. இந்த அடகு ரசீது காலம் அடகு வைத்த தேதியிலிருந்து ஒரு வருடம் ஆகும்.</p><p>2. தவணை தேதிக்குள் அசல் மற்றும் வட்டியைச் செலுத்தி நகையை மீட்க வேண்டும்.</p><p>3. நகையை மீட்க அசல் மற்றும் வட்டியைச் செலுத்திய பிறகு, நகை 24 மணி நேரத்திற்குப் பிறகு வழங்கப்படும்.</p><p>4. தவணை தேதிக்குப் பிறகு நகை மீட்கப்படாவிட்டால், சட்டப்படி பொது ஏலம் விடப்படும்.</p><p>5. நகையை மீட்க வரும்போது இந்த அசல் ரசீதை கட்டாயம் கொண்டு வர வேண்டும்.</p><p>6. ரசீது தொலைந்து போனால் உடனடியாக கடைக்குத் தெரிவிக்க வேண்டும். அடையாள சான்று காட்டிய பிறகே நகை வழங்கப்படும்.</p><p>7. நகையின் எடை மற்றும் தரம் ரசீதில் குறிப்பிட்டபடியே ஏற்றுக் கொள்ளப்படும்.</p><p>8. அடகு வைத்தவர் அல்லாத வேறு நபர் நகையை மீட்க வந்தால், உரிய அடையாள சான்று மற்றும் அனுமதி தேவை.</p>
- <div class="sign"><div>அடகு வைத்தவர் கையொப்பம்</div><div>கடை உரிமையாளர் கையொப்பம்</div></div>
- <p class="center">Thank You • Manju Nagai Adagu Kadai • Cell: 6383249906</p></div>`;
- setTimeout(()=>window.print(),300);
-}));}
+let purity=$('metal').value=='Gold'?$('purity').value+'K':$('purity').value;let loanNo=localStorage.loanNo=(+localStorage.loanNo||912)+1;
+loans.push({no:loanNo,name:$('name').value,loan:+$('loan').value,interest:+$('interest').value,status:'Active'});save();
+$('receipt').innerHTML=`
+<div class="page"><div class="center"><h1>Manju Nagai Adagu Kadai</h1>Licence No: 02/2026-27<br>Panamarathupatti (Village), Kallavi (PO), Uthangarai Main Road, Opp. Kutty Hotel<br>Cell: 6383249906</div>
+<p><b>Date:</b> ${$('pledge').value} &nbsp; <b>Loan No:</b> ${loanNo} &nbsp; <b>${$('metal').value}</b></p>
+<table><tr><td class="head" colspan="2">Customer Details</td></tr>
+<tr><td>Pledger Name</td><td>${$('name').value}</td></tr><tr><td>Address</td><td>${$('address').value}</td></tr><tr><td>Phone</td><td>${$('phone').value}</td></tr><tr><td>${$('idtype').value} Number</td><td>${$('idno').value}</td></tr>
+<tr><td class="head" colspan="2">Jewel Details</td></tr>
+<tr><td>Jewel Name / Item</td><td>${$('item').value}</td></tr><tr><td>Gross Weight</td><td>${$('gross').value} g</td></tr><tr><td>Net Weight</td><td>${$('net').value} g</td></tr><tr><td>Purity</td><td>${purity}</td></tr><tr><td>Market Value</td><td>${money($('market').value)}</td></tr>
+<tr><td class="head" colspan="2">Loan Details</td></tr>
+<tr><td>LTV</td><td>${$('ltv').value}%</td></tr><tr><td>Loan Amount (Cash)</td><td>${money($('loan').value)}</td></tr><tr><td>Interest Rate</td><td>${$('irate').value}% Per Month</td></tr><tr><td>Interest Amount</td><td>${money($('interest').value)}</td></tr><tr><td>Total Payable</td><td>${money($('total').value)}</td></tr><tr><td>Pledge Date</td><td>${$('pledge').value}</td></tr><tr><td>Due Date</td><td>${$('due').value}</td></tr><tr><td>Redemption Date</td><td>${$('due').value}</td></tr></table>
+<div class="photos"><div><b>Customer Photo</b>${cp?`<img src="${cp}">`:''}</div><div><b>Jewel Photo</b>${jp?`<img src="${jp}">`:''}</div></div></div>
+<div class="page"><h3 class="center">நிபந்தனைகள்</h3>
+<p>1. இந்த அடகு ரசீது காலம் அடகு வைத்த தேதியிலிருந்து ஒரு வருடம் ஆகும்.</p><p>2. தவணை தேதிக்குள் அசல் மற்றும் வட்டியைச் செலுத்தி நகையை மீட்க வேண்டும்.</p><p>3. நகையை மீட்க அசல் மற்றும் வட்டியைச் செலுத்திய பிறகு, நகை 24 மணி நேரத்திற்குப் பிறகு வழங்கப்படும்.</p><p>4. தவணை தேதிக்குப் பிறகு நகை மீட்கப்படாவிட்டால், சட்டப்படி பொது ஏலம் விடப்படும்.</p><p>5. நகையை மீட்க வரும்போது இந்த அசல் ரசீதை கட்டாயம் கொண்டு வர வேண்டும்.</p><p>6. ரசீது தொலைந்து போனால் உடனடியாக கடைக்குத் தெரிவிக்க வேண்டும். அடையாள சான்று காட்டிய பிறகே நகை வழங்கப்படும்.</p><p>7. நகையின் எடை மற்றும் தரம் ரசீதில் குறிப்பிட்டபடியே ஏற்றுக் கொள்ளப்படும்.</p><p>8. அடகு வைத்தவர் அல்லாத வேறு நபர் நகையை மீட்க வந்தால், உரிய அடையாள சான்று மற்றும் அனுமதி தேவை.</p>
+<div class="sign"><div>அடகு வைத்தவர் கையொப்பம்</div><div>கடை உரிமையாளர் கையொப்பம்</div></div></div>`;
+setTimeout(()=>window.print(),300);}));}
 $('pledge').value=new Date().toISOString().slice(0,10);metalChange();calcDate();dash();
 </script></body></html>
