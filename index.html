@@ -79,3 +79,17 @@ $('pledge').value=new Date().toISOString().slice(0,10);metalChange();calcDate();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 <a href="pay.html" style="position:fixed;left:16px;bottom:95px;z-index:9998;background:#1565c0;color:#fff;padding:14px 18px;border-radius:30px;font-size:16px;font-weight:bold;text-decoration:none">🔗 Customer Link</a></body></html>
+<button onclick="sendCustomerLink()" style="position:fixed;left:16px;bottom:95px;z-index:9998;background:#1565c0;color:#fff;border:0;padding:14px 18px;border-radius:30px;font-size:16px;font-weight:bold">🔗 Customer Link</button>
+<script>
+function sendCustomerLink(){
+let t=document.body.innerText;
+let loan=(t.match(/Loan No:\s*(\S+)/)||[])[1]||'';
+let name=(t.match(/Pledger Name\s+([^\n]+)/)||[])[1]||'';
+let amt=((t.match(/Total Payable\s+₹?([\d,]+)/)||[])[1]||'').replace(/,/g,'');
+if(!loan||!amt){alert('First oru loan open pannunga ma');return;}
+let base=location.pathname.replace(/index\.html$/,'');
+let link=location.origin+base+'pay.html?n='+encodeURIComponent(name)+'&l='+encodeURIComponent(loan)+'&a='+amt;
+let msg='Vanakkam '+name+', Manju Nagai Adagu Kadai Loan No '+loan+' Total Payable ₹'+amt+'. Inga press panni pay pannunga: '+link;
+location.href='https://api.whatsapp.com/send?text='+encodeURIComponent(msg);
+}
+</script>
