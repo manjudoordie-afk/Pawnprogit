@@ -513,3 +513,14 @@ alert(msg||'No data');
 },1000);
 }
 </script>
+<script>
+if(location.search.includes('clear=1')){
+setTimeout(function(){
+if(confirm('Clear all test data and photos?')){
+localStorage.clear();
+alert('Storage cleared. Now open the app again.');
+location.href=location.pathname+'?v=20';
+}
+},500);
+}
+</script>
