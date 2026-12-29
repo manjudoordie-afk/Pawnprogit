@@ -318,3 +318,18 @@ seen[key]=b;
 });
 },500);
 </script>
+<style>
+@media print{
+#hideRateRow{display:none!important}
+}
+</style>
+<script>
+setInterval(function(){
+document.querySelectorAll('tr').forEach(function(r){
+let c=r.querySelectorAll('td');
+if(c.length>=2&&c[0].innerText.trim()==='Interest Rate'){
+r.id='hideRateRow';
+}
+});
+},500);
+</script>
