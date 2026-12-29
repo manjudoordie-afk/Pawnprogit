@@ -112,3 +112,45 @@ if(e.textContent.includes('Customer Link'))e.style.display='';
 },300);
 });
 </script>
+<button id="partBtn" style="position:fixed;left:12px;bottom:145px;width:auto!important;z-index:9999;background:#2e7d32;color:#fff;border:0;padding:10px 14px;border-radius:25px;font-size:14px;font-weight:bold">💵 Part Payment</button>
+<script>
+function getLoanNo(){
+let m=document.body.innerText.match(/Loan No:\s*(\S+)/);
+return m?m[1]:'';
+}
+function getParts(loan){
+try{return JSON.parse(localStorage.getItem('partPayments')||'{}')[loan]||[];}catch(e){return[];}
+}
+document.getElementById('partBtn').onclick=function(){
+let loan=getLoanNo();
+if(!loan){alert('First oru loan open pannunga ma');return;}
+let old=getParts(loan);
+let hist=old.length?'\n\nMunnadi pay pannadhu:\n'+old.map(function(p){return p.date+' - '+p.type+' ₹'+p.amt;}).join('\n'):'';
+let c=prompt('Loan No '+loan+'\n\n1 = Interest\n2 = Principal\n\nNumber type pannunga'+hist);
+if(c===null)return;
+let type=c.trim()==='1'?'Interest':c.trim()==='2'?'Principal':'';
+if(!type){alert('1 illa 2 type pannunga ma');return;}
+let amt=parseFloat(prompt(type+' evlo amount kuduthanga? ₹'));
+if(!amt||amt<=0){alert('Correct amount type pannunga ma');return;}
+let all={};
+try{all=JSON.parse(localStorage.getItem('partPayments')||'{}');}catch(e){}
+if(!all[loan])all[loan]=[];
+all[loan].push({type:type,amt:amt,date:new Date().toLocaleDateString('en-IN')});
+localStorage.setItem('partPayments',JSON.stringify(all));
+alert('Save aayiduchu ma\nLoan No '+loan+'\n'+type+' ₹'+amt);
+};
+let oldSend=window.sendCustomerLink;
+window.sendCustomerLink=function(){
+let t=document.body.innerText;
+let loan=getLoanNo();
+let name=(t.match(/Pledger Name\s+([^\n]+)/)||[])[1]||'';
+let amt=parseFloat(((t.match(/Total Payable\s+₹?([\d,]+)/)||[])[1]||'0').replace(/,/g,''));
+let paid=getParts(loan).reduce(function(s,p){return s+p.amt;},0);
+amt=Math.max(0,amt-paid);
+if(!loan||!amt){alert('First oru loan open pannunga ma');return;}
+let base=location.pathname.replace(/index\.html$/,'');
+let link=location.origin+base+'pay.html?n='+encodeURIComponent(name)+'&l='+encodeURIComponent(loan)+'&a='+amt;
+let msg='Vanakkam '+name+', Manju Nagai Adagu Kadai Loan No '+loan+' Balance ₹'+amt+'. Inga press panni pay pannunga: '+link;
+location.href='https://api.whatsapp.com/send?text='+encodeURIComponent(msg);
+};
+</script>
