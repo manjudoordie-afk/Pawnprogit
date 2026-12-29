@@ -93,3 +93,22 @@ let msg='Vanakkam '+name+', Manju Nagai Adagu Kadai Loan No '+loan+' Total Payab
 location.href='https://api.whatsapp.com/send?text='+encodeURIComponent(msg);
 }
 </script>
+<script>
+document.querySelectorAll('button,a').forEach(function(e){
+if(e.textContent.includes('Customer Link')){
+e.style.cssText='position:fixed;left:12px;bottom:95px;width:auto!important;z-index:9999;background:#1565c0;color:#fff;border:0;padding:10px 14px;border-radius:25px;font-size:14px;font-weight:bold;text-decoration:none';
+}
+});
+document.addEventListener('focusin',function(){
+document.querySelectorAll('button,a').forEach(function(e){
+if(e.textContent.includes('Customer Link'))e.style.display='none';
+});
+});
+document.addEventListener('focusout',function(){
+setTimeout(function(){
+document.querySelectorAll('button,a').forEach(function(e){
+if(e.textContent.includes('Customer Link'))e.style.display='';
+});
+},300);
+});
+</script>
