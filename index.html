@@ -427,3 +427,65 @@ if(!amount)return;
 window.location.href='upi://pay?pa='+encodeURIComponent(upiId)+'&pn='+encodeURIComponent('Pawn Loan Payment')+'&am='+encodeURIComponent(amount)+'&cu=INR';
 },true);
 </script>
+<script>
+(function(){
+let oldSetItem=localStorage.setItem.bind(localStorage);
+function isLoanField(k,v){
+return /loan.*(no|number)|ticket.*(no|number)/i.test(k)||(k==='id'&&typeof v==='string'&&/^(LN|LOAN|TKT)/i.test(v));
+}
+function collectNumbers(data,set){
+if(!data||typeof data!=='object')return;
+for(let k in data){
+if(isLoanField(k,data[k]))set.add(String(data[k]));
+collectNumbers(data[k],set);
+}
+}
+function patchNewLoan(data,oldNumbers,manual){
+if(!data||typeof data!=='object')return false;
+let changed=false;
+for(let k in data){
+if(isLoanField(k,data[k])&&!oldNumbers.has(String(data[k]))){
+window.lastAutoLoanNo=String(data[k]);
+data[k]=manual;
+changed=true;
+}else if(patchNewLoan(data[k],oldNumbers,manual)){
+changed=true;
+}
+}
+return changed;
+}
+localStorage.setItem=function(key,value){
+try{
+let box=document.getElementById('manualLoanNo');
+let manual=box?box.value.trim():'';
+if(manual&&typeof value==='string'&&(value.startsWith('[')||value.startsWith('{'))){
+let data=JSON.parse(value);
+let oldNumbers=new Set();
+let oldValue=localStorage.getItem(key);
+if(oldValue){try{collectNumbers(JSON.parse(oldValue),oldNumbers);}catch(e){}}
+if(patchNewLoan(data,oldNumbers,manual)){
+value=JSON.stringify(data);
+setTimeout(function(){if(box)box.value='';},1000);
+}
+}
+}catch(e){}
+oldSetItem(key,value);
+};
+setInterval(function(){
+if(!window.lastAutoLoanNo)return;
+let box=document.getElementById('manualLoanNo');
+document.querySelectorAll('body *').forEach(function(el){
+if(el.children.length===0&&el.innerText&&el.innerText.includes(window.lastAutoLoanNo)){
+el.innerText=el.innerText.split(window.lastAutoLoanNo).join(window.manualLoanSaved||el.innerText);
+}
+});
+},500);
+document.addEventListener('click',function(e){
+let btn=e.target.closest('button');
+let box=document.getElementById('manualLoanNo');
+if(btn&&box&&box.value.trim()&&/save|create|submit/i.test(btn.innerText)){
+window.manualLoanSaved=box.value.trim();
+}
+},true);
+})();
+</script>
