@@ -272,3 +272,32 @@ return;
 }
 },500);
 </script>
+<script>
+window._btns=window._btns||[];
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+let t=b.innerText||'';
+if((t.includes('Part Payment')||t.includes('Customer Link'))&&!window._btns.includes(b)){
+window._btns.push(b);
+}
+});
+let partRow=document.getElementById('partRow');
+if(!partRow||window._btns.length===0)return;
+let actionRow=document.getElementById('actionRow');
+if(!actionRow){
+actionRow=document.createElement('tr');
+actionRow.id='actionRow';
+let td=document.createElement('td');
+td.colSpan=2;
+td.style.cssText='padding:8px 4px;text-align:center';
+actionRow.appendChild(td);
+partRow.parentNode.insertBefore(actionRow,partRow.nextSibling);
+}
+let td=actionRow.querySelector('td');
+window._btns.forEach(function(b){
+b.style.cssText='position:static;width:48%!important;display:inline-block;margin:2px;padding:12px 4px;border:0;border-radius:10px;color:#fff;font-weight:bold;font-size:14px';
+b.style.background=(b.innerText.includes('Part'))?'#2e7d32':'#1565c0';
+if(b.parentNode!==td)td.appendChild(b);
+});
+},500);
+</script>
