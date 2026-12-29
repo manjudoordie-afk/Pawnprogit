@@ -189,3 +189,35 @@ document.getElementById('partBox').style.display='none';
 alert('Saved successfully\nLoan No '+loan+'\n'+type+' ₹'+amt);
 };
 </script>
+<script>
+setInterval(function(){
+let loan=(typeof getLoanNo==='function')?getLoanNo():'';
+let old=document.getElementById('partSummary');
+if(!loan){if(old)old.remove();return;}
+let parts=(typeof getParts==='function')?getParts(loan):[];
+let interest=0,principal=0;
+parts.forEach(function(p){
+if(p.type==='Interest')interest+=p.amt;
+if(p.type==='Principal')principal+=p.amt;
+});
+let total=parseFloat(((document.body.innerText.match(/Total Payable\s+₹?([\d,]+)/)||[])[1]||'0').replace(/,/g,''));
+let balance=Math.max(0,total-interest-principal);
+let html='<b>Part Payment Summary</b><br>'+
+'Interest Paid: ₹'+interest.toLocaleString('en-IN')+'<br>'+
+'Principal Paid: ₹'+principal.toLocaleString('en-IN')+'<br>'+
+'<b>Balance: ₹'+balance.toLocaleString('en-IN')+'</b>';
+if(old){old.innerHTML=html;return;}
+let box=document.createElement('div');
+box.id='partSummary';
+box.style.cssText='background:#e8f5e9;border:1px solid #2e7d32;border-radius:12px;padding:14px;margin:12px;font-family:sans-serif;line-height:1.7';
+box.innerHTML=html;
+let els=document.querySelectorAll('div,p,span');
+for(let i=0;i<els.length;i++){
+if(els[i].innerText&&els[i].innerText.trim().startsWith('Total Payable')){
+els[i].parentNode.insertBefore(box,els[i].nextSibling);
+return;
+}
+}
+document.body.appendChild(box);
+},1000);
+</script>
