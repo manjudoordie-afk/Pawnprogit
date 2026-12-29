@@ -154,3 +154,38 @@ let msg='Vanakkam '+name+', Manju Nagai Adagu Kadai Loan No '+loan+' Balance ₹
 location.href='https://api.whatsapp.com/send?text='+encodeURIComponent(msg);
 };
 </script>
+<div id="partBox" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;z-index:10000;padding:20px;border-radius:15px;box-shadow:0 0 20px #999;width:85%;max-width:340px;font-family:sans-serif">
+<h3 style="margin:0 0 15px">Part Payment</h3>
+<label>Payment for:</label>
+<select id="partType" style="width:100%;padding:12px;margin:8px 0 15px;font-size:16px;border-radius:8px">
+<option value="Interest">Interest</option>
+<option value="Principal">Principal</option>
+</select>
+<label>Amount ₹:</label>
+<input id="partAmt" type="number" placeholder="Example: 10000" style="width:100%;padding:12px;margin:8px 0 15px;font-size:16px;border-radius:8px;box-sizing:border-box">
+<button id="partSave" style="width:48%;background:#2e7d32;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:bold">Save</button>
+<button id="partCancel" style="width:48%;background:#eee;color:#000;border:0;padding:12px;border-radius:8px;font-weight:bold">Cancel</button>
+</div>
+<script>
+document.getElementById('partBtn').onclick=function(){
+if(!getLoanNo()){alert('Please open one loan first');return;}
+document.getElementById('partAmt').value='';
+document.getElementById('partBox').style.display='block';
+};
+document.getElementById('partCancel').onclick=function(){
+document.getElementById('partBox').style.display='none';
+};
+document.getElementById('partSave').onclick=function(){
+let loan=getLoanNo();
+let type=document.getElementById('partType').value;
+let amt=parseFloat(document.getElementById('partAmt').value);
+if(!amt||amt<=0){alert('Please type correct amount');return;}
+let all={};
+try{all=JSON.parse(localStorage.getItem('partPayments')||'{}');}catch(e){}
+if(!all[loan])all[loan]=[];
+all[loan].push({type:type,amt:amt,date:new Date().toLocaleDateString('en-IN')});
+localStorage.setItem('partPayments',JSON.stringify(all));
+document.getElementById('partBox').style.display='none';
+alert('Saved successfully\nLoan No '+loan+'\n'+type+' ₹'+amt);
+};
+</script>
