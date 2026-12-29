@@ -250,3 +250,25 @@ if(k==='Total Payable')c[1].innerText='₹'+(loanAmt+interest).toLocaleString('e
 });
 },500);
 </script>
+<script>
+setInterval(function(){
+let box=document.getElementById('partSummary');
+if(!box)return;
+if(document.getElementById('partRow'))return;
+let rows=document.querySelectorAll('tr');
+for(let i=0;i<rows.length;i++){
+let c=rows[i].querySelectorAll('td');
+if(c.length>=2&&c[0].innerText.trim()==='Total Payable'){
+let tr=document.createElement('tr');
+tr.id='partRow';
+let td=document.createElement('td');
+td.colSpan=2;
+box.style.margin='4px 0';
+td.appendChild(box);
+tr.appendChild(td);
+rows[i].parentNode.insertBefore(tr,rows[i].nextSibling);
+return;
+}
+}
+},500);
+</script>
