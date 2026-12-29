@@ -371,3 +371,13 @@ if(total)total.value=amount+i;
 body{padding:10mm}
 }
 </style>
+<script>
+setInterval(function(){
+let box=findBox('Loan Number')||findBox('Loan No')||findBox('Loan #');
+if(!box||box.dataset.manual)return;
+box.dataset.manual='yes';
+box.removeAttribute('readonly');
+box.value='';
+box.placeholder='Enter loan number';
+},500);
+</script>
