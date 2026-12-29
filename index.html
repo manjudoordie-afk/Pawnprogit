@@ -381,3 +381,13 @@ box.value='';
 box.placeholder='Enter loan number';
 },500);
 </script>
+<script>
+setInterval(function(){
+if(document.getElementById('manualLoanNo'))return;
+let nameBox=findBox('Pledger Name');
+if(!nameBox)return;
+let div=document.createElement('div');
+div.innerHTML='<label>Loan Number</label><input id="manualLoanNo" placeholder="Enter loan number" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;margin:5px 0 15px 0">';
+nameBox.parentElement.insertBefore(div,nameBox.previousElementSibling||nameBox);
+},500);
+</script>
