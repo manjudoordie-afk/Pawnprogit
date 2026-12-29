@@ -77,3 +77,30 @@ navigator.clipboard.writeText(buildLink());
 document.getElementById('msg').innerText='Link copy aagiduchu ma';
 }
 </script></body></html>
+<script>
+let words={
+'Manju Nagai Adagu Kadai':'மஞ்சு நகை அடகு கடை',
+'Loan No:':'கடன் எண்:',
+'Full Payment':'முழு தொகை செலுத்த',
+'Part Payment':'பகுதி தொகை செலுத்த',
+'Part amount ₹':'பகுதி தொகை ₹',
+'Indha Amount Pay Pannu':'இந்த தொகையை செலுத்தவும்',
+'GPay / PhonePe Pay Pannu':'GPay / PhonePe மூலம் செலுத்தவும்',
+'Pay Panniten, WhatsApp Receipt':'செலுத்திவிட்டேன், WhatsApp ரசீது',
+'Pay pannadhum screenshot WhatsApp-la anuppunga':'செலுத்திய பிறகு screenshot-ஐ WhatsApp-இல் அனுப்பவும்'
+};
+function tamilWords(){
+let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let node;
+while(node=walker.nextNode()){
+for(let k in words){
+if(node.nodeValue.includes(k))node.nodeValue=node.nodeValue.replace(k,words[k]);
+}
+}
+document.querySelectorAll('input').forEach(function(i){
+if(words[i.placeholder])i.placeholder=words[i.placeholder];
+});
+}
+tamilWords();
+setInterval(tamilWords,1000);
+</script>
