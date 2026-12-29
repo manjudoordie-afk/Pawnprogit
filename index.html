@@ -333,3 +333,35 @@ r.id='hideRateRow';
 });
 },500);
 </script>
+<script>
+function findBox(name){
+let labels=document.querySelectorAll('label');
+for(let l of labels){
+if(l.innerText.trim().startsWith(name)){
+let box=l.nextElementSibling;
+if(box&&box.tagName==='INPUT')return box;
+box=l.parentElement.querySelector('input');
+if(box)return box;
+}
+}
+return null;
+}
+setInterval(function(){
+let loan=findBox('Loan Amount');
+if(!loan||loan.dataset.editable)return;
+loan.dataset.editable='yes';
+loan.removeAttribute('readonly');
+loan.addEventListener('input',function(){
+setTimeout(function(){
+let rate=findBox('Interest Rate');
+let interest=findBox('Interest Amount');
+let total=findBox('Total Payable');
+let amount=Number(loan.value)||0;
+let r=rate?Number(rate.value)||0:0;
+let i=Math.round(amount*r/100);
+if(interest)interest.value=i;
+if(total)total.value=amount+i;
+},100);
+});
+},500);
+</script>
