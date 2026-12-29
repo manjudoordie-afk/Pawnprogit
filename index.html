@@ -221,3 +221,32 @@ return;
 document.body.appendChild(box);
 },1000);
 </script>
+<script>
+setInterval(function(){
+let rows=document.querySelectorAll('tr');
+let loanAmt=0,rate=0,pledge='';
+rows.forEach(function(r){
+let c=r.querySelectorAll('td');
+if(c.length<2)return;
+let k=c[0].innerText.trim();
+let v=c[1].innerText.trim();
+if(k==='Loan Amount (Cash)')loanAmt=parseFloat(v.replace(/[^0-9.]/g,''));
+if(k==='Interest Rate')rate=parseFloat(v);
+if(k==='Pledge Date')pledge=v;
+});
+if(!loanAmt||!rate||!pledge)return;
+let start=new Date(pledge+'T00:00:00');
+let today=new Date();today.setHours(0,0,0,0);
+let days=Math.floor((today-start)/86400000);
+let months=Math.ceil(days/15)/2;
+if(months<1)months=1;
+let interest=Math.round(loanAmt*rate/100*months);
+rows.forEach(function(r){
+let c=r.querySelectorAll('td');
+if(c.length<2)return;
+let k=c[0].innerText.trim();
+if(k==='Interest Amount')c[1].innerText='₹'+interest.toLocaleString('en-IN');
+if(k==='Total Payable')c[1].innerText='₹'+(loanAmt+interest).toLocaleString('en-IN');
+});
+},500);
+</script>
