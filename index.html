@@ -391,3 +391,39 @@ div.innerHTML='<label>Loan Number</label><input id="manualLoanNo" placeholder="E
 nameBox.parentElement.insertBefore(div,nameBox.previousElementSibling||nameBox);
 },500);
 </script>
+<script>
+document.addEventListener('click',function(e){
+let btn=e.target.closest('button,a');
+if(!btn)return;
+let text=btn.innerText||'';
+let isFull=text.includes('Full Amount')||text.includes('முழு');
+let isPart=text.includes('Part Amount')||text.includes('பகுதி');
+if(!isFull&&!isPart)return;
+e.preventDefault();
+e.stopPropagation();
+let page=document.documentElement.innerHTML+' '+Object.values(localStorage).join(' ');
+let upiMatch=page.match(/pa=([a-zA-Z0-9._-]+@[a-zA-Z]+)/)||page.match(/([a-zA-Z0-9._-]{3,}@(okhdfcbank|okicici|okaxis|oksbi|paytm|ybl|upi|apl|ibl|axl))/i);
+if(!upiMatch){alert('UPI ID not found. Please send screenshot of payment page.');return;}
+let upiId=decodeURIComponent(upiMatch[1]);
+let amount='';
+let href=btn.href||'';
+let amMatch=href.match(/[?&]am=([0-9.]+)/);
+if(amMatch)amount=amMatch[1];
+if(!amount){
+let inputs=document.querySelectorAll('input');
+for(let inp of inputs){
+let label=(inp.placeholder||'')+' '+(inp.id||'')+' '+(inp.name||'');
+if(/amount|pay/i.test(label)&&Number(inp.value)>0){amount=inp.value;break;}
+}
+}
+if(!amount){
+let nums=text.replace(/,/g,'').match(/[0-9]+(\.[0-9]+)?/g);
+if(nums)amount=nums[nums.length-1];
+}
+if(!amount||Number(amount)<=0){
+amount=prompt('Enter payment amount');
+if(!amount)return;
+}
+window.location.href='upi://pay?pa='+encodeURIComponent(upiId)+'&pn='+encodeURIComponent('Pawn Loan Payment')+'&am='+encodeURIComponent(amount)+'&cu=INR';
+},true);
+</script>
