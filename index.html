@@ -567,3 +567,19 @@ location.href=location.pathname+'?v=24';
 },500);
 }
 </script>
+<script>
+document.addEventListener('input',function(e){
+if(e.target.id==='manualLoanNo'){
+let manual=Number(e.target.value.trim());
+if(manual>0){
+localStorage.setItem('loanNo',String(manual-1));
+}
+}
+},true);
+document.addEventListener('click',function(e){
+let box=document.getElementById('manualLoanNo');
+if(box&&box.value.trim()){
+localStorage.setItem('loanNo',String(Number(box.value.trim())-1));
+}
+},true);
+</script>
