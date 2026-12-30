@@ -524,3 +524,24 @@ location.href=location.pathname+'?v=20';
 },500);
 }
 </script>
+<script>
+if(location.search.includes('check=3')){
+setTimeout(function(){
+let msg='BOXES:\n';
+document.querySelectorAll('input,select,textarea').forEach(function(el){
+msg+=(el.id||el.name||'no-id')+' = '+el.value+'\n';
+});
+msg+='\nBUTTONS:\n';
+document.querySelectorAll('button').forEach(function(b){
+msg+=b.innerText.trim()+'\n';
+});
+msg+='\nSTORAGE:\n';
+for(let i=0;i<localStorage.length;i++){
+let k=localStorage.key(i);
+let v=localStorage.getItem(k)||'';
+msg+=k+' = '+(v.length>60?Math.round(v.length/1024)+' KB':v)+'\n';
+}
+alert(msg);
+},1000);
+}
+</script>
