@@ -606,3 +606,15 @@ alert(msg||'Not found');
 });
 }
 </script>
+<script>
+if(location.search.includes('check=6')){
+fetch(location.pathname+'?v='+Date.now()).then(r=>r.text()).then(function(t){
+let lines=t.split('\n');
+let msg='';
+for(let i=60;i<90&&i<lines.length;i++){
+msg+=(i+1)+': '+lines[i].trim().substring(0,100)+'\n';
+}
+alert(msg);
+});
+}
+</script>
