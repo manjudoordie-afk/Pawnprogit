@@ -545,3 +545,25 @@ alert(msg);
 },1000);
 }
 </script>
+<script>
+if(location.search.includes('clear=3')){
+setTimeout(async function(){
+let names=[];
+try{
+let dbs=await indexedDB.databases();
+for(let db of dbs){
+names.push(db.name);
+indexedDB.deleteDatabase(db.name);
+}
+}catch(e){}
+localStorage.clear();
+sessionStorage.clear();
+try{
+let keys=await caches.keys();
+for(let k of keys)await caches.delete(k);
+}catch(e){}
+alert('Cleared storage: '+(names.join(', ')||'no database'));
+location.href=location.pathname+'?v=24';
+},500);
+}
+</script>
