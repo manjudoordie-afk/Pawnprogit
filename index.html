@@ -71,7 +71,7 @@ function calc(){let net=+$('net').value||0,rate=+$('rate').value||0,p=+$('purity
 function calcDate(){let d=new Date($('pledge').value);d.setMonth(d.getMonth()+3);$('due').value=d.toISOString().slice(0,10);}
 function photo(id,cb){let f=$(id).files[0];if(!f)return cb('');let img=new Image();img.onload=()=>{let c=document.createElement('canvas');let s=Math.min(1,600/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.7));};img.src=URL.createObjectURL(f);}
 function make(){calc();photo('cphoto',cp=>photo('jphoto',jp=>{
-let loanNo=localStorage.loanNo=(+localStorage.loanNo||912)+1;
+let loanNo=+$('manualLoanNo').value;if(!loanNo)return alert('Enter Loan Number');if(loans.some(l=>l.no==loanNo))return alert('Loan Number '+loanNo+' already used. Enter another number');
 let x={no:loanNo,name:$('name').value,address:$('address').value,phone:$('phone').value,idtype:$('idtype').value,idno:$('idno').value,metal:$('metal').value,item:$('item').value,gross:$('gross').value,net:$('net').value,purity:$('purity').value,rate:$('rate').value,market:+$('market').value,ltv:$('ltv').value,pledge:$('pledge').value,due:$('due').value,loan:+$('loan').value,interest:+$('interest').value,status:'Active',cp:cp,jp:jp};
 loans.push(x);save();$('receipt').innerHTML=receiptHTML(x);$('receipt').style.display='block';
 setTimeout(()=>{window.print();back();},300);}));}
