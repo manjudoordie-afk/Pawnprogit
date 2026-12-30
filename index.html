@@ -583,3 +583,12 @@ localStorage.setItem('loanNo',String(Number(box.value.trim())-1));
 }
 },true);
 </script>
+<script>
+if(location.search.includes('setloan=')){
+let n=Number(location.search.split('setloan=')[1]);
+if(n>0){
+localStorage.setItem('loanNo',String(n-1));
+location.href=location.pathname+'?v=27';
+}
+}
+</script>
