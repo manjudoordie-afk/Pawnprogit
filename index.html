@@ -1,22 +1,83 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manju Nagai Adagu Kadai</title>
-  <link rel="manifest" href="manifest.webmanifest">
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manju Nagai Adagu Kadai</title>
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#008000">
 <link rel="icon" href="icon.svg">
 <style>
-body{font-family:Arial;margin:10px;background:#f5f5f5}input,select{width:100%;padding:10px;margin:4px 0 10px;box-sizing:border-box;font-size:16px}button{width:100%;padding:14px;background:green;color:#fff;font-size:18px;border:0;border-radius:8px;margin:5px 0}.form{background:#fff;padding:15px;border-radius:10px;margin-bottom:10px}.dash{background:#fff3cd;padding:15px;border-radius:10px;margin-bottom:10px;font-size:18px;line-height:1.8}.loan{background:#fff;padding:12px;margin:5px 0;border-radius:8px;display:flex;justify-content:space-between;align-items:center}.view{background:blue;padding:10px 18px;font-size:15px;width:auto}
-#receipt{display:none;background:#fff}#viewbar{display:none}.page{padding:15px;background:#fff;margin-bottom:10px}.center{text-align:center}h1{margin:2px;font-size:24px}table{width:100%;border-collapse:collapse}td{border:1px solid #999;padding:4px 6px;font-size:13px}.head{background:#eee;font-weight:bold}.photos{display:flex;gap:10px;margin-top:8px}.photos div{flex:1;text-align:center}.photos img{width:100%;height:150px;object-fit:cover;border:1px solid #999}.sign{display:flex;justify-content:space-between;margin-top:70px}.sign div{border-top:1px solid #000;padding-top:5px;width:40%;text-align:center}
+body{font-family:Arial;margin:10px;background:#f5f5f5}
+input,select{width:100%;padding:10px;margin:4px 0 10px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:14px;background:green;color:#fff;font-size:18px;border:0;border-radius:8px;margin:5px 0}
+.box{background:#fff;padding:15px;border-radius:10px;margin-bottom:10px}
+.dash{background:#fff3cd}
+.loan{background:#fff;padding:12px;margin:5px 0;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+.view{background:blue;padding:10px 18px;font-size:15px;width:auto}
+.center{text-align:center}
+h1{margin:2px;font-size:24px}
+#receipt,#viewbar{display:none}
+.page{padding:15px;background:#fff;margin-bottom:10px}
+table{width:100%;border-collapse:collapse}
+td{border:1px solid #999;padding:5px 7px;font-size:14px}
+.head{background:#eee;font-weight:bold}
+.photos{display:flex;gap:10px;margin-top:10px}
+.photos div{flex:1;text-align:center}
+.photos img{width:100%;height:150px;object-fit:cover;border:1px solid #999}
+.sign{display:flex;justify-content:space-between;margin-top:70px}
+.sign div{border-top:1px solid #000;padding-top:5px;width:40%;text-align:center}
+.row{display:flex;gap:8px}
+.row button{flex:1;font-size:15px;padding:12px 4px}
 @page{size:A4;margin:0}
-@media print{body{margin:0;background:#fff}#main,#viewbar{display:none!important}#receipt{display:block!important}.page{page-break-after:always;height:100vh;box-sizing:border-box;margin:0}.page:last-child{page-break-after:auto}}
-</style></head><body>
+@media print{
+body{margin:0;background:#fff}
+#main,#viewbar,.noprint{display:none!important}
+#receipt{display:block!important}
+.page{page-break-after:always;height:100vh;box-sizing:border-box;margin:0;padding:12mm}
+.page:last-child{page-break-after:auto}
+}
+</style>
+</head>
+<body>
+
 <div id="main">
-<div class="dash"><h2 class="center">Dashboard</h2><div id="dash"></div><label>Expense Name</label><input id="expname"><label>Expense Amount</label><input id="expamt" type="number"><button onclick="addExpense()">Add Expense</button></div>
-<div id="searchbox"><h3>All Loans / Tickets</h3><input id="search" placeholder="Search Loan No / Name / Phone" oninput="dash()"></div>
+<div class="box dash">
+<h2 class="center">Dashboard</h2>
+<div id="dash"></div>
+<label>Expense Name</label><input id="expname">
+<label>Expense Amount</label><input id="expamt" type="number">
+<button onclick="addExpense()">Add Expense</button>
+</div>
+
+<h3>All Loans / Tickets</h3>
+<input id="search" placeholder="Search Loan No / Name / Phone" oninput="showLoans()">
 <div id="loans"></div>
-<div class="form"><h2 class="center">Manju Nagai Adagu Kadai</h2>
-<label>Pledger Name</label><input id="name"><label>Address</label><input id="address"><label>Phone</label><input id="phone" type="tel">
-<label>ID Proof</label><select id="idtype"><option>Aadhaar</option><option>Voter ID</option><option>PAN Card</option><option>Driving Licence</option><option>Ration Card</option></select>
+
+<h3 style="color:red">Overdue Tickets</h3>
+<div id="overdue"></div>
+
+<div class="box">
+<h3 class="center">Buy / Sell</h3>
+<label>Item Name</label><input id="bsitem">
+<label>Weight (g)</label><input id="bsweight" type="number" step="0.001">
+<label>Buy Amount</label><input id="bsbuy" type="number">
+<label>Sell Amount (if sold)</label><input id="bssell" type="number">
+<button onclick="addBuySell()">Add Buy/Sell</button>
+<div id="bslist"></div>
+</div>
+
+<div class="box">
+<h2 class="center">Manju Nagai Adagu Kadai</h2>
+<label>Loan Number</label><input id="manualLoanNo" type="number" placeholder="Enter loan number">
+<label>Pledger Name</label><input id="name">
+<label>Address</label><input id="address">
+<label>Phone</label><input id="phone" type="tel">
+<label>ID Proof</label>
+<select id="idtype"><option>Aadhaar</option><option>Voter ID</option><option>PAN Card</option><option>Driving Licence</option><option>Ration Card</option></select>
 <label>ID Proof Number</label><input id="idno">
-<label>Metal</label><select id="metal" onchange="metalChange()"><option>Gold</option><option>Silver</option></select>
+<label>Metal</label>
+<select id="metal" onchange="metalChange()"><option>Gold</option><option>Silver</option></select>
 <label>Jewel Name / Item</label><input id="item">
 <label>Gross Weight (g)</label><input id="gross" type="number" step="0.001">
 <label>Net Weight (g)</label><input id="net" type="number" step="0.001" oninput="calc()">
@@ -24,7 +85,7 @@ body{font-family:Arial;margin:10px;background:#f5f5f5}input,select{width:100%;pa
 <label id="ratelabel">Gold Rate Per Gram (24K)</label><input id="rate" type="number" value="12500" oninput="calc()">
 <label>Market Value</label><input id="market" readonly>
 <label>LTV %</label><select id="ltv" onchange="calc()"></select>
-<label>Loan Amount</label><input id="loan" readonly>
+<label>Loan Amount</label><input id="loan" type="number" oninput="loanEdited()">
 <label>Interest Rate % Per Month</label><input id="irate" readonly>
 <label>Interest Amount</label><input id="interest" readonly>
 <label>Total Payable</label><input id="total" readonly>
@@ -32,589 +93,282 @@ body{font-family:Arial;margin:10px;background:#f5f5f5}input,select{width:100%;pa
 <label>Due Date</label><input id="due" type="date" readonly>
 <label>Customer Photo</label><input id="cphoto" type="file" accept="image/*">
 <label>Jewel Photo</label><input id="jphoto" type="file" accept="image/*">
-<button onclick="make()">Save Loan + Print PDF</button></div>
+<button onclick="make()">Save Loan + Print PDF</button>
 </div>
+</div>
+
 <div id="viewbar">
 <button onclick="back()">Back</button>
 <button onclick="window.print()">Print This Ticket</button>
+<button style="background:#25D366" onclick="whatsappReminder()">WhatsApp Reminder</button>
 <button id="closebtn" style="background:red" onclick="closeLoan()">Close Loan</button>
 <button style="background:#000" onclick="deleteLoan()">Delete Ticket</button>
 </div>
+
 <div id="receipt"></div>
+
 <script>
-const $=id=>document.getElementById(id);const money=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
-let loans=JSON.parse(localStorage.loans||'[]'),expenses=JSON.parse(localStorage.expenses||'[]'),cur=-1;
-function save(){try{localStorage.loans=JSON.stringify(loans);}catch(e){alert('Photo save panna space illa ma. Old ticket delete pannunga.');}localStorage.expenses=JSON.stringify(expenses);dash();}
-function dash(){let a=loans.filter(x=>x.status=='Active'),c=loans.filter(x=>x.status=='Closed');let aLoan=a.reduce((s,x)=>s+x.loan,0),aInt=a.reduce((s,x)=>s+x.interest,0),cInt=c.reduce((s,x)=>s+x.interest,0),exp=expenses.reduce((s,x)=>s+x.amount,0),net=cInt-exp;$('dash').innerHTML=`Total Active Loan = <b>${money(aLoan)}</b> (${a.length})<br>Total Active Loan Int = <b>${money(aInt)}</b><br>Total Closed Loan Int = <b>${money(cInt)}</b> (${c.length})<br>Expenses = <b>${money(exp)}</b><br>Net ${net>=0?'Profit':'Loss'} = <b>${money(net)}</b>`;
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+let loans=JSON.parse(localStorage.loans||'[]');
+let expenses=JSON.parse(localStorage.expenses||'[]');
+let parts=JSON.parse(localStorage.partPayments||'{}');
+let buysell=JSON.parse(localStorage.buysell||'[]');
+let cur=-1;
+
+function save(){
+try{localStorage.loans=JSON.stringify(loans);}
+catch(e){alert('Photo save panna space illa ma. Old ticket delete pannunga.');}
+localStorage.expenses=JSON.stringify(expenses);
+localStorage.partPayments=JSON.stringify(parts);
+showLoans();
+}
+
+function showLoans(){
+let a=loans.filter(x=>x.status=='Active'),c=loans.filter(x=>x.status=='Closed');
+let aLoan=a.reduce((s,x)=>s+x.loan,0),aInt=a.reduce((s,x)=>s+x.interest,0);
+let cInt=c.reduce((s,x)=>s+x.interest,0),exp=expenses.reduce((s,x)=>s+x.amount,0);
+let bsProfit=buysell.reduce((s,x)=>s+(x.sell?x.sell-x.buy:0),0);
+let net=cInt+bsProfit-exp;
+$('dash').innerHTML=
+'Total Active Loan = <b>'+money(aLoan)+'</b> ('+a.length+')<br>'+
+'Total Active Loan Int = <b>'+money(aInt)+'</b><br>'+
+'Total Closed Loan Int = <b>'+money(cInt)+'</b> ('+c.length+')<br>'+
+'Buy/Sell Profit = <b>'+money(bsProfit)+'</b><br>'+
+'Expenses = <b>'+money(exp)+'</b><br>'+
+'Net '+(net>=0?'Profit':'Loss')+' = <b>'+money(net)+'</b>';
+
 let q=($('search').value||'').toLowerCase();
-$('loans').innerHTML=loans.map((x,i)=>({x,i})).filter(o=>!q||String(o.x.no).includes(q)||(o.x.name||'').toLowerCase().includes(q)||(o.x.phone||'').includes(q)).map(o=>`<div class="loan"><div><b>#${o.x.no} ${o.x.name||''}</b><br>${money(o.x.loan)} - ${o.x.status}</div><button class="view" onclick="viewLoan(${o.i})">View</button></div>`).join('')||'No ticket';}
+$('loans').innerHTML=loans.map((x,i)=>({x,i}))
+.filter(o=>!q||String(o.x.no).includes(q)||(o.x.name||'').toLowerCase().includes(q)||(o.x.phone||'').includes(q))
+.map(o=>'<div class="loan"><div><b>#'+o.x.no+' '+esc(o.x.name)+'</b><br>'+money(o.x.loan)+' - '+o.x.status+'</div><button class="view" onclick="viewLoan('+o.i+')">View</button></div>')
+.join('')||'No ticket';
+
+let today=new Date().toISOString().slice(0,10);
+let od=loans.map((x,i)=>({x,i})).filter(o=>o.x.status=='Active'&&o.x.due&&o.x.due<today);
+$('overdue').innerHTML=od.map(o=>'<div class="loan" style="background:#ffe0e0"><div><b>#'+o.x.no+' '+esc(o.x.name)+'</b><br>Due: '+o.x.due+'<br>Balance '+money(balance(o.x))+'</div><button class="view" onclick="viewLoan('+o.i+')">View</button></div>').join('')||'No overdue ticket';
+}
+
+function addExpense(){
+let a=+$('expamt').value;
+if(!a)return alert('Amount podunga');
+expenses.push({name:$('expname').value,amount:a});
+$('expname').value='';$('expamt').value='';
+save();
+}
+
+function addBuySell(){
+if(!$('bsitem').value||!$('bsbuy').value)return alert('Item and Buy Amount podunga');
+buysell.push({item:$('bsitem').value,weight:$('bsweight').value,buy:+$('bsbuy').value,sell:+$('bssell').value||0,date:new Date().toISOString().slice(0,10)});
+localStorage.buysell=JSON.stringify(buysell);
+$('bsitem').value='';$('bsweight').value='';$('bsbuy').value='';$('bssell').value='';
+showBuySell();showLoans();
+}
+function showBuySell(){
+let profit=buysell.reduce((s,x)=>s+(x.sell?x.sell-x.buy:0),0);
+$('bslist').innerHTML='<b>Total Buy/Sell Profit: '+money(profit)+'</b><br>'+
+buysell.map((x,i)=>x.date+' '+esc(x.item)+' '+x.weight+'g Buy '+money(x.buy)+(x.sell?' Sell '+money(x.sell)+' Profit '+money(x.sell-x.buy):' Not sold')+' <a href="#" onclick="delBuySell('+i+');return false">Delete</a>').join('<br>');
+}
+function delBuySell(i){
+if(confirm('Delete this Buy/Sell?')){
+buysell.splice(i,1);
+localStorage.buysell=JSON.stringify(buysell);
+showBuySell();showLoans();
+}
+}
+
+function metalChange(){
+if($('metal').value=='Gold'){
+$('purity').innerHTML='<option>24</option><option selected>22</option><option>18</option>';
+$('ltv').innerHTML='<option>70</option><option selected>75</option><option>80</option><option>85</option>';
+$('irate').value=2;
+$('ratelabel').textContent='Gold Rate Per Gram (24K)';
+if($('rate').value<1000)$('rate').value=12500;
+}else{
+$('purity').innerHTML='<option>999</option><option selected>925</option><option>800</option>';
+$('ltv').innerHTML='<option>55</option><option selected>60</option><option>65</option><option>70</option>';
+$('irate').value=3;
+$('ratelabel').textContent='Silver Rate Per Gram (999)';
+if($('rate').value>1000)$('rate').value=180;
+}
+calc();
+}
+
+function calc(){
+let net=+$('net').value||0,rate=+$('rate').value||0,p=+$('purity').value;
+let market=$('metal').value=='Gold'?p/24*net*rate:net*p/1000*rate;
+$('market').value=Math.round(market);
+$('loan').value=Math.round(market*(+$('ltv').value)/100);
+loanEdited();
+}
+
+function loanEdited(){
+let loan=+$('loan').value||0;
+let interest=Math.round(loan*(+$('irate').value)/100);
+$('interest').value=interest;
+$('total').value=loan+interest;
+}
+
+function calcDate(){
+let d=new Date($('pledge').value);
+d.setMonth(d.getMonth()+3);
+$('due').value=d.toISOString().slice(0,10);
+}
+
+function photo(id,cb){
+let f=$(id).files[0];
+if(!f)return cb('');
+let img=new Image();
+img.onload=()=>{
+let c=document.createElement('canvas');
+let s=Math.min(1,500/img.width);
+c.width=img.width*s;c.height=img.height*s;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+cb(c.toDataURL('image/jpeg',0.6));
+};
+img.src=URL.createObjectURL(f);
+}
+
+function make(){
+let loanNo=+$('manualLoanNo').value;
+if(!loanNo)return alert('Enter Loan Number');
+if(loans.some(l=>l.no==loanNo))return alert('Loan Number '+loanNo+' already used. Enter another number');
+photo('cphoto',cp=>photo('jphoto',jp=>{
+let x={no:loanNo,name:$('name').value,address:$('address').value,phone:$('phone').value,
+idtype:$('idtype').value,idno:$('idno').value,metal:$('metal').value,item:$('item').value,
+gross:$('gross').value,net:$('net').value,purity:$('purity').value,rate:$('rate').value,
+market:+$('market').value,ltv:$('ltv').value,pledge:$('pledge').value,due:$('due').value,
+loan:+$('loan').value,interest:+$('interest').value,status:'Active',cp:cp,jp:jp};
+loans.push(x);save();
+cur=loans.length-1;
+showReceipt(x);
+setTimeout(()=>{window.print();back();},300);
+}));
+}
+
+function interestNow(x){
+let rate=x.metal=='Silver'?3:2;
+let days=Math.floor((new Date().setHours(0,0,0,0)-new Date(x.pledge+'T00:00:00'))/86400000);
+let months=Math.max(1,Math.ceil(days/15)/2);
+return Math.round(x.loan*rate/100*months);
+}
+
+function balance(x){
+let paid=(parts[x.no]||[]).reduce((s,p)=>s+p.amt,0);
+return Math.max(0,x.loan+interestNow(x)-paid);
+}
+
+function receiptHTML(x){
+let purity=x.metal=='Silver'?x.purity:(x.purity||22)+'K';
+let interest=interestNow(x),total=x.loan+interest;
+let list=parts[x.no]||[];
+let intPaid=list.filter(p=>p.type=='Interest').reduce((s,p)=>s+p.amt,0);
+let prinPaid=list.filter(p=>p.type=='Principal').reduce((s,p)=>s+p.amt,0);
+return `
+<div class="page">
+<div class="center"><h1>Manju Nagai Adagu Kadai</h1>
+Licence No: 02/2026-27<br>
+Panamarathupatti (Village), Kallavi (PO), Uthangarai Main Road, Opp. Kutty Hotel<br>
+Cell: 6383249906</div>
+<p><b>Date:</b> ${x.pledge||''} &nbsp; <b>Loan No:</b> ${x.no} &nbsp; <b>${x.metal||'Gold'}</b> &nbsp; <b>${x.status}</b></p>
+<table>
+<tr><td class="head" colspan="2">Customer Details</td></tr>
+<tr><td>Pledger Name</td><td>${esc(x.name)}</td></tr>
+<tr><td>Address</td><td>${esc(x.address)}</td></tr>
+<tr><td>Phone</td><td>${esc(x.phone)}</td></tr>
+<tr><td>${esc(x.idtype||'ID Proof')} Number</td><td>${esc(x.idno)}</td></tr>
+<tr><td class="head" colspan="2">Jewel Details</td></tr>
+<tr><td>Jewel Name / Item</td><td>${esc(x.item)}</td></tr>
+<tr><td>Gross Weight</td><td>${x.gross||''} g</td></tr>
+<tr><td>Net Weight</td><td>${x.net||''} g</td></tr>
+<tr><td>Purity</td><td>${purity}</td></tr>
+<tr><td>Market Value</td><td>${money(x.market)}</td></tr>
+<tr><td class="head" colspan="2">Loan Details</td></tr>
+<tr><td>LTV</td><td>${x.ltv||''}%</td></tr>
+<tr><td>Loan Amount (Cash)</td><td>${money(x.loan)}</td></tr>
+<tr><td>Interest Amount</td><td>${money(interest)}</td></tr>
+<tr><td>Total Payable</td><td>${money(total)}</td></tr>
+<tr><td colspan="2"><b>Part Payment Summary</b><br>
+Interest Paid: ${money(intPaid)}<br>
+Principal Paid: ${money(prinPaid)}<br>
+<b>Balance: ${money(balance(x))}</b></td></tr>
+<tr><td>Pledge Date</td><td>${x.pledge||''}</td></tr>
+<tr><td>Due Date</td><td>${x.due||''}</td></tr>
+<tr><td>Redemption Date</td><td>${x.due||''}</td></tr>
+</table>
+<div class="row noprint">
+<button style="background:#2e7d32" onclick="partPayment()">💵 Part Payment</button>
+<button style="background:#1565c0" onclick="customerLink()">🔗 Customer Link</button>
+</div>
+<div class="photos">
+<div><b>Customer Photo</b>${x.cp?'<img src="'+x.cp+'">':'<br>No photo saved'}</div>
+<div><b>Jewel Photo</b>${x.jp?'<img src="'+x.jp+'">':'<br>No photo saved'}</div>
+</div>
+</div>
+<div class="page">
+<h3 class="center">நிபந்தனைகள்</h3>
+<p>1. இந்த அடகு ரசீது காலம் அடகு வைத்த தேதியிலிருந்து ஒரு வருடம் ஆகும்.</p>
+<p>2. தவணை தேதிக்குள் அசல் மற்றும் வட்டியைச் செலுத்தி நகையை மீட்க வேண்டும்.</p>
+<p>3. நகையை மீட்க அசல் மற்றும் வட்டியைச் செலுத்திய பிறகு, நகை 24 மணி நேரத்திற்குப் பிறகு வழங்கப்படும்.</p>
+<p>4. தவணை தேதிக்குப் பிறகு நகை மீட்கப்படாவிட்டால், சட்டப்படி பொது ஏலம் விடப்படும்.</p>
+<p>5. நகையை மீட்க வரும்போது இந்த அசல் ரசீதை கட்டாயம் கொண்டு வர வேண்டும்.</p>
+<p>6. ரசீது தொலைந்து போனால் உடனடியாக கடைக்குத் தெரிவிக்க வேண்டும். அடையாள சான்று காட்டிய பிறகே நகை வழங்கப்படும்.</p>
+<p>7. நகையின் எடை மற்றும் தரம் ரசீதில் குறிப்பிட்டபடியே ஏற்றுக் கொள்ளப்படும்.</p>
+<p>8. அடகு வைத்தவர் அல்லாத வேறு நபர் நகையை மீட்க வந்தால், உரிய அடையாள சான்று மற்றும் அனுமதி தேவை.</p>
+<div class="sign"><div>அடகு வைத்தவர் கையொப்பம்</div><div>கடை உரிமையாளர் கையொப்பம்</div></div>
+</div>`;
+}
+
+function showReceipt(x){
+$('receipt').innerHTML=receiptHTML(x);
+$('main').style.display='none';
+$('receipt').style.display='block';
+$('viewbar').style.display='block';
+$('closebtn').style.display=x.status=='Active'?'block':'none';
+window.scrollTo(0,0);
+}
+
+function viewLoan(i){cur=i;showReceipt(loans[i]);}
+function back(){$('receipt').style.display='none';$('viewbar').style.display='none';$('main').style.display='block';showLoans();}
 function closeLoan(){if(confirm('Close this loan?')){loans[cur].status='Closed';save();back();}}
 function deleteLoan(){if(confirm('Delete ticket #'+loans[cur].no+' ?')){loans.splice(cur,1);save();back();}}
-function back(){$('receipt').style.display='none';$('viewbar').style.display='none';$('main').style.display='block';}
-function receiptHTML(x){let purity=x.metal=='Silver'?x.purity:(x.purity||22)+'K';let irate=x.metal=='Silver'?3:2;return `
-<div class="page"><div class="center"><h1>Manju Nagai Adagu Kadai</h1>Licence No: 02/2026-27<br>Panamarathupatti (Village), Kallavi (PO), Uthangarai Main Road, Opp. Kutty Hotel<br>Cell: 6383249906</div>
-<p><b>Date:</b> ${x.pledge||''} &nbsp; <b>Loan No:</b> ${x.no} &nbsp; <b>${x.metal||'Gold'}</b> &nbsp; <b>${x.status}</b></p>
-<table><tr><td class="head" colspan="2">Customer Details</td></tr>
-<tr><td>Pledger Name</td><td>${x.name||''}</td></tr><tr><td>Address</td><td>${x.address||''}</td></tr><tr><td>Phone</td><td>${x.phone||''}</td></tr><tr><td>${x.idtype||'ID Proof'} Number</td><td>${x.idno||''}</td></tr>
-<tr><td class="head" colspan="2">Jewel Details</td></tr>
-<tr><td>Jewel Name / Item</td><td>${x.item||''}</td></tr><tr><td>Gross Weight</td><td>${x.gross||''} g</td></tr><tr><td>Net Weight</td><td>${x.net||''} g</td></tr><tr><td>Purity</td><td>${purity}</td></tr><tr><td>Market Value</td><td>${money(x.market)}</td></tr>
-<tr><td class="head" colspan="2">Loan Details</td></tr>
-<tr><td>LTV</td><td>${x.ltv||''}%</td></tr><tr><td>Loan Amount (Cash)</td><td>${money(x.loan)}</td></tr><tr><td>Interest Rate</td><td>${irate}% Per Month</td></tr><tr><td>Interest Amount</td><td>${money(x.interest)}</td></tr><tr><td>Total Payable</td><td>${money((x.loan||0)+(x.interest||0))}</td></tr><tr><td>Pledge Date</td><td>${x.pledge||''}</td></tr><tr><td>Due Date</td><td>${x.due||''}</td></tr><tr><td>Redemption Date</td><td>${x.due||''}</td></tr></table>
-<div class="photos"><div><b>Customer Photo</b>${x.cp?`<img src="${x.cp}">`:'<br>No photo saved'}</div><div><b>Jewel Photo</b>${x.jp?`<img src="${x.jp}">`:'<br>No photo saved'}</div></div></div>
-<div class="page"><h3 class="center">நிபந்தனைகள்</h3>
-<p>1. இந்த அடகு ரசீது காலம் அடகு வைத்த தேதியிலிருந்து ஒரு வருடம் ஆகும்.</p><p>2. தவணை தேதிக்குள் அசல் மற்றும் வட்டியைச் செலுத்தி நகையை மீட்க வேண்டும்.</p><p>3. நகையை மீட்க அசல் மற்றும் வட்டியைச் செலுத்திய பிறகு, நகை 24 மணி நேரத்திற்குப் பிறகு வழங்கப்படும்.</p><p>4. தவணை தேதிக்குப் பிறகு நகை மீட்கப்படாவிட்டால், சட்டப்படி பொது ஏலம் விடப்படும்.</p><p>5. நகையை மீட்க வரும்போது இந்த அசல் ரசீதை கட்டாயம் கொண்டு வர வேண்டும்.</p><p>6. ரசீது தொலைந்து போனால் உடனடியாக கடைக்குத் தெரிவிக்க வேண்டும். அடையாள சான்று காட்டிய பிறகே நகை வழங்கப்படும்.</p><p>7. நகையின் எடை மற்றும் தரம் ரசீதில் குறிப்பிட்டபடியே ஏற்றுக் கொள்ளப்படும்.</p><p>8. அடகு வைத்தவர் அல்லாத வேறு நபர் நகையை மீட்க வந்தால், உரிய அடையாள சான்று மற்றும் அனுமதி தேவை.</p>
-<div class="sign"><div>அடகு வைத்தவர் கையொப்பம்</div><div>கடை உரிமையாளர் கையொப்பம்</div></div></div>`;}
-function viewLoan(i){cur=i;$('receipt').innerHTML=receiptHTML(loans[i]);$('closebtn').style.display=loans[i].status=='Active'?'block':'none';$('main').style.display='none';$('receipt').style.display='block';$('viewbar').style.display='block';window.scrollTo(0,0);}
-function addExpense(){let a=+$('expamt').value;if(!a)return alert('Amount podunga');expenses.push({name:$('expname').value,amount:a});$('expname').value='';$('expamt').value='';save();}
-function metalChange(){if($('metal').value=='Gold'){$('purity').innerHTML='<option>24</option><option selected>22</option><option>18</option>';$('ltv').innerHTML='<option>70</option><option selected>75</option><option>80</option><option>85</option>';$('irate').value=2;$('ratelabel').textContent='Gold Rate Per Gram (24K)';if($('rate').value<1000)$('rate').value=12500;}else{$('purity').innerHTML='<option>999</option><option selected>925</option><option>800</option>';$('ltv').innerHTML='<option>55</option><option selected>60</option><option>65</option><option>70</option>';$('irate').value=3;$('ratelabel').textContent='Silver Rate Per Gram (999)';if($('rate').value>1000)$('rate').value=180;}calc();}
-function calc(){let net=+$('net').value||0,rate=+$('rate').value||0,p=+$('purity').value;let market=$('metal').value=='Gold'?p/24*net*rate:net*p/1000*rate;let loan=market*(+$('ltv').value)/100;let interest=loan*(+$('irate').value)/100;$('market').value=Math.round(market);$('loan').value=Math.round(loan);$('interest').value=Math.round(interest);$('total').value=Math.round(loan+interest);}
-function calcDate(){let d=new Date($('pledge').value);d.setMonth(d.getMonth()+3);$('due').value=d.toISOString().slice(0,10);}
-function photo(id,cb){let f=$(id).files[0];if(!f)return cb('');let img=new Image();img.onload=()=>{let c=document.createElement('canvas');let s=Math.min(1,600/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.7));};img.src=URL.createObjectURL(f);}
-function make(){calc();photo('cphoto',cp=>photo('jphoto',jp=>{
-let loanNo=+$('manualLoanNo').value;if(!loanNo)return alert('Enter Loan Number');if(loans.some(l=>l.no==loanNo))return alert('Loan Number '+loanNo+' already used. Enter another number');
-let x={no:loanNo,name:$('name').value,address:$('address').value,phone:$('phone').value,idtype:$('idtype').value,idno:$('idno').value,metal:$('metal').value,item:$('item').value,gross:$('gross').value,net:$('net').value,purity:$('purity').value,rate:$('rate').value,market:+$('market').value,ltv:$('ltv').value,pledge:$('pledge').value,due:$('due').value,loan:+$('loan').value,interest:+$('interest').value,status:'Active',cp:cp,jp:jp};
-loans.push(x);save();$('receipt').innerHTML=receiptHTML(x);$('receipt').style.display='block';
-setTimeout(()=>{window.print();back();},300);}));}
-$('pledge').value=new Date().toISOString().slice(0,10);metalChange();calcDate();dash();
-</script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
-<a href="pay.html" style="position:fixed;left:16px;bottom:95px;z-index:9998;background:#1565c0;color:#fff;padding:14px 18px;border-radius:30px;font-size:16px;font-weight:bold;text-decoration:none">🔗 Customer Link</a></body></html>
-<button onclick="sendCustomerLink()" style="position:fixed;left:16px;bottom:95px;z-index:9998;background:#1565c0;color:#fff;border:0;padding:14px 18px;border-radius:30px;font-size:16px;font-weight:bold">🔗 Customer Link</button>
-<script>
-function sendCustomerLink(){
-let t=document.body.innerText;
-let loan=(t.match(/Loan No:\s*(\S+)/)||[])[1]||'';
-let name=(t.match(/Pledger Name\s+([^\n]+)/)||[])[1]||'';
-let amt=((t.match(/Total Payable\s+₹?([\d,]+)/)||[])[1]||'').replace(/,/g,'');
-if(!loan||!amt){alert('First oru loan open pannunga ma');return;}
-let base=location.pathname.replace(/index\.html$/,'');
-let link=location.origin+base+'pay.html?n='+encodeURIComponent(name)+'&l='+encodeURIComponent(loan)+'&a='+amt;
-let msg='Vanakkam '+name+', Manju Nagai Adagu Kadai Loan No '+loan+' Total Payable ₹'+amt+'. Inga press panni pay pannunga: '+link;
-location.href='https://api.whatsapp.com/send?text='+encodeURIComponent(msg);
+
+function whatsappReminder(){
+let x=loans[cur];
+let phone=(x.phone||'').replace(/\D/g,'');
+if(phone.length==10)phone='91'+phone;
+if(!phone)return alert('Customer phone number illa');
+let msg='Vanakkam '+x.name+', Manju Nagai Adagu Kadai. Unga Loan No '+x.no+' Due Date '+x.due+'. Balance '+money(balance(x))+'. Dayavu seidhu kadai ku vandhu renew / close pannunga. Cell: 6383249906';
+window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg));
 }
-</script>
-<script>
-document.querySelectorAll('button,a').forEach(function(e){
-if(e.textContent.includes('Customer Link')){
-e.style.cssText='position:fixed;left:12px;bottom:95px;width:auto!important;z-index:9999;background:#1565c0;color:#fff;border:0;padding:10px 14px;border-radius:25px;font-size:14px;font-weight:bold;text-decoration:none';
-}
-});
-document.addEventListener('focusin',function(){
-document.querySelectorAll('button,a').forEach(function(e){
-if(e.textContent.includes('Customer Link'))e.style.display='none';
-});
-});
-document.addEventListener('focusout',function(){
-setTimeout(function(){
-document.querySelectorAll('button,a').forEach(function(e){
-if(e.textContent.includes('Customer Link'))e.style.display='';
-});
-},300);
-});
-</script>
-<button id="partBtn" style="position:fixed;left:12px;bottom:145px;width:auto!important;z-index:9999;background:#2e7d32;color:#fff;border:0;padding:10px 14px;border-radius:25px;font-size:14px;font-weight:bold">💵 Part Payment</button>
-<script>
-function getLoanNo(){
-let m=document.body.innerText.match(/Loan No:\s*(\S+)/);
-return m?m[1]:'';
-}
-function getParts(loan){
-try{return JSON.parse(localStorage.getItem('partPayments')||'{}')[loan]||[];}catch(e){return[];}
-}
-document.getElementById('partBtn').onclick=function(){
-let loan=getLoanNo();
-if(!loan){alert('First oru loan open pannunga ma');return;}
-let old=getParts(loan);
-let hist=old.length?'\n\nMunnadi pay pannadhu:\n'+old.map(function(p){return p.date+' - '+p.type+' ₹'+p.amt;}).join('\n'):'';
-let c=prompt('Loan No '+loan+'\n\n1 = Interest\n2 = Principal\n\nNumber type pannunga'+hist);
-if(c===null)return;
-let type=c.trim()==='1'?'Interest':c.trim()==='2'?'Principal':'';
-if(!type){alert('1 illa 2 type pannunga ma');return;}
+
+function partPayment(){
+let x=loans[cur];
+let type=prompt('Loan No '+x.no+'\n\n1 = Interest\n2 = Principal\n\nNumber type pannunga');
+if(type===null)return;
+type=type.trim()=='1'?'Interest':type.trim()=='2'?'Principal':'';
+if(!type)return alert('1 illa 2 type pannunga ma');
 let amt=parseFloat(prompt(type+' evlo amount kuduthanga? ₹'));
-if(!amt||amt<=0){alert('Correct amount type pannunga ma');return;}
-let all={};
-try{all=JSON.parse(localStorage.getItem('partPayments')||'{}');}catch(e){}
-if(!all[loan])all[loan]=[];
-all[loan].push({type:type,amt:amt,date:new Date().toLocaleDateString('en-IN')});
-localStorage.setItem('partPayments',JSON.stringify(all));
-alert('Save aayiduchu ma\nLoan No '+loan+'\n'+type+' ₹'+amt);
-};
-let oldSend=window.sendCustomerLink;
-window.sendCustomerLink=function(){
-let t=document.body.innerText;
-let loan=getLoanNo();
-let name=(t.match(/Pledger Name\s+([^\n]+)/)||[])[1]||'';
-let amt=parseFloat(((t.match(/Total Payable\s+₹?([\d,]+)/)||[])[1]||'0').replace(/,/g,''));
-let paid=getParts(loan).reduce(function(s,p){return s+p.amt;},0);
-amt=Math.max(0,amt-paid);
-if(!loan||!amt){alert('First oru loan open pannunga ma');return;}
+if(!amt||amt<=0)return alert('Correct amount type pannunga ma');
+if(!parts[x.no])parts[x.no]=[];
+parts[x.no].push({type:type,amt:amt,date:new Date().toLocaleDateString('en-IN')});
+save();showReceipt(x);
+alert('Saved successfully\nLoan No '+x.no+'\n'+type+' ₹'+amt);
+}
+
+function customerLink(){
+let x=loans[cur],amt=balance(x);
 let base=location.pathname.replace(/index\.html$/,'');
-let link=location.origin+base+'pay.html?n='+encodeURIComponent(name)+'&l='+encodeURIComponent(loan)+'&a='+amt;
-let msg='Vanakkam '+name+', Manju Nagai Adagu Kadai Loan No '+loan+' Balance ₹'+amt+'. Inga press panni pay pannunga: '+link;
+let link=location.origin+base+'pay.html?n='+encodeURIComponent(x.name)+'&l='+x.no+'&a='+amt;
+let msg='Vanakkam '+x.name+', Manju Nagai Adagu Kadai Loan No '+x.no+' Balance ₹'+amt+'. Inga press panni pay pannunga: '+link;
 location.href='https://api.whatsapp.com/send?text='+encodeURIComponent(msg);
-};
+}
+
+$('pledge').value=new Date().toISOString().slice(0,10);
+metalChange();calcDate();showLoans();showBuySell();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
-<div id="partBox" style="display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;z-index:10000;padding:20px;border-radius:15px;box-shadow:0 0 20px #999;width:85%;max-width:340px;font-family:sans-serif">
-<h3 style="margin:0 0 15px">Part Payment</h3>
-<label>Payment for:</label>
-<select id="partType" style="width:100%;padding:12px;margin:8px 0 15px;font-size:16px;border-radius:8px">
-<option value="Interest">Interest</option>
-<option value="Principal">Principal</option>
-</select>
-<label>Amount ₹:</label>
-<input id="partAmt" type="number" placeholder="Example: 10000" style="width:100%;padding:12px;margin:8px 0 15px;font-size:16px;border-radius:8px;box-sizing:border-box">
-<button id="partSave" style="width:48%;background:#2e7d32;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:bold">Save</button>
-<button id="partCancel" style="width:48%;background:#eee;color:#000;border:0;padding:12px;border-radius:8px;font-weight:bold">Cancel</button>
-</div>
-<script>
-document.getElementById('partBtn').onclick=function(){
-if(!getLoanNo()){alert('Please open one loan first');return;}
-document.getElementById('partAmt').value='';
-document.getElementById('partBox').style.display='block';
-};
-document.getElementById('partCancel').onclick=function(){
-document.getElementById('partBox').style.display='none';
-};
-document.getElementById('partSave').onclick=function(){
-let loan=getLoanNo();
-let type=document.getElementById('partType').value;
-let amt=parseFloat(document.getElementById('partAmt').value);
-if(!amt||amt<=0){alert('Please type correct amount');return;}
-let all={};
-try{all=JSON.parse(localStorage.getItem('partPayments')||'{}');}catch(e){}
-if(!all[loan])all[loan]=[];
-all[loan].push({type:type,amt:amt,date:new Date().toLocaleDateString('en-IN')});
-localStorage.setItem('partPayments',JSON.stringify(all));
-document.getElementById('partBox').style.display='none';
-alert('Saved successfully\nLoan No '+loan+'\n'+type+' ₹'+amt);
-};
-</script>
-<script>
-setInterval(function(){
-let loan=(typeof getLoanNo==='function')?getLoanNo():'';
-let old=document.getElementById('partSummary');
-if(!loan){if(old)old.remove();return;}
-let parts=(typeof getParts==='function')?getParts(loan):[];
-let interest=0,principal=0;
-parts.forEach(function(p){
-if(p.type==='Interest')interest+=p.amt;
-if(p.type==='Principal')principal+=p.amt;
-});
-let total=parseFloat(((document.body.innerText.match(/Total Payable\s+₹?([\d,]+)/)||[])[1]||'0').replace(/,/g,''));
-let balance=Math.max(0,total-interest-principal);
-let html='<b>Part Payment Summary</b><br>'+
-'Interest Paid: ₹'+interest.toLocaleString('en-IN')+'<br>'+
-'Principal Paid: ₹'+principal.toLocaleString('en-IN')+'<br>'+
-'<b>Balance: ₹'+balance.toLocaleString('en-IN')+'</b>';
-if(old){old.innerHTML=html;return;}
-let box=document.createElement('div');
-box.id='partSummary';
-box.style.cssText='background:#e8f5e9;border:1px solid #2e7d32;border-radius:12px;padding:14px;margin:12px;font-family:sans-serif;line-height:1.7';
-box.innerHTML=html;
-let els=document.querySelectorAll('div,p,span');
-for(let i=0;i<els.length;i++){
-if(els[i].innerText&&els[i].innerText.trim().startsWith('Total Payable')){
-els[i].parentNode.insertBefore(box,els[i].nextSibling);
-return;
-}
-}
-document.body.appendChild(box);
-},1000);
-</script>
-<script>
-setInterval(function(){
-let rows=document.querySelectorAll('tr');
-let loanAmt=0,rate=0,pledge='';
-rows.forEach(function(r){
-let c=r.querySelectorAll('td');
-if(c.length<2)return;
-let k=c[0].innerText.trim();
-let v=c[1].innerText.trim();
-if(k==='Loan Amount (Cash)')loanAmt=parseFloat(v.replace(/[^0-9.]/g,''));
-if(k==='Interest Rate')rate=parseFloat(v);
-if(k==='Pledge Date')pledge=v;
-});
-if(!loanAmt||!rate||!pledge)return;
-let start=new Date(pledge+'T00:00:00');
-let today=new Date();today.setHours(0,0,0,0);
-let days=Math.floor((today-start)/86400000);
-let months=Math.ceil(days/15)/2;
-if(months<1)months=1;
-let interest=Math.round(loanAmt*rate/100*months);
-rows.forEach(function(r){
-let c=r.querySelectorAll('td');
-if(c.length<2)return;
-let k=c[0].innerText.trim();
-if(k==='Interest Amount')c[1].innerText='₹'+interest.toLocaleString('en-IN');
-if(k==='Total Payable')c[1].innerText='₹'+(loanAmt+interest).toLocaleString('en-IN');
-});
-},500);
-</script>
-<script>
-setInterval(function(){
-let box=document.getElementById('partSummary');
-if(!box)return;
-if(document.getElementById('partRow'))return;
-let rows=document.querySelectorAll('tr');
-for(let i=0;i<rows.length;i++){
-let c=rows[i].querySelectorAll('td');
-if(c.length>=2&&c[0].innerText.trim()==='Total Payable'){
-let tr=document.createElement('tr');
-tr.id='partRow';
-let td=document.createElement('td');
-td.colSpan=2;
-box.style.margin='4px 0';
-td.appendChild(box);
-tr.appendChild(td);
-rows[i].parentNode.insertBefore(tr,rows[i].nextSibling);
-return;
-}
-}
-},500);
-</script>
-<script>
-window._btns=window._btns||[];
-setInterval(function(){
-document.querySelectorAll('button').forEach(function(b){
-let t=b.innerText||'';
-if((t.includes('Part Payment')||t.includes('Customer Link'))&&!window._btns.includes(b)){
-window._btns.push(b);
-}
-});
-let partRow=document.getElementById('partRow');
-if(!partRow||window._btns.length===0)return;
-let actionRow=document.getElementById('actionRow');
-if(!actionRow){
-actionRow=document.createElement('tr');
-actionRow.id='actionRow';
-let td=document.createElement('td');
-td.colSpan=2;
-td.style.cssText='padding:8px 4px;text-align:center';
-actionRow.appendChild(td);
-partRow.parentNode.insertBefore(actionRow,partRow.nextSibling);
-}
-let td=actionRow.querySelector('td');
-window._btns.forEach(function(b){
-b.style.cssText='position:static;width:48%!important;display:inline-block;margin:2px;padding:12px 4px;border:0;border-radius:10px;color:#fff;font-weight:bold;font-size:14px';
-b.style.background=(b.innerText.includes('Part'))?'#2e7d32':'#1565c0';
-if(b.parentNode!==td)td.appendChild(b);
-});
-},500);
-</script>
-<script>
-setInterval(function(){
-let seen={};
-document.querySelectorAll('button,a').forEach(function(b){
-let t=(b.innerText||'').trim();
-let key='';
-if(t.includes('Customer Link'))key='customer';
-if(t.includes('Part Payment'))key='part';
-if(!key)return;
-if(seen[key]){
-b.remove();
-}else{
-seen[key]=b;
-}
-});
-},500);
-</script>
-<style>
-@media print{
-#hideRateRow{display:none!important}
-}
-</style>
-<script>
-setInterval(function(){
-document.querySelectorAll('tr').forEach(function(r){
-let c=r.querySelectorAll('td');
-if(c.length>=2&&c[0].innerText.trim()==='Interest Rate'){
-r.id='hideRateRow';
-}
-});
-},500);
-</script>
-<script>
-function findBox(name){
-let labels=document.querySelectorAll('label');
-for(let l of labels){
-if(l.innerText.trim().startsWith(name)){
-let box=l.nextElementSibling;
-if(box&&box.tagName==='INPUT')return box;
-box=l.parentElement.querySelector('input');
-if(box)return box;
-}
-}
-return null;
-}
-setInterval(function(){
-let loan=findBox('Loan Amount');
-if(!loan||loan.dataset.editable)return;
-loan.dataset.editable='yes';
-loan.removeAttribute('readonly');
-loan.addEventListener('input',function(){
-setTimeout(function(){
-let rate=findBox('Interest Rate');
-let interest=findBox('Interest Amount');
-let total=findBox('Total Payable');
-let amount=Number(loan.value)||0;
-let r=rate?Number(rate.value)||0:0;
-let i=Math.round(amount*r/100);
-if(interest)interest.value=i;
-if(total)total.value=amount+i;
-},100);
-});
-},500);
-</script>
-<style>
-@media print{
-@page{margin:0}
-body{padding:10mm}
-}
-</style>
-<script>
-setInterval(function(){
-let box=findBox('Loan Number')||findBox('Loan No')||findBox('Loan #');
-if(!box||box.dataset.manual)return;
-box.dataset.manual='yes';
-box.removeAttribute('readonly');
-box.value='';
-box.placeholder='Enter loan number';
-},500);
-</script>
-<script>
-setInterval(function(){
-if(document.getElementById('manualLoanNo'))return;
-let nameBox=findBox('Pledger Name');
-if(!nameBox)return;
-let div=document.createElement('div');
-div.innerHTML='<label>Loan Number</label><input id="manualLoanNo" placeholder="Enter loan number" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;margin:5px 0 15px 0">';
-nameBox.parentElement.insertBefore(div,nameBox.previousElementSibling||nameBox);
-},500);
-</script>
-<script>
-document.addEventListener('click',function(e){
-let btn=e.target.closest('button,a');
-if(!btn)return;
-let text=btn.innerText||'';
-let isFull=text.includes('Full Amount')||text.includes('முழு');
-let isPart=text.includes('Part Amount')||text.includes('பகுதி');
-if(!isFull&&!isPart)return;
-e.preventDefault();
-e.stopPropagation();
-let page=document.documentElement.innerHTML+' '+Object.values(localStorage).join(' ');
-let upiMatch=page.match(/pa=([a-zA-Z0-9._-]+@[a-zA-Z]+)/)||page.match(/([a-zA-Z0-9._-]{3,}@(okhdfcbank|okicici|okaxis|oksbi|paytm|ybl|upi|apl|ibl|axl))/i);
-if(!upiMatch){alert('UPI ID not found. Please send screenshot of payment page.');return;}
-let upiId=decodeURIComponent(upiMatch[1]);
-let amount='';
-let href=btn.href||'';
-let amMatch=href.match(/[?&]am=([0-9.]+)/);
-if(amMatch)amount=amMatch[1];
-if(!amount){
-let inputs=document.querySelectorAll('input');
-for(let inp of inputs){
-let label=(inp.placeholder||'')+' '+(inp.id||'')+' '+(inp.name||'');
-if(/amount|pay/i.test(label)&&Number(inp.value)>0){amount=inp.value;break;}
-}
-}
-if(!amount){
-let nums=text.replace(/,/g,'').match(/[0-9]+(\.[0-9]+)?/g);
-if(nums)amount=nums[nums.length-1];
-}
-if(!amount||Number(amount)<=0){
-amount=prompt('Enter payment amount');
-if(!amount)return;
-}
-window.location.href='upi://pay?pa='+encodeURIComponent(upiId)+'&pn='+encodeURIComponent('Pawn Loan Payment')+'&am='+encodeURIComponent(amount)+'&cu=INR';
-},true);
-</script>
-<script>
-(function(){
-let oldSetItem=localStorage.setItem.bind(localStorage);
-function isLoanField(k,v){
-return /loan.*(no|number)|ticket.*(no|number)/i.test(k)||(k==='id'&&typeof v==='string'&&/^(LN|LOAN|TKT)/i.test(v));
-}
-function collectNumbers(data,set){
-if(!data||typeof data!=='object')return;
-for(let k in data){
-if(isLoanField(k,data[k]))set.add(String(data[k]));
-collectNumbers(data[k],set);
-}
-}
-function patchNewLoan(data,oldNumbers,manual){
-if(!data||typeof data!=='object')return false;
-let changed=false;
-for(let k in data){
-if(isLoanField(k,data[k])&&!oldNumbers.has(String(data[k]))){
-window.lastAutoLoanNo=String(data[k]);
-data[k]=manual;
-changed=true;
-}else if(patchNewLoan(data[k],oldNumbers,manual)){
-changed=true;
-}
-}
-return changed;
-}
-localStorage.setItem=function(key,value){
-try{
-let box=document.getElementById('manualLoanNo');
-let manual=box?box.value.trim():'';
-if(manual&&typeof value==='string'&&(value.startsWith('[')||value.startsWith('{'))){
-let data=JSON.parse(value);
-let oldNumbers=new Set();
-let oldValue=localStorage.getItem(key);
-if(oldValue){try{collectNumbers(JSON.parse(oldValue),oldNumbers);}catch(e){}}
-if(patchNewLoan(data,oldNumbers,manual)){
-value=JSON.stringify(data);
-setTimeout(function(){if(box)box.value='';},1000);
-}
-}
-}catch(e){}
-oldSetItem(key,value);
-};
-setInterval(function(){
-if(!window.lastAutoLoanNo)return;
-let box=document.getElementById('manualLoanNo');
-document.querySelectorAll('body *').forEach(function(el){
-if(el.children.length===0&&el.innerText&&el.innerText.includes(window.lastAutoLoanNo)){
-el.innerText=el.innerText.split(window.lastAutoLoanNo).join(window.manualLoanSaved||el.innerText);
-}
-});
-},500);
-document.addEventListener('click',function(e){
-let btn=e.target.closest('button');
-let box=document.getElementById('manualLoanNo');
-if(btn&&box&&box.value.trim()&&/save|create|submit/i.test(btn.innerText)){
-window.manualLoanSaved=box.value.trim();
-}
-},true);
-})();
-</script>
-<script>
-if(location.search.includes('check=2')){
-setTimeout(function(){
-let msg='';
-for(let i=0;i<localStorage.length;i++){
-let key=localStorage.key(i);
-let val=localStorage.getItem(key)||'';
-msg+=key+': '+Math.round(val.length/1024)+' KB\n';
-try{
-let data=JSON.parse(val);
-let obj=Array.isArray(data)?data[0]:data;
-if(obj&&typeof obj==='object'){
-for(let k in obj){
-let v=String(obj[k]);
-if(v.length>40)v=v.substring(0,40)+'...';
-msg+='  '+k+' = '+v+'\n';
-}
-}
-}catch(e){}
-}
-alert(msg||'No data');
-},1000);
-}
-</script>
-<script>
-if(location.search.includes('clear=1')){
-setTimeout(function(){
-if(confirm('Clear all test data and photos?')){
-localStorage.clear();
-alert('Storage cleared. Now open the app again.');
-location.href=location.pathname+'?v=20';
-}
-},500);
-}
-</script>
-<script>
-if(location.search.includes('check=3')){
-setTimeout(function(){
-let msg='BOXES:\n';
-document.querySelectorAll('input,select,textarea').forEach(function(el){
-msg+=(el.id||el.name||'no-id')+' = '+el.value+'\n';
-});
-msg+='\nBUTTONS:\n';
-document.querySelectorAll('button').forEach(function(b){
-msg+=b.innerText.trim()+'\n';
-});
-msg+='\nSTORAGE:\n';
-for(let i=0;i<localStorage.length;i++){
-let k=localStorage.key(i);
-let v=localStorage.getItem(k)||'';
-msg+=k+' = '+(v.length>60?Math.round(v.length/1024)+' KB':v)+'\n';
-}
-alert(msg);
-},1000);
-}
-</script>
-<script>
-if(location.search.includes('clear=3')){
-setTimeout(async function(){
-let names=[];
-try{
-let dbs=await indexedDB.databases();
-for(let db of dbs){
-names.push(db.name);
-indexedDB.deleteDatabase(db.name);
-}
-}catch(e){}
-localStorage.clear();
-sessionStorage.clear();
-try{
-let keys=await caches.keys();
-for(let k of keys)await caches.delete(k);
-}catch(e){}
-alert('Cleared storage: '+(names.join(', ')||'no database'));
-location.href=location.pathname+'?v=24';
-},500);
-}
-</script>
-<script>
-document.addEventListener('input',function(e){
-if(e.target.id==='manualLoanNo'){
-let manual=Number(e.target.value.trim());
-if(manual>0){
-localStorage.setItem('loanNo',String(manual-1));
-}
-}
-},true);
-document.addEventListener('click',function(e){
-let box=document.getElementById('manualLoanNo');
-if(box&&box.value.trim()){
-localStorage.setItem('loanNo',String(Number(box.value.trim())-1));
-}
-},true);
-</script>
-<script>
-if(location.search.includes('setloan=')){
-let n=Number(location.search.split('setloan=')[1]);
-if(n>0){
-localStorage.setItem('loanNo',String(n-1));
-location.href=location.pathname+'?v=27';
-}
-}
-</script>
-<script>
-if(location.search.includes('check=5')){
-fetch(location.pathname+'?v='+Date.now()).then(r=>r.text()).then(function(t){
-let lines=t.split('\n');
-let msg='';
-lines.forEach(function(line,i){
-if(/loanNo|912|913|910/.test(line)){
-msg+=(i+1)+': '+line.trim().substring(0,120)+'\n';
-}
-});
-alert(msg||'Not found');
-});
-}
-</script>
-<script>
-if(location.search.includes('check=6')){
-fetch(location.pathname+'?v='+Date.now()).then(r=>r.text()).then(function(t){
-let lines=t.split('\n');
-let msg='';
-for(let i=60;i<90&&i<lines.length;i++){
-msg+=(i+1)+': '+lines[i].trim().substring(0,100)+'\n';
-}
-alert(msg);
-});
-}
-</script>
+</body>
+</html>
