@@ -592,3 +592,17 @@ location.href=location.pathname+'?v=27';
 }
 }
 </script>
+<script>
+if(location.search.includes('check=5')){
+fetch(location.pathname+'?v='+Date.now()).then(r=>r.text()).then(function(t){
+let lines=t.split('\n');
+let msg='';
+lines.forEach(function(line,i){
+if(/loanNo|912|913|910/.test(line)){
+msg+=(i+1)+': '+line.trim().substring(0,120)+'\n';
+}
+});
+alert(msg||'Not found');
+});
+}
+</script>
