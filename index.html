@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<html lang="ta"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manju Nagai Adagu Kadai</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fff7e6;color:#2b1608}
+*{font-family:'Noto Sans Tamil',Arial,sans-serif}
+body{margin:0;background:#fff7e6;color:#2b1608}
 header{background:linear-gradient(135deg,#4a060d,#7b1020);color:#ffd98a;padding:20px 16px;text-align:center}
 header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#fff;font-size:13px}
 nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
@@ -24,18 +26,29 @@ input,select,textarea{width:100%;padding:11px;margin:4px 0 11px;border:1px solid
 .badge{padding:3px 8px;border-radius:20px;background:#dcfce7;font-size:12px}
 .overdue{background:#fee2e2;color:#991b1b}
 .calc{background:#fff3cf;padding:12px;border-radius:10px;line-height:1.7}
-img.photo{width:110px;height:110px;object-fit:cover;border-radius:10px}
-table{width:100%;border-collapse:collapse;line-height:2}td:last-child{text-align:right}
-.receipt{border:3px solid #b45309;padding:18px;background:#fffbeb;border-radius:10px}
+img.photo{width:85px;height:85px;object-fit:cover;border-radius:10px}
+table{width:100%;border-collapse:collapse;line-height:1.9}td:last-child{text-align:right}
+.receipt{border:3px solid #b45309;padding:16px;background:#fffbeb;border-radius:10px}
 .receipt-head{display:flex;justify-content:space-between;gap:10px}
-.logo{width:80px;height:80px;object-fit:contain}
-.logo-text{width:80px;height:80px;border-radius:50%;background:#7b1020;color:#ffd98a;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold}
-.receipt-body{display:flex;justify-content:space-between;gap:16px}
-.photos{text-align:center;min-width:125px}.photos img{margin-bottom:8px}
-.backside{page-break-before:always;margin-top:20px;border:3px solid #b45309;padding:18px;background:#fffbeb;border-radius:10px;line-height:1.8}
-.sign{display:flex;justify-content:space-between;margin-top:70px;text-align:center}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.receipt-body{flex-direction:column}}
-@media print{nav,header,#ledger,#new,#tickets,.shopcard,.ratecard,.noprint{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none;padding:0}}
+.logo{width:70px;height:70px;object-fit:contain}
+.logo-text{width:70px;height:70px;border-radius:50%;background:#7b1020;color:#ffd98a;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold}
+.receipt-body{display:flex;justify-content:space-between;gap:14px}
+.photos{text-align:center;min-width:95px}.photos img{margin-bottom:6px}
+.backside{page-break-before:always;margin-top:20px;border:3px solid #b45309;padding:22px;background:#fff;border-radius:10px;line-height:1.9;font-size:16px}
+.backside h3{text-align:center;font-size:22px}
+.sign{display:flex;justify-content:space-between;margin-top:80px;text-align:center;gap:30px}
+.sign div{flex:1;border-top:1px solid #000;padding-top:8px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+@page{size:A4;margin:10mm}
+@media print{
+ nav,header,#ledger,#new,#tickets,.shopcard,.ratecard,.noprint{display:none!important}
+ body{background:#fff}main{padding:0;max-width:none}
+ .card{box-shadow:none;padding:0;border:0;margin:0}
+ .receipt{page-break-after:always;height:255mm;box-sizing:border-box}
+ .receipt-body{flex-direction:row!important}
+ img.photo{width:75px;height:75px}
+ .backside{margin:0;height:255mm;box-sizing:border-box}
+}
 </style></head>
 <body>
 <header><h1>Manju Nagai Adagu Kadai</h1><p>Panamarathupatti, Kallavi | Cell: 6383249906</p></header>
@@ -101,7 +114,7 @@ table{width:100%;border-collapse:collapse;line-height:2}td:last-child{text-align
 <div><label>Loan Number (Manual Entry)</label><input id="loanNo"></div>
 <div><label>Loan Amount (Rs.)</label><input id="principal" type="number"></div>
 <div><label>Pledge Date</label><input id="pawnDate" type="date"></div>
-<div><label>Duration</label><input id="duration" type="number" value="3"></div>
+<div><label>Duration</label><input id="duration" type="number" value="12"></div>
 <div><label>Duration Type</label><select id="durationType"><option value="months" selected>Months</option><option value="days">Days</option></select></div>
 <div><label>Due Date</label><input id="dueDate" type="date"></div>
 <div><label>LTV (Calculation Only)</label><select id="ltv"></select></div>
@@ -273,13 +286,18 @@ function openTicket(i){
  </div>
 
  <div class="backside">
- <h3 style="text-align:center">Terms & Conditions / விதிமுறைகள்</h3>
- <p><b>1.</b> Interest should be paid once every month.<br>வட்டியை ஒவ்வொரு மாதமும் ஒரு முறை செலுத்த வேண்டும்.</p>
- <p><b>2.</b> The pledged item should be redeemed within 3 months by paying the principal amount along with interest.<br>அடகு வைத்த நகையை அசல் மற்றும் வட்டியுடன் செலுத்தி 3 மாதங்களுக்குள் மீட்க வேண்டும்.</p>
- <p><b>3.</b> This receipt must be brought at the time of redemption.<br>நகையை மீட்க வரும்போது இந்த ரசீதை கண்டிப்பாக கொண்டு வர வேண்டும்.</p>
+ <h3>நிபந்தனைகள்</h3>
+ <p>1. இந்த அடகு ரசீது காலம் அடகு வைத்த தேதியிலிருந்து ஒரு வருடம் ஆகும்.</p>
+ <p>2. தவணை தேதிக்குள் அசல் மற்றும் வட்டியைச் செலுத்தி நகையை மீட்க வேண்டும்.</p>
+ <p>3. நகையை மீட்க அசல் மற்றும் வட்டியைச் செலுத்திய பிறகு, நகை 24 மணி நேரத்திற்குப் பிறகு வழங்கப்படும்.</p>
+ <p>4. தவணை தேதிக்குப் பிறகு நகை மீட்கப்படாவிட்டால், சட்டப்படி பொது ஏலம் விடப்படும்.</p>
+ <p>5. நகையை மீட்க வரும்போது இந்த அசல் ரசீதை கட்டாயம் கொண்டு வர வேண்டும்.</p>
+ <p>6. ரசீது தொலைந்து போனால் உடனடியாக கடைக்குத் தெரிவிக்க வேண்டும். அடையாள சான்று காட்டிய பிறகே நகை வழங்கப்படும்.</p>
+ <p>7. நகையின் எடை மற்றும் தரம் ரசீதில் குறிப்பிட்டபடியே ஏற்றுக் கொள்ளப்படும்.</p>
+ <p>8. அடகு வைத்தவர் அல்லாத வேறு நபர் நகையை மீட்க வந்தால், உரிய அடையாள சான்று மற்றும் அனுமதி தேவை.</p>
  <div class="sign">
- <div>___________________<br><b>Pledgee Signature</b><br>அடகு கடை உரிமையாளர் கையொப்பம்</div>
- <div>___________________<br><b>Pledger Signature</b><br>வாடிக்கையாளர் கையொப்பம்</div>
+ <div>அடகு வைத்தவர் கையொப்பம்</div>
+ <div>கடை உரிமையாளர் கையொப்பம்</div>
  </div></div>
  </div>`;
  window.scrollTo(0,document.body.scrollHeight);
