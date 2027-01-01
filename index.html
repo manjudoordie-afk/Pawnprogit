@@ -42,7 +42,7 @@ main{padding:12px;max-width:950px;margin:auto}
 .dueitem{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #f0d9a0;border-radius:16px;padding:10px;margin-bottom:9px}
 .duedate{background:#fff1f2;color:#be123c;border-radius:12px;text-align:center;padding:8px;min-width:58px}
 .duedate b{display:block;font-size:21px}
-button{background:#7b1020;color:#fff;border:0;padding:12px 10px;border-radius:10px;cursor:pointer;font-weight:bold}
+button{background:#7b1020;color:#fff;border:0;padding:12px 10px;border-radius:10px;cursor:pointer;font-weight:bold;margin:3px}
 button.gold{background:#c99200}button.gray{background:#e5e7eb;color:#222}button.red{background:#dc2626}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{font-size:13px;font-weight:bold}
@@ -120,7 +120,7 @@ table{width:100%;border-collapse:collapse;line-height:1.9}td:last-child{text-ali
 <button class="action a5" onclick="show('tickets')"><span class="icon">💍</span><b>நகை மீட்பு</b><span>Item Return</span></button>
 <button class="action a6" onclick="show('ledger')"><span class="icon">📊</span><b>அறிக்கைகள்</b><span>Reports</span></button>
 <button class="action a7" onclick="window.open('https://wa.me/916383249906','_blank')"><span class="icon">💬</span><b>வாட்ஸ்அப் நினைவூட்டல்</b><span>WhatsApp Reminder</span></button>
-<button class="action a8" onclick="show('ledger');document.getElementById('dueList').scrollIntoView()"><span class="icon">📅</span><b>காலாவதி பட்டியல்</b><span>Due List</span></button>
+<button class="action a8" onclick="show('ledger')"><span class="icon">📅</span><b>காலாவதி பட்டியல்</b><span>Due List</span></button>
 </div>
 </div>
 </div>
@@ -162,7 +162,13 @@ table{width:100%;border-collapse:collapse;line-height:1.9}td:last-child{text-ali
 <button class="gold" style="width:100%" onclick="saveTicket()">Save Ticket</button>
 </div></section>
 
-<section id="tickets" style="display:none"></section>
+<section id="tickets" style="display:none">
+<div class="card"><h3>Customer Search / Tickets</h3>
+<input id="searchBox" placeholder="Search name, phone, loan number" oninput="renderTicketList()">
+</div>
+<div id="ticketList"></div>
+</section>
+
 <section id="detail"></section>
 
 <div class="card shopcard"><h3>Shop Details</h3>
@@ -199,17 +205,20 @@ function saveRates(){
 }
 function loadShop(){let s=shop();$('shopName').value=s.name;$('licenceNo').value=s.licence;$('shopAddress').value=s.address;$('shopCell').value=s.cell;if(logoData){$('logoPreview').src=logoData;$('logoPreview').style.display='block';}}
 function saveShop(){localStorage.setItem('shopName',$('shopName').value);localStorage.setItem('licenceNo',$('licenceNo').value);localStorage.setItem('shopAddress',$('shopAddress').value);localStorage.setItem('shopCell',$('shopCell').value);if(logoData)localStorage.setItem('shopLogo',logoData);alert('Shop details saved');}
+
 function readFile(e,cb){
  let f=e.target.files[0];if(!f)return;
  let img=new Image();
  img.onload=function(){
   let canvas=document.createElement('canvas');
-  let scale=Math.min(1,600/img.width);
-  canvas.width=img.width*scale;
-  canvas.height=img.height*scale;
+  let scale=Math.min(1,500/Math.max(img.width,img.height));
+  canvas.width=Math.round(img.width*scale);
+  canvas.height=Math.round(img.height*scale);
   canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-  cb(canvas.toDataURL('image/jpeg',0.7));
+  cb(canvas.toDataURL('image/jpeg',0.65));
+  URL.revokeObjectURL(img.src);
  };
+ img.onerror=function(){alert('Photo could not be read. Please try another photo.');};
  img.src=URL.createObjectURL(f);
 }
 function previewLogo(e){readFile(e,d=>{logoData=d;$('logoPreview').src=d;$('logoPreview').style.display='block';});}
@@ -271,12 +280,17 @@ function show(id){
  ['ledger','new','tickets'].forEach(x=>$(x).style.display=x===id?'block':'none');
  $('detail').innerHTML='';
  if(id==='ledger')renderLedger();
- if(id==='tickets')renderTickets();
+ if(id==='tickets')renderTicketList();
  window.scrollTo(0,document.body.scrollHeight);
 }
 function saveData(){
- try{localStorage.setItem('pawnTickets',JSON.stringify(tickets));}
- catch(e){alert('Storage full. Old test tickets with big photos are taking space.');}
+ try{
+  localStorage.setItem('pawnTickets',JSON.stringify(tickets));
+  return true;
+ }catch(e){
+  alert('Storage full. Please delete old test tickets with big photos, then try again.');
+  return false;
+ }
 }
 
 function saveTicket(){
@@ -284,7 +298,13 @@ function saveTicket(){
  let c=calculate();
  if(Number($('principal').value)>c.eligible){alert('Loan amount is more than LTV limit. Maximum: Rs.'+money(c.eligible));return;}
  let t={id:'T'+Date.now(),loanNo:$('loanNo').value,name:$('name').value,phone:$('phone').value,address:$('address').value,idNumber:$('idNumber').value,photo:photoData,jewelPhoto:jewelData,metal:$('metal').value,item:$('item').value,gross:Number($('gross').value),net:Number($('net').value),purity:$('purity').value,metalRate:Number($('metalRate').value),pure:c.pure,value:c.value,ltv:Number($('ltv').value),originalPrincipal:Number($('principal').value),rate:Number($('rate').value),rateType:$('rateType').value,pawnDate:$('pawnDate').value,dueDate:$('dueDate').value,disburseMode:$('disburseMode').value,status:'Open',payments:[]};
- tickets.unshift(t);saveData();alert('Ticket saved. Due Date: '+t.dueDate);renderHome();show('tickets');
+ tickets.unshift(t);
+ if(!saveData()){tickets.shift();return;}
+ photoData='';jewelData='';
+ $('photoPreview').style.display='none';
+ $('jewelPreview').style.display='none';
+ alert('Ticket saved. Due Date: '+t.dueDate);
+ renderHome();show('tickets');
 }
 function renderHome(){
  let open=tickets.filter(t=>t.status==='Open');
@@ -310,92 +330,8 @@ function renderLedger(){
  <div class="card"><h3>Ledger Book</h3></div>`+
  tickets.map((t,i)=>{let b=balance(t);return `<div class="card"><b>Loan No: ${t.loanNo||'-'} | ${t.name}</b> <span class="badge ${isOverdue(t)?'overdue':''}">${isOverdue(t)?'Overdue':t.status}</span><br>Phone: ${t.phone||'-'} | Address: ${t.address||'-'}<br>ID Proof: ${t.idNumber||'-'}<br>${t.metal} ${t.item} | Gross ${t.gross}g | Net ${t.net}g | Purity ${t.purity}<br>Market Value Rs.${money(t.value)} | Loan Rs.${money(t.originalPrincipal)}<br>Pledge: ${t.pawnDate} | Due: ${t.dueDate}<br>Balance Principal Rs.${money(b.principalBalance)} | Balance Interest Rs.${money(b.interestBalance)} | <b>Total Balance Rs.${money(b.total)}</b><br><br><button onclick="openTicket(${i})">Open</button></div>`;}).join('');
 }
-function renderTickets(){
- $('tickets').innerHTML='<div class="card"><h3>Customer Search / Tickets</h3><input id="searchBox" placeholder="Search name, phone, loan number" oninput="renderTickets()"></div>'+
- (tickets.length?tickets.map((t,i)=>{
-  let q=($('searchBox')?$('searchBox').value:'').toLowerCase();
+function renderTicketList(){
+ let q=($('searchBox').value||'').toLowerCase();
+ let html=tickets.map((t,i)=>{
   if(q&&!(t.name+' '+t.phone+' '+t.loanNo).toLowerCase().includes(q))return '';
-  return `<div class="card"><b>Loan No: ${t.loanNo||'-'} | ${t.name}</b> <span class="badge ${isOverdue(t)?'overdue':''}">${isOverdue(t)?'Overdue':t.status}</span><br>${t.metal} ${t.item} | Loan Rs.${money(t.originalPrincipal)} | Balance Rs.${money(balance(t).total)}<br>Pledge: ${t.pawnDate} | Due: <b>${t.dueDate}</b><br><br><button onclick="openTicket(${i})">Open</button></div>`;
- }).join(''):'<div class="card">No tickets yet</div>');
- let q=localStorage.getItem('lastSearch')||'';
-}
-function openTicket(i){
- let t=tickets[i],s=shop(),b=balance(t);
- $('detail').innerHTML=`<div class="card">
- <div class="receipt">
-  <div class="receipt-head">
-   <div><h2 style="margin:0;color:#7b1020">${s.name}</h2>
-   <p style="margin:4px 0">Licence No: ${s.licence}<br>${s.address}<br>Cell: ${s.cell}</p></div>
-   <div style="text-align:right">${logoData?`<img class="logo" src="${logoData}">`:'<div class="logo-text">M</div>'}<p><b>Date: ${today()}</b></p></div>
-  </div><hr>
-  <div class="receipt-body">
-   <div style="flex:1">
-   <h3>Loan No: ${t.loanNo||'-'}</h3>
-   <p><b>Pledger Name:</b> ${t.name}<br><b>Address:</b> ${t.address||'-'}<br><b>Phone:</b> ${t.phone||'-'}<br><b>ID Proof Number:</b> ${t.idNumber||'-'}</p>
-   <h4>Jewel Details</h4>
-   <table>
-   <tr><td>Jewel Name / Item</td><td><b>${t.metal} ${t.item}</b></td></tr>
-   <tr><td>Gross Weight</td><td><b>${t.gross} g</b></td></tr>
-   <tr><td>Net Weight</td><td><b>${t.net} g</b></td></tr>
-   <tr><td>Purity</td><td><b>${t.purity}${t.metal==='Gold'?'K':''}</b></td></tr>
-   <tr><td>Rate Per Gram</td><td><b>Rs.${money(t.metalRate)}</b></td></tr>
-   <tr><td>Market Value</td><td><b>Rs.${money(t.value)}</b></td></tr>
-   </table>
-   <h4>Loan Details</h4>
-   <table>
-   <tr><td>Loan Amount (${t.disburseMode})</td><td><b>Rs.${money(t.originalPrincipal)}</b></td></tr>
-   <tr><td>Pledge Date</td><td><b>${t.pawnDate}</b></td></tr>
-   <tr><td>Due Date</td><td><b>${t.dueDate}</b></td></tr>
-   <tr><td>Balance Principal</td><td><b>Rs.${money(b.principalBalance)}</b></td></tr>
-   <tr><td>Balance Interest</td><td><b>Rs.${money(b.interestBalance)}</b></td></tr>
-   <tr><td>Total Balance</td><td><b>Rs.${money(b.total)}</b></td></tr>
-   </table>
-   </div>
-   <div class="photos">
-   ${t.photo?`<img class="photo" src="${t.photo}"><br><small>Customer Photo</small><br>`:''}
-   ${t.jewelPhoto?`<img class="photo" src="${t.jewelPhoto}"><br><small>Jewel Photo</small>`:''}
-   </div>
-  </div>
- </div>
-
- <div class="noprint"><h4>Repayment / Part Payment</h4>
- <div class="grid">
- <div><label>Payment For</label><select id="payType"><option>Interest</option><option>Principal</option><option>Full Settlement</option></select></div>
- <div><label>Amount (Rs.)</label><input id="payAmount" type="number"></div>
- <div><label>Payment Option</label><select id="payMode"><option>Cash</option><option>Card</option></select></div>
- </div>
- <button onclick="recordPayment(${i})">Save Payment</button>
- <button class="gray" onclick="window.print()">Print Receipt</button>
- <button class="red" onclick="closeTicket(${i})">Close Ticket</button>
- <h4>Payment History</h4>
- ${t.payments.length?t.payments.map(p=>`<p>${p.date} - ${p.type}: Rs.${money(p.amount)} (${p.mode})</p>`).join(''):'<p>No payments</p>'}
- </div>
-
- <div class="backside">
- <h3>நிபந்தனைகள்</h3>
- <p>1. இந்த அடகு ரசீது காலம் அடகு வைத்த தேதியிலிருந்து ஒரு வருடம் ஆகும்.</p>
- <p>2. தவணை தேதிக்குள் அசல் மற்றும் வட்டியைச் செலுத்தி நகையை மீட்க வேண்டும்.</p>
- <p>3. நகையை மீட்க அசல் மற்றும் வட்டியைச் செலுத்திய பிறகு, நகை 24 மணி நேரத்திற்குப் பிறகு வழங்கப்படும்.</p>
- <p>4. தவணை தேதிக்குப் பிறகு நகை மீட்கப்படாவிட்டால், சட்டப்படி பொது ஏலம் விடப்படும்.</p>
- <p>5. நகையை மீட்க வரும்போது இந்த அசல் ரசீதை கட்டாயம் கொண்டு வர வேண்டும்.</p>
- <p>6. ரசீது தொலைந்து போனால் உடனடியாக கடைக்குத் தெரிவிக்க வேண்டும். அடையாள சான்று காட்டிய பிறகே நகை வழங்கப்படும்.</p>
- <p>7. நகையின் எடை மற்றும் தரம் ரசீதில் குறிப்பிட்டபடியே ஏற்றுக் கொள்ளப்படும்.</p>
- <p>8. அடகு வைத்தவர் அல்லாத வேறு நபர் நகையை மீட்க வந்தால், உரிய அடையாள சான்று மற்றும் அனுமதி தேவை.</p>
- <div class="sign">
- <div>அடகு வைத்தவர் கையொப்பம்</div>
- <div>கடை உரிமையாளர் கையொப்பம்</div>
- </div></div>
- </div>`;
- window.scrollTo(0,document.body.scrollHeight);
-}
-function recordPayment(i){
- let amount=Number($('payAmount').value||0);if(!amount){alert('Enter amount');return;}
- tickets[i].payments.push({date:today(),type:$('payType').value,amount,mode:$('payMode').value});
- if($('payType').value==='Full Settlement')tickets[i].status='Closed';
- saveData();renderHome();openTicket(i);
-}
-function closeTicket(i){if(confirm('Close this ticket?')){tickets[i].status='Closed';saveData();renderHome();show('tickets');}}
-
-$('todayText').innerHTML='📅 '+new Date().toLocaleDateString('ta-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'<br>'+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-loadRates();loadShop();$('pawnDate').value=today();updateMetal();renderHome();renderLedger();
-</script></body></html>
+  return `<div class="card"><b>Loan No: ${t.loanNo||'-'} | ${t.name}</b> <span class="badge ${isOverdue(t)?'overdue':''}">${isOverdue(t)?'Overdue
