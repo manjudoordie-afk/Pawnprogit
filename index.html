@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ta"><head><meta charset="UTF-8">
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manju Nagai Adagu Kadai</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
@@ -34,7 +34,6 @@ main{padding:12px;max-width:950px;margin:auto}
 .action{border:0;border-radius:16px;padding:14px 4px;color:#fff;cursor:pointer;min-height:92px}
 .action .icon{display:block;font-size:27px;margin-bottom:5px}
 .action b{display:block;font-size:12px;line-height:1.3}
-.action span{font-size:11px}
 .a1{background:linear-gradient(135deg,#7b1020,#b8860b)}.a2{background:linear-gradient(135deg,#075e9e,#0b84d6)}
 .a3{background:linear-gradient(135deg,#087f3f,#12b76a)}.a4{background:linear-gradient(135deg,#6d28d9,#9333ea)}
 .a5{background:linear-gradient(135deg,#be123c,#f43f5e)}.a6{background:linear-gradient(135deg,#1e3a5f,#2563eb)}
@@ -44,6 +43,7 @@ main{padding:12px;max-width:950px;margin:auto}
 .duedate b{display:block;font-size:21px}
 button{background:#7b1020;color:#fff;border:0;padding:12px 10px;border-radius:10px;cursor:pointer;font-weight:bold;margin:3px}
 button.gold{background:#c99200}button.gray{background:#e5e7eb;color:#222}button.red{background:#dc2626}
+button.green{background:#087f3f}button.purple{background:#6d28d9}button.whatsapp{background:#128c4a}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{font-size:13px;font-weight:bold}
 input,select,textarea{width:100%;padding:11px;margin:4px 0 11px;border:1px solid #ccc;border-radius:9px;font-size:16px}
@@ -65,7 +65,7 @@ table{width:100%;border-collapse:collapse;line-height:1.9}td:last-child{text-ali
 @media(max-width:600px){.grid{grid-template-columns:1fr}.stat b{font-size:16px}.ratebox b{font-size:15px}}
 @page{size:A4;margin:10mm}
 @media print{
- header,.home,#ledger,#new,#tickets,.shopcard,.noprint{display:none!important}
+ header,.home,#ledger,#new,#tickets,#action,.shopcard,.noprint{display:none!important}
  body{background:#fff}main{padding:0;max-width:none}
  .card{box-shadow:none;padding:0;border:0;margin:0}
  .receipt{page-break-after:always;height:238mm;overflow:hidden}
@@ -78,29 +78,29 @@ table{width:100%;border-collapse:collapse;line-height:1.9}td:last-child{text-ali
 <header>
 <div class="toprow">
 <div>
-<h1>மஞ்சு நகை அடகு கடை</h1>
-<p><b>MANJU NAGAI ADAGU KADAI</b></p>
-<p>📍 Krishnagiri • கிருஷ்ணகிரி</p>
+<h1>MANJU NAGAI ADAGU KADAI</h1>
+<p><b>Gold and Silver Pawn Shop</b></p>
+<p>📍 Krishnagiri</p>
 </div>
 <div class="logo-circle">M</div>
 </div>
 <div class="datebar">
 <div id="todayText"></div>
-<div class="openbadge">● கடை திறந்துள்ளது • Open</div>
+<div class="openbadge">● Shop Open</div>
 </div>
 </header>
 
 <main>
 <div class="home">
 <div class="card">
-<h3>🏷️ இன்றைய விலை • Today's Rate</h3>
+<h3>🏷️ Today's Rate</h3>
 <div class="rates">
-<div class="ratebox"><div class="k">24K</div><div class="t">தங்கம் • Gold</div><b>₹<span id="r24"></span></b><small>/ கிராம் • per gram</small></div>
-<div class="ratebox"><div class="k">22K</div><div class="t">தங்கம் • Gold</div><b>₹<span id="r22"></span></b><small>/ கிராம் • per gram</small></div>
-<div class="ratebox"><div class="k">18K</div><div class="t">தங்கம் • Gold</div><b>₹<span id="r18"></span></b><small>/ கிராம் • per gram</small></div>
-<div class="ratebox silver"><div class="k">வெள்ளி</div><div class="t">Silver</div><b>₹<span id="rSilver"></span></b><small>/ கிராம் • per gram</small></div>
+<div class="ratebox"><div class="k">24K</div><div class="t">Gold</div><b>₹<span id="r24"></span></b><small>per gram</small></div>
+<div class="ratebox"><div class="k">22K</div><div class="t">Gold</div><b>₹<span id="r22"></span></b><small>per gram</small></div>
+<div class="ratebox"><div class="k">18K</div><div class="t">Gold</div><b>₹<span id="r18"></span></b><small>per gram</small></div>
+<div class="ratebox silver"><div class="k">Silver</div><div class="t">Silver</div><b>₹<span id="rSilver"></span></b><small>per gram</small></div>
 </div>
-<p style="text-align:center;font-size:12px;margin:10px 0 0">1 கிராம் விலை • Rate for 1 gram • செய்கூலி, சேதாரம் இல்லை • Without making & wastage charges</p>
+<p style="text-align:center;font-size:12px;margin:10px 0 0">Rate for 1 gram • Without making and wastage charges</p>
 <div class="grid" style="margin-top:12px">
 <div><label>Change 24K Rate</label><input id="rate24Input" type="number"></div>
 <div><label>Change Silver Rate</label><input id="rateSilverInput" type="number"></div>
@@ -111,227 +111,13 @@ table{width:100%;border-collapse:collapse;line-height:1.9}td:last-child{text-ali
 <div id="homeStats"></div>
 
 <div class="card">
-<h3>முக்கிய சேவைகள் • Quick Actions</h3>
+<h3>Quick Actions</h3>
 <div class="actions">
-<button class="action a1" onclick="show('new')"><span class="icon">💰</span><b>புதிய அடகு</b><span>New Pawn</span></button>
-<button class="action a2" onclick="show('tickets')"><span class="icon">🔍</span><b>வாடிக்கையாளர் தேடல்</b><span>Customer Search</span></button>
-<button class="action a3" onclick="show('tickets')"><span class="icon">₹</span><b>வட்டி செலுத்துதல்</b><span>Interest Payment</span></button>
-<button class="action a4" onclick="show('tickets')"><span class="icon">↻</span><b>புதுப்பித்தல்</b><span>Renewal</span></button>
-<button class="action a5" onclick="show('tickets')"><span class="icon">💍</span><b>நகை மீட்பு</b><span>Item Return</span></button>
-<button class="action a6" onclick="show('ledger')"><span class="icon">📊</span><b>அறிக்கைகள்</b><span>Reports</span></button>
-<button class="action a7" onclick="window.open('https://wa.me/916383249906','_blank')"><span class="icon">💬</span><b>வாட்ஸ்அப் நினைவூட்டல்</b><span>WhatsApp Reminder</span></button>
-<button class="action a8" onclick="show('ledger')"><span class="icon">📅</span><b>காலாவதி பட்டியல்</b><span>Due List</span></button>
-</div>
-</div>
-</div>
-
-<section id="ledger"></section>
-
-<section id="new" style="display:none"><div class="card">
-<h3>Customer Details</h3><div class="grid">
-<div><label>Pledger Name</label><input id="name"></div>
-<div><label>Phone Number</label><input id="phone"></div>
-<div><label>Address</label><textarea id="address"></textarea></div>
-<div><label>ID Proof Number</label><input id="idNumber"></div>
-<div><label>Customer Photo</label><input type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)"></div>
-<div><img id="photoPreview" class="photo" style="display:none"></div>
-</div>
-<h3>Jewel Details</h3><div class="grid">
-<div><label>Metal</label><select id="metal" onchange="updateMetal()"><option>Gold</option><option>Silver</option></select></div>
-<div><label>Jewel Name / Item</label><input id="item" placeholder="Chain, Ring, Anklet"></div>
-<div><label>Gross Weight (g)</label><input id="gross" type="number" step="0.001"></div>
-<div><label>Net Weight (g)</label><input id="net" type="number" step="0.001"></div>
-<div><label>Purity</label><select id="purity"></select></div>
-<div><label>Rate Per Gram (Rs.)</label><input id="metalRate" type="number"></div>
-<div><label>Jewel Photo</label><input type="file" accept="image/*" capture="environment" onchange="previewJewel(event)"></div>
-<div><img id="jewelPreview" class="photo" style="display:none"></div>
-</div>
-<div class="calc" id="calcBox"></div>
-<h3>Loan Details</h3><div class="grid">
-<div><label>Loan Number (Manual Entry)</label><input id="loanNo"></div>
-<div><label>Loan Amount (Rs.)</label><input id="principal" type="number"></div>
-<div><label>Pledge Date</label><input id="pawnDate" type="date"></div>
-<div><label>Duration</label><input id="duration" type="number" value="12"></div>
-<div><label>Duration Type</label><select id="durationType"><option value="months" selected>Months</option><option value="days">Days</option></select></div>
-<div><label>Due Date</label><input id="dueDate" type="date"></div>
-<div><label>LTV (Calculation Only)</label><select id="ltv"></select></div>
-<div><label>Interest Type</label><select id="rateType"><option value="monthly">Monthly</option><option value="daily">Daily</option></select></div>
-<div><label>Interest Rate (% per month)</label><input id="rate" type="number" step="0.1"></div>
-<div><label>Loan Given By</label><select id="disburseMode"><option>Cash</option><option>Card</option></select></div>
-</div>
-<button class="gold" style="width:100%" onclick="saveTicket()">Save Ticket</button>
-</div></section>
-
-<section id="tickets" style="display:none">
-<div class="card"><h3>Customer Search / Tickets</h3>
-<input id="searchBox" placeholder="Search name, phone, loan number" oninput="renderTicketList()">
-</div>
-<div id="ticketList"></div>
-</section>
-
-<section id="detail"></section>
-
-<div class="card shopcard"><h3>Shop Details</h3>
-<div class="grid">
-<div><label>Shop Name</label><input id="shopName"></div>
-<div><label>Licence Number</label><input id="licenceNo"></div>
-<div><label>Address</label><textarea id="shopAddress"></textarea></div>
-<div><label>Cell</label><input id="shopCell"></div>
-<div><label>Shop Logo</label><input type="file" accept="image/*" onchange="previewLogo(event)"></div>
-<div><img id="logoPreview" class="logo" style="display:none"></div>
-</div>
-<button onclick="saveShop()">Save Shop Details</button></div>
-</main>
-
-<script>
-let tickets=JSON.parse(localStorage.getItem('pawnTickets')||'[]');
-let photoData='',jewelData='',logoData=localStorage.getItem('shopLogo')||'';
-const $=id=>document.getElementById(id);
-const money=n=>Math.round(Number(n||0)).toLocaleString('en-IN');
-const today=()=>new Date().toISOString().slice(0,10);
-const shop=()=>({name:localStorage.getItem('shopName')||'Manju Nagai Adagu Kadai',licence:localStorage.getItem('licenceNo')||'02/2026-27',address:localStorage.getItem('shopAddress')||'Panamarathupatti (Village), Kallavi (PO), Uthangarai Main Road, Opp. Kutty Hotel',cell:localStorage.getItem('shopCell')||'6383249906'});
-
-function loadRates(){
- let r24=Number(localStorage.getItem('rate24')||12567);
- let rs=Number(localStorage.getItem('rateSilver')||148);
- $('r24').innerText=money(r24);$('r22').innerText=money(r24*0.916);
- $('r18').innerText=money(r24*0.75);$('rSilver').innerText=money(rs);
- $('rate24Input').value=r24;$('rateSilverInput').value=rs;
-}
-function saveRates(){
- localStorage.setItem('rate24',$('rate24Input').value);
- localStorage.setItem('rateSilver',$('rateSilverInput').value);
- loadRates();updateMetal();alert("Today's rate updated");
-}
-function loadShop(){let s=shop();$('shopName').value=s.name;$('licenceNo').value=s.licence;$('shopAddress').value=s.address;$('shopCell').value=s.cell;if(logoData){$('logoPreview').src=logoData;$('logoPreview').style.display='block';}}
-function saveShop(){localStorage.setItem('shopName',$('shopName').value);localStorage.setItem('licenceNo',$('licenceNo').value);localStorage.setItem('shopAddress',$('shopAddress').value);localStorage.setItem('shopCell',$('shopCell').value);if(logoData)localStorage.setItem('shopLogo',logoData);alert('Shop details saved');}
-
-function readFile(e,cb){
- let f=e.target.files[0];if(!f)return;
- let img=new Image();
- img.onload=function(){
-  let canvas=document.createElement('canvas');
-  let scale=Math.min(1,500/Math.max(img.width,img.height));
-  canvas.width=Math.round(img.width*scale);
-  canvas.height=Math.round(img.height*scale);
-  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-  cb(canvas.toDataURL('image/jpeg',0.65));
-  URL.revokeObjectURL(img.src);
- };
- img.onerror=function(){alert('Photo could not be read. Please try another photo.');};
- img.src=URL.createObjectURL(f);
-}
-function previewLogo(e){readFile(e,d=>{logoData=d;$('logoPreview').src=d;$('logoPreview').style.display='block';});}
-function previewPhoto(e){readFile(e,d=>{photoData=d;$('photoPreview').src=d;$('photoPreview').style.display='block';});}
-function previewJewel(e){readFile(e,d=>{jewelData=d;$('jewelPreview').src=d;$('jewelPreview').style.display='block';});}
-
-function updateMetal(){
- if($('metal').value==='Gold'){
-  $('purity').innerHTML='<option value="24">24K</option><option value="22" selected>22K</option><option value="20">20K</option><option value="18">18K</option>';
-  $('ltv').innerHTML='<option>70</option><option>75</option><option selected>80</option><option>85</option>';
-  $('rate').value=2;$('metalRate').value=localStorage.getItem('rate24')||12567;
- }else{
-  $('purity').innerHTML='<option value="999" selected>999</option><option value="925">925</option><option value="800">800</option>';
-  $('ltv').innerHTML='<option selected>50</option><option>55</option><option>60</option>';
-  $('rate').value=3;$('metalRate').value=localStorage.getItem('rateSilver')||148;
- }
- calculate();
-}
-function calculate(){
- let net=Number($('net').value||0),purity=Number($('purity').value||0),rate=Number($('metalRate').value||0),ltv=Number($('ltv').value||0);
- let pure=$('metal').value==='Gold'?net*purity/24:net*purity/1000;
- let value=pure*rate,eligible=Math.round(value*ltv/100);
- $('calcBox').innerHTML='Pure Weight: <b>'+pure.toFixed(3)+' g</b><br>Market Value: <b>Rs.'+money(value)+'</b><br>Maximum Eligible Loan ('+ltv+'% LTV): <b>Rs.'+money(eligible)+'</b>';
- updateDue();return{pure,value,eligible};
-}
-function updateDue(){
- if(!$('pawnDate').value)return;
- let d=new Date($('pawnDate').value);
- if($('durationType').value==='months')d.setMonth(d.getMonth()+Number($('duration').value||0));
- else d.setDate(d.getDate()+Number($('duration').value||0));
- $('dueDate').value=d.toISOString().slice(0,10);
-}
-['gross','net','metalRate','purity','ltv'].forEach(id=>$(id).addEventListener('input',calculate));
-['pawnDate','duration','durationType'].forEach(id=>$(id).addEventListener('input',updateDue));
-
-function interestMonths(t){
- let days=Math.max(0,Math.round((new Date(today())-new Date(t.pawnDate))/86400000));
- if(days<=30)return 1;
- let full=Math.floor(days/30),rem=days%30;
- if(rem===0)return full;
- return rem<=15?full+0.5:full+1;
-}
-function calcInterest(t){
- let days=Math.max(0,Math.round((new Date(today())-new Date(t.pawnDate))/86400000));
- if(t.rateType==='daily')return Math.round(t.originalPrincipal*t.rate/100/30*Math.max(30,days));
- return Math.round(t.originalPrincipal*t.rate/100*interestMonths(t));
-}
-function paid(t,type){return (t.payments||[]).filter(p=>p.type===type).reduce((s,p)=>s+p.amount,0);}
-function balance(t){
- let principalBalance=t.originalPrincipal-paid(t,'Principal')-paid(t,'Full Settlement');
- let interestBalance=Math.max(0,calcInterest(t)-paid(t,'Interest'));
- return{principalBalance:Math.max(0,principalBalance),interestBalance,total:Math.max(0,principalBalance)+interestBalance};
-}
-function isOverdue(t){
- let d=new Date(t.pawnDate);d.setMonth(d.getMonth()+12);
- return t.status==='Open'&&new Date(today())>d;
-}
-function show(id){
- ['ledger','new','tickets'].forEach(x=>$(x).style.display=x===id?'block':'none');
- $('detail').innerHTML='';
- if(id==='ledger')renderLedger();
- if(id==='tickets')renderTicketList();
- window.scrollTo(0,document.body.scrollHeight);
-}
-function saveData(){
- try{
-  localStorage.setItem('pawnTickets',JSON.stringify(tickets));
-  return true;
- }catch(e){
-  alert('Storage full. Please delete old test tickets with big photos, then try again.');
-  return false;
- }
-}
-
-function saveTicket(){
- if(!$('name').value||!$('loanNo').value||!$('principal').value){alert('Pledger Name, Loan Number, Loan Amount required');return;}
- let c=calculate();
- if(Number($('principal').value)>c.eligible){alert('Loan amount is more than LTV limit. Maximum: Rs.'+money(c.eligible));return;}
- let t={id:'T'+Date.now(),loanNo:$('loanNo').value,name:$('name').value,phone:$('phone').value,address:$('address').value,idNumber:$('idNumber').value,photo:photoData,jewelPhoto:jewelData,metal:$('metal').value,item:$('item').value,gross:Number($('gross').value),net:Number($('net').value),purity:$('purity').value,metalRate:Number($('metalRate').value),pure:c.pure,value:c.value,ltv:Number($('ltv').value),originalPrincipal:Number($('principal').value),rate:Number($('rate').value),rateType:$('rateType').value,pawnDate:$('pawnDate').value,dueDate:$('dueDate').value,disburseMode:$('disburseMode').value,status:'Open',payments:[]};
- tickets.unshift(t);
- if(!saveData()){tickets.shift();return;}
- photoData='';jewelData='';
- $('photoPreview').style.display='none';
- $('jewelPreview').style.display='none';
- alert('Ticket saved. Due Date: '+t.dueDate);
- renderHome();show('tickets');
-}
-function renderHome(){
- let open=tickets.filter(t=>t.status==='Open');
- let todayTickets=tickets.filter(t=>t.pawnDate===today());
- let todayGiven=todayTickets.reduce((s,t)=>s+t.originalPrincipal,0);
- let todayReceived=tickets.reduce((s,t)=>s+(t.payments||[]).filter(p=>p.date===today()).reduce((a,p)=>a+p.amount,0),0);
- $('homeStats').innerHTML=
- `<div class="stats">
- <div class="stat red"><small>💰 மொத்த அடகு<br>Total Pawn Loans</small><b>₹${money(open.reduce((s,t)=>s+t.originalPrincipal,0))}</b><small>${open.length} நகைகள் • Loans</small></div>
- <div class="stat green"><small>📥 இன்று வழங்கியது<br>Today's Amount Given</small><b>₹${money(todayGiven)}</b><small>${todayTickets.length} அடகுகள் • Loans</small></div>
- <div class="stat blue"><small>📤 இன்று வசூலானது<br>Today's Amount Received</small><b>₹${money(todayReceived)}</b><small>வட்டி + மீட்பு • Interest + Return</small></div>
- </div><br>`;
-}
-function renderLedger(){
- renderHome();
- let open=tickets.filter(t=>t.status==='Open').sort((a,b)=>new Date(a.dueDate)-new Date(b.dueDate));
- let dueHtml=open.slice(0,5).map(t=>{
-  let d=new Date(t.dueDate);
-  return `<div class="dueitem"><div class="duedate"><b>${d.getDate()}</b>${d.toLocaleString('en',{month:'short'}).toUpperCase()}</div><div style="flex:1"><b>${t.name}</b><br><small>P${t.loanNo} • ${t.purity}${t.metal==='Gold'?'K':''} • ${t.net} g • ₹${money(t.originalPrincipal)}</small><br><small>Due: ${t.dueDate}</small></div><b>›</b></div>`;
- }).join('');
- $('ledger').innerHTML=
- `<div class="card" id="dueList"><h3>📅 காலாவதி பட்டியல் • Due Date List</h3>${dueHtml||'No due items'}</div>
- <div class="card"><h3>Ledger Book</h3></div>`+
- tickets.map((t,i)=>{let b=balance(t);return `<div class="card"><b>Loan No: ${t.loanNo||'-'} | ${t.name}</b> <span class="badge ${isOverdue(t)?'overdue':''}">${isOverdue(t)?'Overdue':t.status}</span><br>Phone: ${t.phone||'-'} | Address: ${t.address||'-'}<br>ID Proof: ${t.idNumber||'-'}<br>${t.metal} ${t.item} | Gross ${t.gross}g | Net ${t.net}g | Purity ${t.purity}<br>Market Value Rs.${money(t.value)} | Loan Rs.${money(t.originalPrincipal)}<br>Pledge: ${t.pawnDate} | Due: ${t.dueDate}<br>Balance Principal Rs.${money(b.principalBalance)} | Balance Interest Rs.${money(b.interestBalance)} | <b>Total Balance Rs.${money(b.total)}</b><br><br><button onclick="openTicket(${i})">Open</button></div>`;}).join('');
-}
-function renderTicketList(){
- let q=($('searchBox').value||'').toLowerCase();
- let html=tickets.map((t,i)=>{
-  if(q&&!(t.name+' '+t.phone+' '+t.loanNo).toLowerCase().includes(q))return '';
-  return `<div class="card"><b>Loan No: ${t.loanNo||'-'} | ${t.name}</b> <span class="badge ${isOverdue(t)?'overdue':''}">${isOverdue(t)?'Overdue
+<button class="action a1" onclick="show('new')"><span class="icon">💰</span><b>New Pawn</b></button>
+<button class="action a2" onclick="openSearch()"><span class="icon">🔍</span><b>Customer Search</b></button>
+<button class="action a3" onclick="openAction('interest')"><span class="icon">₹</span><b>Interest Payment</b></button>
+<button class="action a4" onclick="openAction('renewal')"><span class="icon">↻</span><b>Renewal</b></button>
+<button class="action a5" onclick="openAction('return')"><span class="icon">💍</span><b>Item Return</b></button>
+<button class="action a6" onclick="openAction('reports')"><span class="icon">📊</span><b>Reports</b></button>
+<button class="action a7" onclick="openAction('whatsapp')"><span class="icon">💬</span><b>WhatsApp Reminder</b></button>
+<button class="action a8" onclick="openAction('due')"><span class="icon">📅</span><b
