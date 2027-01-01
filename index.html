@@ -199,7 +199,19 @@ function saveRates(){
 }
 function loadShop(){let s=shop();$('shopName').value=s.name;$('licenceNo').value=s.licence;$('shopAddress').value=s.address;$('shopCell').value=s.cell;if(logoData){$('logoPreview').src=logoData;$('logoPreview').style.display='block';}}
 function saveShop(){localStorage.setItem('shopName',$('shopName').value);localStorage.setItem('licenceNo',$('licenceNo').value);localStorage.setItem('shopAddress',$('shopAddress').value);localStorage.setItem('shopCell',$('shopCell').value);if(logoData)localStorage.setItem('shopLogo',logoData);alert('Shop details saved');}
-function readFile(e,cb){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f);}
+function readFile(e,cb){
+ let f=e.target.files[0];if(!f)return;
+ let img=new Image();
+ img.onload=function(){
+  let canvas=document.createElement('canvas');
+  let scale=Math.min(1,600/img.width);
+  canvas.width=img.width*scale;
+  canvas.height=img.height*scale;
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+  cb(canvas.toDataURL('image/jpeg',0.7));
+ };
+ img.src=URL.createObjectURL(f);
+}
 function previewLogo(e){readFile(e,d=>{logoData=d;$('logoPreview').src=d;$('logoPreview').style.display='block';});}
 function previewPhoto(e){readFile(e,d=>{photoData=d;$('photoPreview').src=d;$('photoPreview').style.display='block';});}
 function previewJewel(e){readFile(e,d=>{jewelData=d;$('jewelPreview').src=d;$('jewelPreview').style.display='block';});}
@@ -262,7 +274,10 @@ function show(id){
  if(id==='tickets')renderTickets();
  window.scrollTo(0,document.body.scrollHeight);
 }
-function saveData(){localStorage.setItem('pawnTickets',JSON.stringify(tickets));}
+function saveData(){
+ try{localStorage.setItem('pawnTickets',JSON.stringify(tickets));}
+ catch(e){alert('Storage full. Old test tickets with big photos are taking space.');}
+}
 
 function saveTicket(){
  if(!$('name').value||!$('loanNo').value||!$('principal').value){alert('Pledger Name, Loan Number, Loan Amount required');return;}
