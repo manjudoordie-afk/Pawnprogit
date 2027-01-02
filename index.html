@@ -7,12 +7,13 @@
 *{font-family:'Noto Sans Tamil',Arial,sans-serif;box-sizing:border-box}
 body{margin:0;background:#fff7e6;color:#2b1608}
 header{background:linear-gradient(135deg,#3d050b,#7b1020);color:#fff;padding:16px;border-radius:0 0 22px 22px}
-header h1{margin:0;font-size:23px;color:#ffd98a}
+header h1{margin:0;font-size:22px;color:#ffd98a}
 header p{margin:3px 0;font-size:13px}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo-circle{width:48px;height:48px;border-radius:50%;background:#fff3cf;color:#7b1020;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;border:2px solid #c99200;flex:none}
-.datebar{display:flex;justify-content:space-between;align-items:center;background:#ffffff22;border:1px solid #ffffff44;border-radius:14px;padding:10px 12px;margin-top:12px;font-size:13px}
+.datebar{display:flex;justify-content:space-between;align-items:center;background:#ffffff22;border:1px solid #ffffff44;border-radius:14px;padding:10px 12px;margin-top:12px;font-size:13px;gap:8px}
 .openbadge{background:#123d22;color:#7dff9a;padding:6px 10px;border-radius:20px;font-weight:bold;white-space:nowrap}
+.websitebtn{background:#ffd98a;color:#4a060d;width:100%;margin-top:10px}
 main{padding:12px;max-width:950px;margin:auto}
 .card{background:#fff;border:1px solid #f0d9a0;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #0001}
 .card h3{margin:0 0 10px;color:#4a060d}
@@ -80,14 +81,15 @@ table{width:100%;border-collapse:collapse;line-height:1.9}td:last-child{text-ali
 <div>
 <h1>MANJU NAGAI ADAGU KADAI</h1>
 <p><b>Gold and Silver Pawn Shop</b></p>
-<p>📍 Krishnagiri</p>
+<p>📍 Kallavi, Uthangarai</p>
 </div>
 <div class="logo-circle">M</div>
 </div>
 <div class="datebar">
-<div id="todayText"></div>
+<div id="todayText">Loading date...</div>
 <div class="openbadge">● Shop Open</div>
 </div>
+<button class="websitebtn" onclick="window.open('https://allindiabullion.com/r/manjudoordie?s=wa','_blank')">🌐 My Website - All India Bullion</button>
 </header>
 
 <main>
@@ -100,12 +102,14 @@ table{width:100%;border-collapse:collapse;line-height:1.9}td:last-child{text-ali
 <div class="ratebox"><div class="k">18K</div><div class="t">Gold</div><b>₹<span id="r18"></span></b><small>per gram</small></div>
 <div class="ratebox silver"><div class="k">Silver</div><div class="t">Silver</div><b>₹<span id="rSilver"></span></b><small>per gram</small></div>
 </div>
-<p style="text-align:center;font-size:12px;margin:10px 0 0">Rate for 1 gram • Without making and wastage charges</p>
+<p id="priceStatus" style="text-align:center;font-size:12px;margin:10px 0 0">Updating live price...</p>
+<button class="green" style="width:100%" onclick="fetchLivePrice()">🔄 Refresh Live Price</button>
+<button class="gold" style="width:100%" onclick="window.open('https://allindiabullion.com/r/manjudoordie?s=wa','_blank')">🌐 Check Price on My Website</button>
 <div class="grid" style="margin-top:12px">
-<div><label>Change 24K Rate</label><input id="rate24Input" type="number"></div>
-<div><label>Change Silver Rate</label><input id="rateSilverInput" type="number"></div>
+<div><label>Change 24K Rate Manually</label><input id="rate24Input" type="number"></div>
+<div><label>Change Silver Rate Manually</label><input id="rateSilverInput" type="number"></div>
 </div>
-<button class="gold" style="width:100%" onclick="saveRates()">Update Today's Rate</button>
+<button class="gold" style="width:100%" onclick="saveRates()">Update Rate Manually</button>
 </div>
 
 <div id="homeStats"></div>
@@ -113,11 +117,442 @@ table{width:100%;border-collapse:collapse;line-height:1.9}td:last-child{text-ali
 <div class="card">
 <h3>Quick Actions</h3>
 <div class="actions">
-<button class="action a1" onclick="show('new')"><span class="icon">💰</span><b>New Pawn</b></button>
-<button class="action a2" onclick="openSearch()"><span class="icon">🔍</span><b>Customer Search</b></button>
-<button class="action a3" onclick="openAction('interest')"><span class="icon">₹</span><b>Interest Payment</b></button>
-<button class="action a4" onclick="openAction('renewal')"><span class="icon">↻</span><b>Renewal</b></button>
-<button class="action a5" onclick="openAction('return')"><span class="icon">💍</span><b>Item Return</b></button>
-<button class="action a6" onclick="openAction('reports')"><span class="icon">📊</span><b>Reports</b></button>
-<button class="action a7" onclick="openAction('whatsapp')"><span class="icon">💬</span><b>WhatsApp Reminder</b></button>
-<button class="action a8" onclick="openAction('due')"><span class="icon">📅</span><b
+<button type="button" class="action a1" onclick="show('new')"><span class="icon">💰</span><b>New Pawn</b></button>
+<button type="button" class="action a2" onclick="openSearch()"><span class="icon">🔍</span><b>Customer Search</b></button>
+<button type="button" class="action a3" onclick="openAction('interest')"><span class="icon">₹</span><b>Interest Payment</b></button>
+<button type="button" class="action a4" onclick="openAction('renewal')"><span class="icon">↻</span><b>Renewal</b></button>
+<button type="button" class="action a5" onclick="openAction('return')"><span class="icon">💍</span><b>Item Return</b></button>
+<button type="button" class="action a6" onclick="openAction('reports')"><span class="icon">📊</span><b>Reports</b></button>
+<button type="button" class="action a7" onclick="openAction('whatsapp')"><span class="icon">💬</span><b>WhatsApp Reminder</b></button>
+<button type="button" class="action a8" onclick="openAction('due')"><span class="icon">📅</span><b>Due List</b></button>
+</div>
+</div>
+</div>
+
+<section id="action" style="display:none"></section>
+
+<section id="new" style="display:none"><div class="card">
+<h3>New Pawn - Customer Details</h3><div class="grid">
+<div><label>Pledger Name</label><input id="name"></div>
+<div><label>Phone Number</label><input id="phone"></div>
+<div><label>Address</label><textarea id="address"></textarea></div>
+<div><label>ID Proof Number</label><input id="idNumber"></div>
+<div><label>Customer Photo</label><input type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)"></div>
+<div><img id="photoPreview" class="photo" style="display:none"></div>
+</div>
+<h3>Jewel Details</h3><div class="grid">
+<div><label>Metal</label><select id="metal" onchange="updateMetal()"><option>Gold</option><option>Silver</option></select></div>
+<div><label>Jewel Name / Item</label><input id="item" placeholder="Chain, Ring, Anklet"></div>
+<div><label>Gross Weight (g)</label><input id="gross" type="number" step="0.001"></div>
+<div><label>Net Weight (g)</label><input id="net" type="number" step="0.001"></div>
+<div><label>Purity</label><select id="purity"></select></div>
+<div><label>Rate Per Gram (Rs.)</label><input id="metalRate" type="number"></div>
+<div><label>Jewel Photo</label><input type="file" accept="image/*" capture="environment" onchange="previewJewel(event)"></div>
+<div><img id="jewelPreview" class="photo" style="display:none"></div>
+</div>
+<div class="calc" id="calcBox"></div>
+<h3>Loan Details</h3><div class="grid">
+<div><label>Loan Number (Manual Entry)</label><input id="loanNo"></div>
+<div><label>Loan Amount (Rs.)</label><input id="principal" type="number"></div>
+<div><label>Pledge Date</label><input id="pawnDate" type="date"></div>
+<div><label>Duration</label><input id="duration" type="number" value="12"></div>
+<div><label>Duration Type</label><select id="durationType"><option value="months" selected>Months</option><option value="days">Days</option></select></div>
+<div><label>Due Date</label><input id="dueDate" type="date"></div>
+<div><label>LTV (Calculation Only)</label><select id="ltv"></select></div>
+<div><label>Interest Type</label><select id="rateType"><option value="monthly">Monthly</option><option value="daily">Daily</option></select></div>
+<div><label>Interest Rate (% per month)</label><input id="rate" type="number" step="0.1"></div>
+<div><label>Loan Given By</label><select id="disburseMode"><option>Cash</option><option>Card</option></select></div>
+</div>
+<button class="gold" style="width:100%" onclick="saveTicket()">Save Ticket</button>
+</div></section>
+
+<section id="tickets" style="display:none">
+<div class="card"><h3>Customer Search / Tickets</h3>
+<input id="searchBox" placeholder="Search name, phone, loan number" oninput="renderTicketList()">
+</div>
+<div id="ticketList"></div>
+</section>
+
+<section id="detail"></section>
+<section id="ledger" style="display:none"></section>
+
+<div class="card shopcard"><h3>Shop Details</h3>
+<div class="grid">
+<div><label>Shop Name</label><input id="shopName"></div>
+<div><label>Licence Number</label><input id="licenceNo"></div>
+<div><label>Address</label><textarea id="shopAddress"></textarea></div>
+<div><label>Cell</label><input id="shopCell"></div>
+<div><label>Website</label><input id="shopWebsite" value="https://allindiabullion.com/r/manjudoordie?s=wa"></div>
+<div><label>Shop Logo</label><input type="file" accept="image/*" onchange="previewLogo(event)"></div>
+<div><img id="logoPreview" class="logo" style="display:none"></div>
+</div>
+<button onclick="saveShop()">Save Shop Details</button>
+<button class="gold" onclick="window.open(document.getElementById('shopWebsite').value,'_blank')">Open My Website</button>
+</div>
+</main>
+
+<script>
+let tickets=JSON.parse(localStorage.getItem('pawnTickets')||'[]');
+let photoData='',jewelData='',logoData=localStorage.getItem('shopLogo')||'';
+const $=id=>document.getElementById(id);
+const money=n=>Math.round(Number(n||0)).toLocaleString('en-IN');
+const today=()=>new Date().toISOString().slice(0,10);
+const shop=()=>({name:localStorage.getItem('shopName')||'Manju Nagai Adagu Kadai',licence:localStorage.getItem('licenceNo')||'02/2026-27',address:localStorage.getItem('shopAddress2')||'Kallavi, Uthangarai',cell:localStorage.getItem('shopCell')||'6383249906',website:localStorage.getItem('shopWebsite')||'https://allindiabullion.com/r/manjudoordie?s=wa'});
+
+function loadRates(){
+ let r24=Number(localStorage.getItem('rate24')||12567);
+ let rs=Number(localStorage.getItem('rateSilver')||148);
+ $('r24').innerText=money(r24);$('r22').innerText=money(r24*0.916);
+ $('r18').innerText=money(r24*0.75);$('rSilver').innerText=money(rs);
+ $('rate24Input').value=r24;$('rateSilverInput').value=rs;
+}
+async function fetchLivePrice(){
+ $('priceStatus').innerText='Updating live price...';
+ try{
+  let goldRes=await fetch('https://api.gold-api.com/price/XAU');
+  let silverRes=await fetch('https://api.gold-api.com/price/XAG');
+  let usdRes=await fetch('https://open.er-api.com/v6/latest/USD');
+  let gold=await goldRes.json();
+  let silver=await silverRes.json();
+  let usd=await usdRes.json();
+  let inr=usd.rates.INR;
+  let goldPerGram=Math.round(gold.price/31.1034768*inr);
+  let silverPerGram=Math.round(silver.price/31.1034768*inr);
+  localStorage.setItem('rate24',goldPerGram);
+  localStorage.setItem('rateSilver',silverPerGram);
+  loadRates();updateMetal();
+  $('priceStatus').innerText='Live price updated: '+new Date().toLocaleString('en-IN');
+ }catch(e){
+  $('priceStatus').innerText='Live price could not update. Showing saved price. Check internet and tap Refresh.';
+ }
+}
+function saveRates(){
+ localStorage.setItem('rate24',$('rate24Input').value);
+ localStorage.setItem('rateSilver',$('rateSilverInput').value);
+ loadRates();updateMetal();
+ $('priceStatus').innerText='Manual price updated: '+new Date().toLocaleString('en-IN');
+ alert("Today's rate updated");
+}
+function loadShop(){let s=shop();$('shopName').value=s.name;$('licenceNo').value=s.licence;$('shopAddress').value=s.address;$('shopCell').value=s.cell;$('shopWebsite').value=s.website;if(logoData){$('logoPreview').src=logoData;$('logoPreview').style.display='block';}}
+function saveShop(){localStorage.setItem('shopName',$('shopName').value);localStorage.setItem('licenceNo',$('licenceNo').value);localStorage.setItem('shopAddress2',$('shopAddress').value);localStorage.setItem('shopCell',$('shopCell').value);localStorage.setItem('shopWebsite',$('shopWebsite').value);if(logoData)localStorage.setItem('shopLogo',logoData);alert('Shop details saved');}
+
+function readFile(e,cb){
+ let f=e.target.files[0];if(!f)return;
+ let img=new Image();
+ img.onload=function(){
+  let canvas=document.createElement('canvas');
+  let scale=Math.min(1,500/Math.max(img.width,img.height));
+  canvas.width=Math.round(img.width*scale);
+  canvas.height=Math.round(img.height*scale);
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+  cb(canvas.toDataURL('image/jpeg',0.65));
+  URL.revokeObjectURL(img.src);
+ };
+ img.onerror=function(){alert('Photo could not be read. Please try another photo.');};
+ img.src=URL.createObjectURL(f);
+}
+function previewLogo(e){readFile(e,d=>{logoData=d;$('logoPreview').src=d;$('logoPreview').style.display='block';});}
+function previewPhoto(e){readFile(e,d=>{photoData=d;$('photoPreview').src=d;$('photoPreview').style.display='block';});}
+function previewJewel(e){readFile(e,d=>{jewelData=d;$('jewelPreview').src=d;$('jewelPreview').style.display='block';});}
+
+function updateMetal(){
+ if($('metal').value==='Gold'){
+  $('purity').innerHTML='<option value="24">24K</option><option value="22" selected>22K</option><option value="20">20K</option><option value="18">18K</option>';
+  $('ltv').innerHTML='<option>70</option><option>75</option><option selected>80</option><option>85</option>';
+  $('rate').value=2;$('metalRate').value=localStorage.getItem('rate24')||12567;
+ }else{
+  $('purity').innerHTML='<option value="999" selected>999</option><option value="925">925</option><option value="800">800</option>';
+  $('ltv').innerHTML='<option selected>50</option><option>55</option><option>60</option>';
+  $('rate').value=3;$('metalRate').value=localStorage.getItem('rateSilver')||148;
+ }
+ calculate();
+}
+function calculate(){
+ let net=Number($('net').value||0),purity=Number($('purity').value||0),rate=Number($('metalRate').value||0),ltv=Number($('ltv').value||0);
+ let pure=$('metal').value==='Gold'?net*purity/24:net*purity/1000;
+ let value=pure*rate,eligible=Math.round(value*ltv/100);
+ $('calcBox').innerHTML='Pure Weight: <b>'+pure.toFixed(3)+' g</b><br>Market Value: <b>Rs.'+money(value)+'</b><br>Maximum Eligible Loan ('+ltv+'% LTV): <b>Rs.'+money(eligible)+'</b>';
+ updateDue();return{pure,value,eligible};
+}
+function updateDue(){
+ if(!$('pawnDate').value)return;
+ let d=new Date($('pawnDate').value);
+ if($('durationType').value==='months')d.setMonth(d.getMonth()+Number($('duration').value||0));
+ else d.setDate(d.getDate()+Number($('duration').value||0));
+ $('dueDate').value=d.toISOString().slice(0,10);
+}
+['gross','net','metalRate','purity','ltv'].forEach(id=>$(id).addEventListener('input',calculate));
+['pawnDate','duration','durationType'].forEach(id=>$(id).addEventListener('input',updateDue));
+
+function interestMonths(t){
+ let days=Math.max(0,Math.round((new Date(today())-new Date(t.pawnDate))/86400000));
+ if(days<=30)return 1;
+ let full=Math.floor(days/30),rem=days%30;
+ if(rem===0)return full;
+ return rem<=15?full+0.5:full+1;
+}
+function calcInterest(t){
+ let days=Math.max(0,Math.round((new Date(today())-new Date(t.pawnDate))/86400000));
+ if(t.rateType==='daily')return Math.round(t.originalPrincipal*t.rate/100/30*Math.max(30,days));
+ return Math.round(t.originalPrincipal*t.rate/100*interestMonths(t));
+}
+function paid(t,type){return (t.payments||[]).filter(p=>p.type===type).reduce((s,p)=>s+p.amount,0);}
+function balance(t){
+ let principalBalance=t.originalPrincipal-paid(t,'Principal')-paid(t,'Full Settlement');
+ let interestBalance=Math.max(0,calcInterest(t)-paid(t,'Interest'));
+ return{principalBalance:Math.max(0,principalBalance),interestBalance,total:Math.max(0,principalBalance)+interestBalance};
+}
+function isOverdue(t){return t.status==='Open'&&new Date(today())>new Date(t.dueDate);}
+function daysLeft(t){return Math.round((new Date(t.dueDate)-new Date(today()))/86400000);}
+function hideAll(){
+ ['ledger','new','tickets','action'].forEach(x=>$(x).style.display='none');
+ $('detail').innerHTML='';
+}
+function show(id){
+ hideAll();
+ $(id).style.display='block';
+ if(id==='ledger')renderLedger();
+ if(id==='tickets')renderTicketList();
+ setTimeout(()=>$(id).scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+function openSearch(){show('tickets');setTimeout(()=>$('searchBox').focus(),400);}
+function saveData(){
+ try{localStorage.setItem('pawnTickets',JSON.stringify(tickets));return true;}
+ catch(e){alert('Storage full. Please delete old test tickets with big photos, then try again.');return false;}
+}
+function ticketCard(t,i,buttonHtml){
+ let b=balance(t);
+ return `<div class="card"><b>Loan No: ${t.loanNo||'-'} | ${t.name}</b> <span class="badge ${isOverdue(t)?'overdue':''}">${isOverdue(t)?'Overdue':t.status}</span><br>
+ Phone: ${t.phone||'-'}<br>
+ ${t.metal} ${t.item} | ${t.net} g | Purity ${t.purity}${t.metal==='Gold'?'K':''}<br>
+ Loan Rs.${money(t.originalPrincipal)} | Balance Interest Rs.${money(b.interestBalance)} | <b>Total Balance Rs.${money(b.total)}</b><br>
+ Pledge: ${t.pawnDate} | Due: <b>${t.dueDate}</b> (${daysLeft(t)} days)<br><br>${buttonHtml}</div>`;
+}
+function openAction(type){
+ hideAll();
+ $('action').style.display='block';
+ let open=tickets.map((t,i)=>({t,i})).filter(x=>x.t.status==='Open');
+ let html='';
+ if(type==='interest'){
+  html='<div class="card"><h3>₹ Interest Payment</h3><p>Select customer to pay interest.</p></div>';
+  html+=open.length?open.map(x=>ticketCard(x.t,x.i,`<button class="green" onclick="payInterest(${x.i})">Pay Interest Rs.${money(balance(x.t).interestBalance)}</button><button onclick="openTicket(${x.i})">Open</button>`)).join(''):'<div class="card">No open tickets. Create a New Pawn first.</div>';
+ }
+ if(type==='renewal'){
+  html='<div class="card"><h3>↻ Renewal</h3><p>Interest will be collected and due date will extend for 12 months from today.</p></div>';
+  html+=open.length?open.map(x=>ticketCard(x.t,x.i,`<button class="purple" onclick="renewTicket(${x.i})">Renew - Pay Interest Rs.${money(balance(x.t).interestBalance)}</button><button onclick="openTicket(${x.i})">Open</button>`)).join(''):'<div class="card">No open tickets. Create a New Pawn first.</div>';
+ }
+ if(type==='return'){
+  html='<div class="card"><h3>💍 Item Return</h3><p>Collect total balance and return jewel.</p></div>';
+  html+=open.length?open.map(x=>ticketCard(x.t,x.i,`<button class="red" onclick="returnItem(${x.i})">Return Item - Collect Rs.${money(balance(x.t).total)}</button><button onclick="openTicket(${x.i})">Open</button>`)).join(''):'<div class="card">No open tickets. Create a New Pawn first.</div>';
+ }
+ if(type==='whatsapp'){
+  html='<div class="card"><h3>💬 WhatsApp Reminder</h3><p>Tap Send Reminder. WhatsApp will open with message ready.</p></div>';
+  html+=open.length?open.map(x=>ticketCard(x.t,x.i,`<button class="whatsapp" onclick="sendWhatsApp(${x.i})">Send WhatsApp Reminder</button><button onclick="openTicket(${x.i})">Open</button>`)).join(''):'<div class="card">No open tickets. Create a New Pawn first.</div>';
+ }
+ if(type==='due'){
+  let sorted=[...open].sort((a,b)=>new Date(a.t.dueDate)-new Date(b.t.dueDate));
+  html='<div class="card"><h3>📅 Due List</h3><p>Overdue and due soon tickets are first.</p></div>';
+  html+=sorted.length?sorted.map(x=>ticketCard(x.t,x.i,`<button onclick="openTicket(${x.i})">Open</button><button class="whatsapp" onclick="sendWhatsApp(${x.i})">WhatsApp</button>`)).join(''):'<div class="card">No due tickets. Create a New Pawn first.</div>';
+ }
+ if(type==='reports'){
+  let closed=tickets.filter(t=>t.status==='Closed');
+  let overdue=open.filter(x=>isOverdue(x.t));
+  let todayTickets=tickets.filter(t=>t.pawnDate===today());
+  let todayGiven=todayTickets.reduce((s,t)=>s+t.originalPrincipal,0);
+  let todayReceived=tickets.reduce((s,t)=>s+(t.payments||[]).filter(p=>p.date===today()).reduce((a,p)=>a+p.amount,0),0);
+  let totalInterest=tickets.reduce((s,t)=>s+paid(t,'Interest'),0);
+  let totalOpenAmount=open.reduce((s,x)=>s+balance(x.t).principalBalance,0);
+  html=`<div class="card"><h3>📊 Reports</h3>
+  <table>
+  <tr><td>Open Tickets</td><td><b>${open.length}</b></td></tr>
+  <tr><td>Closed Tickets</td><td><b>${closed.length}</b></td></tr>
+  <tr><td>Overdue Tickets</td><td><b>${overdue.length}</b></td></tr>
+  <tr><td>Total Open Principal Balance</td><td><b>Rs.${money(totalOpenAmount)}</b></td></tr>
+  <tr><td>Today Amount Given</td><td><b>Rs.${money(todayGiven)}</b></td></tr>
+  <tr><td>Today Amount Received</td><td><b>Rs.${money(todayReceived)}</b></td></tr>
+  <tr><td>Total Interest Collected</td><td><b>Rs.${money(totalInterest)}</b></td></tr>
+  </table><br>
+  <button onclick="openAction('due')">View Due List</button>
+  <button onclick="show('ledger')">View Ledger Book</button>
+  </div>`;
+ }
+ $('action').innerHTML=html;
+ setTimeout(()=>$('action').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+function payInterest(i){
+ let t=tickets[i],b=balance(t);
+ if(b.interestBalance<=0){alert('No interest balance');return;}
+ let amount=prompt('Interest amount for '+t.name+' (Loan No: '+t.loanNo+')',b.interestBalance);
+ if(amount===null)return;
+ amount=Number(amount);
+ if(!amount||amount<=0){alert('Enter correct amount');return;}
+ t.payments.push({date:today(),type:'Interest',amount,mode:'Cash'});
+ if(!saveData())return;
+ renderHome();alert('Interest Rs.'+money(amount)+' saved');openAction('interest');
+}
+function renewTicket(i){
+ let t=tickets[i],b=balance(t);
+ if(!confirm('Renew Loan No: '+t.loanNo+' for '+t.name+'?\nInterest to collect: Rs.'+money(b.interestBalance)+'\nNew due date will be 12 months from today.'))return;
+ if(b.interestBalance>0)t.payments.push({date:today(),type:'Interest',amount:b.interestBalance,mode:'Cash'});
+ t.originalPrincipal=b.principalBalance;
+ t.payments=t.payments.filter(p=>p.type!=='Principal'&&p.type!=='Full Settlement');
+ t.pawnDate=today();
+ let d=new Date();d.setMonth(d.getMonth()+12);
+ t.dueDate=d.toISOString().slice(0,10);
+ t.status='Open';
+ if(!saveData())return;
+ renderHome();alert('Renewal done. New Due Date: '+t.dueDate);openAction('renewal');
+}
+function returnItem(i){
+ let t=tickets[i],b=balance(t);
+ if(!confirm('Return jewel to '+t.name+'?\nCollect total: Rs.'+money(b.total)))return;
+ t.payments.push({date:today(),type:'Full Settlement',amount:b.total,mode:'Cash'});
+ t.status='Closed';
+ if(!saveData())return;
+ renderHome();alert('Item returned. Ticket closed.');openAction('return');
+}
+function sendWhatsApp(i){
+ let t=tickets[i],b=balance(t),s=shop();
+ let phone=(t.phone||'').replace(/\D/g,'');
+ if(phone.length===10)phone='91'+phone;
+ if(!phone){alert('Customer phone number is not saved in this ticket');return;}
+ let msg=`Hello ${t.name}, this is a reminder from ${s.name}, Kallavi, Uthangarai.\nLoan No: ${t.loanNo}\n${t.metal} ${t.item}\nDue Date: ${t.dueDate}\nBalance Interest: Rs.${money(b.interestBalance)}\nTotal Balance: Rs.${money(b.total)}\nPlease visit the shop to pay interest or return your jewel.\nCell: ${s.cell}\nWebsite: ${s.website}`;
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');
+}
+function saveTicket(){
+ if(!$('name').value||!$('loanNo').value||!$('principal').value){alert('Pledger Name, Loan Number, Loan Amount required');return;}
+ let c=calculate();
+ if(Number($('principal').value)>c.eligible){alert('Loan amount is more than LTV limit. Maximum: Rs.'+money(c.eligible));return;}
+ let t={id:'T'+Date.now(),loanNo:$('loanNo').value,name:$('name').value,phone:$('phone').value,address:$('address').value,idNumber:$('idNumber').value,photo:photoData,jewelPhoto:jewelData,metal:$('metal').value,item:$('item').value,gross:Number($('gross').value),net:Number($('net').value),purity:$('purity').value,metalRate:Number($('metalRate').value),pure:c.pure,value:c.value,ltv:Number($('ltv').value),originalPrincipal:Number($('principal').value),rate:Number($('rate').value),rateType:$('rateType').value,pawnDate:$('pawnDate').value,dueDate:$('dueDate').value,disburseMode:$('disburseMode').value,status:'Open',payments:[]};
+ tickets.unshift(t);
+ if(!saveData()){tickets.shift();return;}
+ photoData='';jewelData='';
+ $('photoPreview').style.display='none';$('jewelPreview').style.display='none';
+ alert('Ticket saved. Due Date: '+t.dueDate);
+ renderHome();show('tickets');
+}
+function renderHome(){
+ let open=tickets.filter(t=>t.status==='Open');
+ let todayTickets=tickets.filter(t=>t.pawnDate===today());
+ let todayGiven=todayTickets.reduce((s,t)=>s+t.originalPrincipal,0);
+ let todayReceived=tickets.reduce((s,t)=>s+(t.payments||[]).filter(p=>p.date===today()).reduce((a,p)=>a+p.amount,0),0);
+ $('homeStats').innerHTML=
+ `<div class="stats">
+ <div class="stat red"><small>💰 Total Pawn Loans</small><b>₹${money(open.reduce((s,t)=>s+t.originalPrincipal,0))}</b><small>${open.length} Loans</small></div>
+ <div class="stat green"><small>📥 Today's Amount Given</small><b>₹${money(todayGiven)}</b><small>${todayTickets.length} Loans</small></div>
+ <div class="stat blue"><small>📤 Today's Amount Received</small><b>₹${money(todayReceived)}</b><small>Interest + Return</small></div>
+ </div><br>`;
+}
+function renderLedger(){
+ renderHome();
+ let open=tickets.filter(t=>t.status==='Open').sort((a,b)=>new Date(a.dueDate)-new Date(b.dueDate));
+ let dueHtml=open.slice(0,5).map(t=>{
+  let d=new Date(t.dueDate);
+  return `<div class="dueitem"><div class="duedate"><b>${d.getDate()}</b>${d.toLocaleString('en',{month:'short'}).toUpperCase()}</div><div style="flex:1"><b>${t.name}</b><br><small>P${t.loanNo} • ${t.purity}${t.metal==='Gold'?'K':''} • ${t.net} g • ₹${money(t.originalPrincipal)}</small><br><small>Due: ${t.dueDate}</small></div><b>›</b></div>`;
+ }).join('');
+ $('ledger').innerHTML=
+ `<div class="card"><h3>📅 Due Date List</h3>${dueHtml||'No due items'}</div>
+ <div class="card"><h3>Ledger Book</h3></div>`+
+ tickets.map((t,i)=>{let b=balance(t);return `<div class="card"><b>Loan No: ${t.loanNo||'-'} | ${t.name}</b> <span class="badge ${isOverdue(t)?'overdue':''}">${isOverdue(t)?'Overdue':t.status}</span><br>Phone: ${t.phone||'-'} | Address: ${t.address||'-'}<br>ID Proof: ${t.idNumber||'-'}<br>${t.metal} ${t.item} | Gross ${t.gross}g | Net ${t.net}g | Purity ${t.purity}<br>Market Value Rs.${money(t.value)} | Loan Rs.${money(t.originalPrincipal)}<br>Pledge: ${t.pawnDate} | Due: ${t.dueDate}<br>Balance Principal Rs.${money(b.principalBalance)} | Balance Interest Rs.${money(b.interestBalance)} | <b>Total Balance Rs.${money(b.total)}</b><br><br><button onclick="openTicket(${i})">Open</button></div>`;}).join('');
+}
+function renderTicketList(){
+ let q=($('searchBox').value||'').toLowerCase();
+ let html=tickets.map((t,i)=>{
+  if(q&&!(t.name+' '+t.phone+' '+t.loanNo).toLowerCase().includes(q))return '';
+  return `<div class="card"><b>Loan No: ${t.loanNo||'-'} | ${t.name}</b> <span class="badge ${isOverdue(t)?'overdue':''}">${isOverdue(t)?'Overdue':t.status}</span><br>${t.metal} ${t.item} | Loan Rs.${money(t.originalPrincipal)} | Balance Rs.${money(balance(t).total)}<br>Pledge: ${t.pawnDate} | Due: <b>${t.dueDate}</b><br><br><button onclick="openTicket(${i})">Open</button></div>`;
+ }).join('');
+ $('ticketList').innerHTML=html||'<div class="card">No tickets found</div>';
+}
+function openTicket(i){
+ hideAll();
+ let t=tickets[i],s=shop(),b=balance(t);
+ $('detail').innerHTML=`<div class="card">
+ <div class="receipt">
+  <div class="receipt-head">
+   <div><h2 style="margin:0;color:#7b1020">${s.name}</h2>
+   <p style="margin:4px 0">Licence No: ${s.licence}<br>${s.address}<br>Cell: ${s.cell}<br>Website: ${s.website}</p></div>
+   <div style="text-align:right">${logoData?`<img class="logo" src="${logoData}">`:'<div class="logo-text">M</div>'}<p style="white-space:nowrap"><b>Date: ${today()}</b></p></div>
+  </div><hr>
+  <div class="receipt-body">
+   <div style="flex:1">
+   <h3>Loan No: ${t.loanNo||'-'}</h3>
+   <p><b>Pledger Name:</b> ${t.name}<br><b>Address:</b> ${t.address||'-'}<br><b>Phone:</b> ${t.phone||'-'}<br><b>ID Proof Number:</b> ${t.idNumber||'-'}</p>
+   <h4>Jewel Details</h4>
+   <table>
+   <tr><td>Jewel Name / Item</td><td><b>${t.metal} ${t.item}</b></td></tr>
+   <tr><td>Gross Weight</td><td><b>${t.gross} g</b></td></tr>
+   <tr><td>Net Weight</td><td><b>${t.net} g</b></td></tr>
+   <tr><td>Purity</td><td><b>${t.purity}${t.metal==='Gold'?'K':''}</b></td></tr>
+   <tr><td>Rate Per Gram</td><td><b>Rs.${money(t.metalRate)}</b></td></tr>
+   <tr><td>Market Value</td><td><b>Rs.${money(t.value)}</b></td></tr>
+   </table>
+   <h4>Loan Details</h4>
+   <table>
+   <tr><td>Loan Amount (${t.disburseMode})</td><td><b>Rs.${money(t.originalPrincipal)}</b></td></tr>
+   <tr><td>Pledge Date</td><td><b>${t.pawnDate}</b></td></tr>
+   <tr><td>Due Date</td><td><b>${t.dueDate}</b></td></tr>
+   <tr><td>Balance Principal</td><td><b>Rs.${money(b.principalBalance)}</b></td></tr>
+   <tr><td>Balance Interest</td><td><b>Rs.${money(b.interestBalance)}</b></td></tr>
+   <tr><td>Total Balance</td><td><b>Rs.${money(b.total)}</b></td></tr>
+   </table>
+   </div>
+   <div class="photos">
+   ${t.photo?`<img class="photo" src="${t.photo}"><br><small>Customer Photo</small><br>`:''}
+   ${t.jewelPhoto?`<img class="photo" src="${t.jewelPhoto}"><br><small>Jewel Photo</small>`:''}
+   </div>
+  </div>
+ </div>
+
+ <div class="noprint"><h4>Repayment / Part Payment</h4>
+ <div class="grid">
+ <div><label>Payment For</label><select id="payType"><option>Interest</option><option>Principal</option><option>Full Settlement</option></select></div>
+ <div><label>Amount (Rs.)</label><input id="payAmount" type="number"></div>
+ <div><label>Payment Option</label><select id="payMode"><option>Cash</option><option>Card</option></select></div>
+ </div>
+ <button onclick="recordPayment(${i})">Save Payment</button>
+ <button class="gray" onclick="window.print()">Print Receipt</button>
+ <button class="whatsapp" onclick="sendWhatsApp(${i})">WhatsApp Reminder</button>
+ <button class="purple" onclick="renewTicket(${i})">Renewal</button>
+ <button class="red" onclick="returnItem(${i})">Item Return</button>
+ <button class="red" onclick="closeTicket(${i})">Close Ticket</button>
+ <button class="red" onclick="deleteTicket(${i})">Delete Ticket</button>
+ <h4>Payment History</h4>
+ ${t.payments.length?t.payments.map(p=>`<p>${p.date} - ${p.type}: Rs.${money(p.amount)} (${p.mode})</p>`).join(''):'<p>No payments</p>'}
+ </div>
+
+ <div class="backside">
+ <h3>நிபந்தனைகள்</h3>
+ <p>1. இந்த அடகு ரசீது காலம் அடகு வைத்த தேதியிலிருந்து ஒரு வருடம் ஆகும்.</p>
+ <p>2. தவணை தேதிக்குள் அசல் மற்றும் வட்டியைச் செலுத்தி நகையை மீட்க வேண்டும்.</p>
+ <p>3. நகையை மீட்க அசல் மற்றும் வட்டியைச் செலுத்திய பிறகு, நகை 24 மணி நேரத்திற்குப் பிறகு வழங்கப்படும்.</p>
+ <p>4. தவணை தேதிக்குப் பிறகு நகை மீட்கப்படாவிட்டால், சட்டப்படி பொது ஏலம் விடப்படும்.</p>
+ <p>5. நகையை மீட்க வரும்போது இந்த அசல் ரசீதை கட்டாயம் கொண்டு வர வேண்டும்.</p>
+ <p>6. ரசீது தொலைந்து போனால் உடனடியாக கடைக்குத் தெரிவிக்க வேண்டும். அடையாள சான்று காட்டிய பிறகே நகை வழங்கப்படும்.</p>
+ <p>7. நகையின் எடை மற்றும் தரம் ரசீதில் குறிப்பிட்டபடியே ஏற்றுக் கொள்ளப்படும்.</p>
+ <p>8. அடகு வைத்தவர் அல்லாத வேறு நபர் நகையை மீட்க வந்தால், உரிய அடையாள சான்று மற்றும் அனுமதி தேவை.</p>
+ <div class="sign">
+ <div>அடகு வைத்தவர் கையொப்பம்</div>
+ <div>கடை உரிமையாளர் கையொப்பம்</div>
+ </div></div>
+ </div>`;
+ setTimeout(()=>$('detail').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+function recordPayment(i){
+ let amount=Number($('payAmount').value||0);if(!amount){alert('Enter amount');return;}
+ tickets[i].payments.push({date:today(),type:$('payType').value,amount,mode:$('payMode').value});
+ if($('payType').value==='Full Settlement')tickets[i].status='Closed';
+ if(!saveData())return;
+ renderHome();openTicket(i);
+}
+function closeTicket(i){if(confirm('Close this ticket?')){tickets[i].status='Closed';saveData();renderHome();show('tickets');}}
+function deleteTicket(i){
+ if(confirm('Delete this ticket permanently?')){
+  tickets.splice(i,1);saveData();renderHome();show('tickets');alert('Ticket deleted');
+ }
+}
+
+let now=new Date();
+$('todayText').innerHTML='📅 Today: '+now.toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+loadRates();loadShop();$('pawnDate').value=today();updateMetal();renderHome();
+fetchLivePrice();
+</script></body></html>
